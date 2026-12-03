@@ -51,7 +51,7 @@ async function run(t) {
   items = items.filter(i => !seen.has(i.url) && seen.add(i.url) && t.keep.test(i.title + " " + i.file) && !SKIP.test(i.title + " " + i.file));
   items.sort((a, b) => b.key.localeCompare(a.key));
   items = items.slice(0, 10);
-  if (!items.length) { console.log(t.id, ": no notices found, unchanged."); return; }
+  if (!items.length) { console.log(t.id, ": no notices found, unchanged."); return false; }
 
   const list = '<ul class="chs">' + items.map(i => {
     const d = i.key !== "000000" ? ` <small>${MON[+i.key.slice(4) - 1]} ${i.key.slice(0,4)}</small>` : "";
@@ -61,11 +61,26 @@ async function run(t) {
   const S = `<!--${t.id}-NOTICES-START-->`, E = `<!--${t.id}-NOTICES-END-->`;
   const h = fs.readFileSync(t.file, "utf8");
   const a = h.indexOf(S), b = h.indexOf(E);
-  if (a < 0 || b < 0) { console.log(t.id, ": markers missing in", t.file); return; }
-  if (h.slice(a + S.length, b).includes(list)) { console.log(t.id, ": no change."); return; }
+  if (a < 0 || b < 0) { console.log(t.id, ": markers missing in", t.file); return false; }
+  if (h.slice(a + S.length, b).includes(list)) { console.log(t.id, ": no change."); return true; }
   const d = new Date(), stamp = `${d.getUTCDate()} ${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
   const block = `\n${list}\n<p style="color:var(--muted);font-size:14px;margin:12px 0 0">Auto-updated from the official website on ${stamp}.</p>\n`;
   fs.writeFileSync(t.file, h.slice(0, a + S.length) + block + h.slice(b));
   console.log(t.id, ": updated,", items.length, "notices.");
+  return true;
 }
-(async () => { for (const t of TARGETS) { try { await run(t); } catch (e) { console.log(t.id, "error:", e.message); } } })();
+function stampFile(file) {
+  const ist = new Date(Date.now() + 5.5 * 3600 * 1000);
+  let hr = ist.getUTCHours(); const ap = hr >= 12 ? "PM" : "AM"; hr = hr % 12 || 12;
+  const txt = `Official notices last checked: ${ist.getUTCDate()} ${MON[ist.getUTCMonth()]} ${ist.getUTCFullYear()}, ${hr}:${String(ist.getUTCMinutes()).padStart(2,"0")} ${ap} IST`;
+  const S = "<!--LASTCHECK-START-->", E = "<!--LASTCHECK-END-->";
+  const h = fs.readFileSync(file, "utf8"), a = h.indexOf(S), b = h.indexOf(E);
+  if (a < 0 || b < 0) return;
+  fs.writeFileSync(file, h.slice(0, a + S.length) + txt + h.slice(b));
+  console.log(file, ":", txt);
+}
+(async () => {
+  const ok = {};
+  for (const t of TARGETS) { try { if (await run(t)) ok[t.file] = true; } catch (e) { console.log(t.id, "error:", e.message); } }
+  Object.keys(ok).forEach(stampFile);
+})();
