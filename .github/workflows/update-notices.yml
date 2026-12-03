@@ -1,0 +1,25 @@
+name: Update exam notices
+on:
+  schedule:
+    - cron: "30 2 * * *"   # every day, 08:00 IST
+  workflow_dispatch:        # manual run from the GitHub Actions tab
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/update-notices.js
+      - name: Commit if changed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "gsa-bot"
+            git config user.email "gsa-bot@users.noreply.github.com"
+            git add cet.html updates.html
+            git commit -m "Auto-update CET notices"
+            git push
+          fi
