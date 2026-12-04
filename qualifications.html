@@ -341,6 +341,29 @@ a.edu:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(18,20,58,.13)
 .pnote{margin:0;font-size:14px;color:var(--muted)}
 /* CET page extras */
 .pill{display:inline-block;font:700 12px var(--body);color:var(--green);background:#e6f9f3;border:1px solid #bdeedd;border-radius:var(--rs);padding:1px 8px;margin-left:8px}
+/* Update 14: mobile login overlay fix, centered text, footer location button */
+@media (max-width:720px){
+  dialog{position:fixed;inset:0;margin:auto;width:calc(100% - 24px);max-width:440px;height:fit-content;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);border-radius:20px}
+  .dl{grid-template-columns:minmax(0,1fr);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
+  .am{padding:22px 16px 20px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-x:hidden;overflow-y:auto;text-align:center;-webkit-overflow-scrolling:touch}
+  .am h2{padding:0 44px;font-size:24px}
+  .ds{text-align:center}
+  .am form{display:grid;gap:14px;width:100%;box-sizing:border-box}
+  .am form>*,.am .row2>*{min-width:0}
+  .row2{grid-template-columns:minmax(0,1fr)}
+  .am label,.am .hint,.am .note{display:block;text-align:center}
+  .am input,.am select{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+  .am .seg{width:100%;box-sizing:border-box}
+  .am .lk,.am .staffbtn{justify-self:center;margin:0 auto}
+  .am .btn{justify-content:center;max-width:100%}
+  .dx{top:10px;right:10px}
+  #acct,#sacct,#ad,#sad{text-align:center}
+  .ad li{flex-direction:column;align-items:center;gap:2px;text-align:center}
+}
+.locbtn{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:9px 16px;border:1px solid rgba(255,197,51,.65);border-radius:99px;background:rgba(255,197,51,.12);color:#fff!important;font-weight:700;text-decoration:none}
+.locbtn .i{color:var(--gold);font-size:18px;flex:none}
+.locbtn:hover{background:rgba(255,197,51,.25)}
+
 </style>
 </head>
 <body data-nav="about">
@@ -422,7 +445,7 @@ a.edu:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(18,20,58,.13)
       <li><button class="soon-link" type="button" data-soon="Privacy Policy">Privacy Policy<em>Coming soon</em></button></li>
       <li><button class="soon-link" type="button" data-soon="Terms of Use">Terms of Use<em>Coming soon</em></button></li>
       <li><button class="soon-link" type="button" data-soon="Disclaimer">Disclaimer<em>Coming soon</em></button></li></ul></div>
-    <div><h4>Contact</h4><ul><li><a href="mailto:support@globalscienceacademy.example">support@globalscienceacademy.example</a></li><li>Gangakhed, Maharashtra</li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="mailto:support@globalscienceacademy.example">support@globalscienceacademy.example</a></li><li>Gangakhed, Maharashtra</li><li><a class="locbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Doctor+Line+Gangakhed+Maharashtra" target="_blank" rel="noopener" aria-label="Open location in Google Maps"><svg class="i"><use href="#pin"/></svg>Location</a></li></ul></div>
   </div>
   <div class="copy"><span>© <span id="yr">2026</span> Global Science Academy, Gangakhed.</span><span>Global Knowledge, Local Impact</span></div>
 </div></footer>
