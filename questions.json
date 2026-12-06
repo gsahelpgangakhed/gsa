@@ -1,0 +1,170 @@
+[
+ {
+  "c": "8",
+  "s": "Science",
+  "ch": "Photosynthesis",
+  "q": "Which gas do plants take in from the air for photosynthesis?",
+  "o": [
+   "Oxygen",
+   "Carbon dioxide",
+   "Nitrogen",
+   "Hydrogen"
+  ],
+  "a": 1,
+  "e": "Plants use carbon dioxide, water and sunlight to make food."
+ },
+ {
+  "c": "8",
+  "s": "Science",
+  "ch": "Force",
+  "q": "What is the SI unit of force?",
+  "o": [
+   "Joule",
+   "Watt",
+   "Newton",
+   "Pascal"
+  ],
+  "a": 2,
+  "e": "Force is measured in newton (N)."
+ },
+ {
+  "c": "8",
+  "s": "Mathematics",
+  "ch": "Exponents",
+  "q": "What is the value of 3 squared multiplied by 2?",
+  "o": [
+   "12",
+   "18",
+   "9",
+   "36"
+  ],
+  "a": 1,
+  "e": "3 squared is 9, and 9 × 2 = 18."
+ },
+ {
+  "c": "11",
+  "s": "Physics",
+  "ch": "Units",
+  "q": "Which of these is a vector quantity?",
+  "o": [
+   "Speed",
+   "Mass",
+   "Displacement",
+   "Time"
+  ],
+  "a": 2,
+  "e": "Displacement has both magnitude and direction."
+ },
+ {
+  "c": "11",
+  "s": "Chemistry",
+  "ch": "Atomic structure",
+  "q": "How many electrons can the second shell (n = 2) hold at most?",
+  "o": [
+   "2",
+   "8",
+   "18",
+   "32"
+  ],
+  "a": 1,
+  "e": "The maximum is 2n² = 2 × 4 = 8."
+ },
+ {
+  "c": "12",
+  "s": "Biology",
+  "ch": "Molecular basis of inheritance",
+  "q": "DNA replication is described as:",
+  "o": [
+   "Conservative",
+   "Semiconservative",
+   "Dispersive",
+   "Random"
+  ],
+  "a": 1,
+  "e": "Each new DNA molecule has one old strand and one new strand."
+ },
+ {
+  "c": "12",
+  "s": "Biology",
+  "ch": "Molecular basis of inheritance",
+  "q": "Which enzyme joins the Okazaki fragments on the lagging strand?",
+  "o": [
+   "DNA ligase",
+   "DNA helicase",
+   "Primase",
+   "Topoisomerase"
+  ],
+  "a": 0,
+  "e": "DNA ligase seals the gaps between fragments."
+ },
+ {
+  "c": "12",
+  "s": "Biology",
+  "ch": "Molecular basis of inheritance",
+  "q": "Which of these bases is a pyrimidine?",
+  "o": [
+   "Adenine",
+   "Guanine",
+   "Cytosine",
+   "Hypoxanthine"
+  ],
+  "a": 2,
+  "e": "Cytosine, thymine and uracil are pyrimidines."
+ },
+ {
+  "c": "12",
+  "s": "Physics",
+  "ch": "Electrostatics",
+  "q": "What is the SI unit of capacitance?",
+  "o": [
+   "Henry",
+   "Farad",
+   "Tesla",
+   "Weber"
+  ],
+  "a": 1,
+  "e": "Capacitance is measured in farad (F)."
+ },
+ {
+  "c": "12",
+  "s": "Physics",
+  "ch": "Electrostatics",
+  "q": "The SI unit of electric flux is:",
+  "o": [
+   "N m² / C",
+   "N / C",
+   "C / m²",
+   "J / C"
+  ],
+  "a": 0,
+  "e": "Electric flux is field times area, so N/C × m²."
+ },
+ {
+  "c": "12",
+  "s": "Chemistry",
+  "ch": "Solutions",
+  "q": "Which law relates the solubility of a gas in a liquid to its pressure?",
+  "o": [
+   "Raoult's law",
+   "Henry's law",
+   "Dalton's law",
+   "Boyle's law"
+  ],
+  "a": 1,
+  "e": "Henry's law: solubility is proportional to partial pressure."
+ },
+ {
+  "c": "12",
+  "s": "Chemistry",
+  "ch": "Solid state",
+  "q": "How many atoms belong to one unit cell of a face-centred cubic (FCC) lattice?",
+  "o": [
+   "1",
+   "2",
+   "4",
+   "6"
+  ],
+  "a": 2,
+  "e": "8 corners × 1/8 + 6 faces × 1/2 = 4 atoms."
+ }
+]
