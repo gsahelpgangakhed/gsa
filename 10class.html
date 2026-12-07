@@ -529,23 +529,48 @@ footer h4{text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:var
 var MAT={"Science":{"notes":[],"pyq":[]},"Mathematics":{"notes":[],"pyq":[]}};
 var STD="10";
 function renderMat(){
+var cs=document.createElement("style");cs.textContent=".pdfb{margin-left:8px;padding:5px 13px;border-radius:99px;border:1px solid #b9c6f5;background:#eef1ff;color:#12143a;font:700 13px inherit;cursor:pointer}.pdfb.pd{background:#fff7dd;border-color:#ffd978;color:#8a5b00}.pdfb:disabled{opacity:.6;cursor:wait}.pdfn{display:block;color:#b3263f;font-size:13px;font-weight:700}";
+if(!document.getElementById("pdfcss")){cs.id="pdfcss";document.head.appendChild(cs)}
 document.querySelectorAll("[data-k]").forEach(function(el){
   var k=el.getAttribute("data-k").split("|"),list=(MAT[k[0]]||{})[k[1]]||[];
   el.innerHTML="";
   if(!list.length){var s=document.createElement("span");s.className="soonb";s.textContent="Coming soon";el.appendChild(s);return}
   var ul=document.createElement("ul");
-  list.forEach(function(m){var li=document.createElement("li"),a=document.createElement("a");a.href=m.u;a.target="_blank";a.rel="noopener";a.textContent=m.t;li.appendChild(a);ul.appendChild(li)});
+  list.forEach(function(m){
+    var li=document.createElement("li");
+    if(m.pdf){
+      li.appendChild(document.createTextNode(m.t));
+      var b=document.createElement("button"),n=document.createElement("small");b.type="button";n.className="pdfn";
+      b.className="pdfb"+(m.free?"":" pd");b.textContent=m.free?"Download PDF (free)":"Download PDF \u20B9"+m.price;
+      b.onclick=function(){getPdf(m,b,n)};li.appendChild(b);li.appendChild(n);
+    }else{var a=document.createElement("a");a.href=m.u;a.target="_blank";a.rel="noopener";a.textContent=m.t;li.appendChild(a)}
+    ul.appendChild(li)});
   el.appendChild(ul)
 });
+}
+/* PDFs have no link in the page. The link is fetched only after the student is logged in. */
+function getPdf(m,b,n){
+  var S=window.RHSB,tk="";n.textContent="";
+  try{var ref=S.url.replace("https://","").split(".")[0],ss=JSON.parse(localStorage.getItem("sb-"+ref+"-auth-token")||"null");
+    if(ss&&ss.access_token&&ss.expires_at>Date.now()/1000+20)tk=ss.access_token}catch(e){}
+  if(!tk){n.textContent="Please log in as a student to download.";var lb=document.getElementById("loginBtn");if(lb)lb.click();return}
+  b.disabled=true;
+  fetch("/api/get-file?id="+encodeURIComponent(m.id),{headers:{Authorization:"Bearer "+tk}}).then(function(r){return r.json().then(function(j){
+    b.disabled=false;
+    if(r.ok&&j.url){location.href=j.url;return}
+    n.textContent=j.locked?"Locked. Pay \u20B9"+(j.price||50)+" to download (online payment coming soon).":(j.error||"Could not download.");
+  })}).catch(function(){b.disabled=false;n.textContent="Network problem. Please try again."});
 }
 renderMat();
 /* Files uploaded by staff (staff.html) are added here automatically. */
 window.addEventListener("load",function(){
   var S=window.RHSB;if(!S||!S.url||!S.key)return;
   var h={apikey:S.key};if(S.key.indexOf("eyJ")===0)h.Authorization="Bearer "+S.key;
-  fetch(S.url+"/rest/v1/materials?select=subject,kind,title,url&std=eq."+STD+"&order=created_at.desc&limit=500",{headers:h})
+  fetch(S.url+"/rest/v1/materials?select=id,subject,kind,title,url,file_type,is_free,price_inr&std=eq."+STD+"&order=created_at.desc&limit=500",{headers:h})
     .then(function(r){return r.ok?r.json():[]}).then(function(rows){
-      var n=0;rows.forEach(function(r){if(MAT[r.subject]&&MAT[r.subject][r.kind]&&/^https:\/\/ik\.imagekit\.io\//.test(r.url)){MAT[r.subject][r.kind].push({t:r.title,u:r.url});n++}});
+      var n=0;rows.forEach(function(r){if(!(MAT[r.subject]&&MAT[r.subject][r.kind]&&/^https:\/\/ik\.imagekit\.io\//.test(r.url)))return;
+        if(r.file_type==="pdf")MAT[r.subject][r.kind].push({t:r.title,pdf:1,id:r.id,free:r.is_free!==false,price:r.price_inr||50});
+        else MAT[r.subject][r.kind].push({t:r.title,u:r.url});n++});
       if(n)renderMat();
     }).catch(function(){});
 });

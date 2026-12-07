@@ -68,6 +68,16 @@ Last updated: 7 December 2026. This file lists everything finished so far, how i
   4. Log in as staff, open Staff Panel, upload a test PDF, check it on the class page.
 - **Limits:** ImageKit free plan has monthly storage and bandwidth limits. Check the ImageKit dashboard now and then.
 
+### 6A-2. PDF lock (free PDF and Rs 50 PDF)
+- **Upload:** in the Staff Panel there is a "Free PDF" tick. Ticked = free for every logged-in student. Not ticked = locked at Rs 50. Applies to PDF files only. PPT and images stay free and open as normal links.
+- **PDFs are always uploaded as private files** in ImageKit. Their plain link does not open. The staff panel does this automatically, nothing extra to do.
+- **Student side:** the class pages show each PDF as a title with a button ("Download PDF (free)" or "Download PDF Rs 50"). The real link is **not** in the page. On click the site checks the student login and `api/get-file.js` returns a 15-minute download link. Not logged in: the login popup opens. Paid PDF not bought: shows "Locked".
+- **Payment is not connected yet**, so every paid PDF stays locked for everyone except staff.
+- **Later (payment gateway):** the webhook only has to insert one row into the Supabase table `purchases` (`user_id`, `material_id`, `payment_ref`) using the server-side service_role key. That unlocks the PDF for that student. Never put the service_role key in the website files.
+- **New files:** `api/get-file.js`, `supabase-materials-pdf.sql` (run once in Supabase after `supabase-materials.sql`).
+- **Old PDFs:** a PDF uploaded before this update is a public file. Delete it in the Staff Panel and upload it again so it becomes private.
+- **Staff** can open any PDF from the Staff Panel list (free or locked).
+
 ## 7. How to upload (Windows cmd, inside the unzipped folder)
 ```
 git init & git config user.name "GSA" & git config user.email "gsa@users.noreply.github.com" & git add -A & git commit -m "Update" & git branch -M main & git remote remove origin & git remote add origin https://gsahelpgangakhed@github.com/gsahelpgangakhed/gsa.git & git push -u origin main --force
@@ -88,6 +98,8 @@ Log in with the **gsahelpgangakhed** GitHub account. `--force` replaces everythi
 - [ ] Real email, phone and address. Footer and legal pages still show the placeholder `support@rankholder.example`, and the contact page details are demo.
 - [ ] Real Rankholder logo (demo logo in use).
 - [ ] The real `questions.json`.
+- [ ] Run `supabase-materials-pdf.sql` once (PDF lock).
+- [ ] Payment gateway (Razorpay) and the webhook that writes to `purchases`. Price is Rs 50 per PDF for now (column `price_inr`).
 - [ ] Do the one-time ImageKit setup in section 6A (SQL, two Vercel keys, test upload).
 - [ ] Real notes, PYQs, question banks, answer keys, PPTs and video lectures (upload through the Staff Panel).
 - [ ] Staff Panel currently feeds Notes and PYQs on class pages and CET only. The separate pages `notes.html`, `pyq.html`, `question-bank.html`, `answer-keys.html`, `ppt.html` still say "Coming soon".
@@ -98,6 +110,8 @@ Log in with the **gsahelpgangakhed** GitHub account. `--force` replaces everythi
 - [ ] Syllabus summaries: check against the official PDFs each year.
 
 ## 10. Honest notes
+- The PDF lock was tested with a mock server. The ImageKit signed-link format follows ImageKit's official documentation but has not been tried against the real account. Test one free and one locked PDF after deploy.
+- Students are not expected to dig links out of the page, and the PDF links are not in the page anyway. A student who is logged in and has not paid can only get a link for a free PDF.
 - The Staff Panel and the two `api/` functions were tested only with a mock server and a syntax check here, not against real ImageKit and Supabase. Check the first real upload and delete, and tell me any error text you see.
 - The daily notice reader was tested on a mock website, not on the live CET Cell, Maharashtra Board and CBSE sites. Check the first real run in the Actions tab. If a site blocks it, that block simply stays unchanged.
 - The staff check in the browser only decides what the screen shows. Any private data added later must be protected with Supabase row level security that checks `profiles.role`.

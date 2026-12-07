@@ -108,6 +108,7 @@ input:focus,select:focus{border-color:var(--blue)}
         <div class="f"><label for="sub">Subject</label><select id="sub" disabled><option value="">Select standard first</option></select></div>
         <div class="f"><label for="kind">Section</label><select id="kind"><option value="notes">Notes</option><option value="pyq">PYQs</option></select></div>
       </div>
+      <label style="display:flex;gap:10px;align-items:flex-start;font-weight:600;margin:0 0 14px;cursor:pointer"><input type="checkbox" id="free" style="width:20px;height:20px;margin-top:2px"><span>Free PDF (any logged-in student can download). Leave unticked to lock the PDF at ₹50.<br><small style="color:var(--muted);font-weight:400">Applies to PDF files only. PPT and images stay free. PDFs are always stored privately.</small></span></label>
       <label for="ttl">Title (optional, for a single file)</label>
       <input class="f" id="ttl" type="text" maxlength="150" placeholder="Example: Chapter 1 notes" style="margin-bottom:14px">
       <label class="drop" id="drop" for="fi" style="display:block">
@@ -233,7 +234,7 @@ input:focus,select:focus{border-color:var(--blue)}
       var fd=new FormData();
       fd.append("file",q.file);fd.append("fileName",q.file.name);fd.append("publicKey",a.publicKey);
       fd.append("signature",a.signature);fd.append("expire",a.expire);fd.append("token",a.token);
-      fd.append("folder",folder);fd.append("useUniqueFileName","true");
+      fd.append("folder",folder);fd.append("useUniqueFileName","true");if(ext(q.file.name)==="pdf")fd.append("isPrivateFile","true");
       var x=new XMLHttpRequest();x.open("POST","https://upload.imagekit.io/api/v1/files/upload");
       x.upload.onprogress=function(e){if(e.lengthComputable){q.pct=Math.round(e.loaded/e.total*100);q.status="Uploading "+q.pct+"%";render()}};
       x.onload=function(){var j={};try{j=JSON.parse(x.responseText)}catch(e){}
@@ -247,7 +248,7 @@ input:focus,select:focus{border-color:var(--blue)}
     var folder="/rankholder/"+meta.std+"/"+meta.subject+"/"+meta.kind;
     return authToken().then(function(a){return sendToIK(q,a,folder)}).then(function(j){
       var title=(single&&meta.title)?meta.title:q.file.name.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").trim();
-      return client.from("materials").insert({std:meta.std,subject:meta.subject,kind:meta.kind,title:title.slice(0,150),url:j.url,file_id:j.fileId,file_type:ext(q.file.name),size_bytes:q.file.size}).then(function(r){
+      return client.from("materials").insert({std:meta.std,subject:meta.subject,kind:meta.kind,title:title.slice(0,150),url:j.url,file_id:j.fileId,file_type:ext(q.file.name),size_bytes:q.file.size,is_free:ext(q.file.name)!=="pdf"||$("free").checked}).then(function(r){
         if(r.error)throw new Error("Saved the file, but could not add it to the list: "+r.error.message);
         q.done=true;q.pct=100;q.status="Done";q.cls="ok";render();
       });
@@ -276,7 +277,7 @@ input:focus,select:focus{border-color:var(--blue)}
   $("fstd").addEventListener("change",loadLib);
   function loadLib(){
     if(!client)return;
-    var q=client.from("materials").select("id,std,subject,kind,title,url,file_id,file_type,size_bytes,created_at").order("created_at",{ascending:false}).limit(300);
+    var q=client.from("materials").select("id,std,subject,kind,title,url,file_id,file_type,size_bytes,is_free,price_inr,created_at").order("created_at",{ascending:false}).limit(300);
     var f=$("fstd").value;if(f)q=q.eq("std",f);
     q.then(function(r){
       var ul=$("lib");ul.innerHTML="";
@@ -285,11 +286,18 @@ input:focus,select:focus{border-color:var(--blue)}
       $("lempty").hidden=r.data.length>0;
       r.data.forEach(function(m){
         var li=document.createElement("li"),k=kindOf("x."+(m.file_type||""));
-        li.innerHTML='<span class="ico '+k+'">'+esc((m.file_type||"file").toUpperCase().slice(0,4))+'</span><div class="mid"><a href="'+esc(m.url)+'" target="_blank" rel="noopener">'+esc(m.title)+'</a><div>'+esc(LBL(m.std))+' &middot; '+esc(m.subject)+' &middot; '+(m.kind==="pyq"?"PYQs":"Notes")+(m.size_bytes?' &middot; '+size(m.size_bytes):'')+' &middot; '+new Date(m.created_at).toLocaleDateString("en-IN")+'</div></div>';
+        li.innerHTML='<span class="ico '+k+'">'+esc((m.file_type||"file").toUpperCase().slice(0,4))+'</span><div class="mid"><a href="'+(m.file_type==="pdf"?'#':esc(m.url))+'" target="_blank" rel="noopener" data-id="'+esc(m.id)+'" '+(m.file_type==="pdf"?'data-pdf="1"':'')+'>'+esc(m.title)+'</a><div>'+(m.file_type==="pdf"?(m.is_free?'<b style="color:var(--green)">FREE PDF</b> &middot; ':'<b style="color:#b3263f">LOCKED &#8377;'+(m.price_inr||50)+'</b> &middot; '):'')+esc(LBL(m.std))+' &middot; '+esc(m.subject)+' &middot; '+(m.kind==="pyq"?"PYQs":"Notes")+(m.size_bytes?' &middot; '+size(m.size_bytes):'')+' &middot; '+new Date(m.created_at).toLocaleDateString("en-IN")+'</div></div>';
+        var pa=li.querySelector("a[data-pdf]");if(pa)pa.onclick=function(e){e.preventDefault();openPdf(m.id)};
         var b=document.createElement("button");b.type="button";b.className="bt dan";b.textContent="Delete";
         b.onclick=function(){del(m,b)};li.appendChild(b);ul.appendChild(li);
       });
     });
+  }
+  function openPdf(id){
+    var w=window.open("","_blank");
+    fetch("/api/get-file?id="+encodeURIComponent(id),{headers:{Authorization:"Bearer "+token}})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||!j.url)throw new Error(j.error||"Could not open the PDF.");if(w)w.location.href=j.url})})
+      .catch(function(e){if(w)w.close();say($("lmsg2"),e.message,"er")});
   }
   function del(m,b){
     if(!confirm('Delete "'+m.title+'" from the website? This cannot be undone.'))return;
