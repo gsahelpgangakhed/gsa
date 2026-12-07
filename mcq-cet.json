@@ -1,0 +1,226 @@
+[
+ {
+  "c": "cet",
+  "s": "Biology",
+  "ch": "Sample",
+  "q": "Which enzyme joins the Okazaki fragments during DNA replication?",
+  "o": [
+   "DNA polymerase III",
+   "DNA ligase",
+   "Helicase",
+   "Primase"
+  ],
+  "a": 1,
+  "e": "DNA ligase seals the gaps between Okazaki fragments."
+ },
+ {
+  "c": "cet",
+  "s": "Biology",
+  "ch": "Sample",
+  "q": "Where do the light reactions of photosynthesis take place?",
+  "o": [
+   "Stroma",
+   "Thylakoid membrane",
+   "Mitochondrial matrix",
+   "Cristae"
+  ],
+  "a": 1,
+  "e": "Light reactions occur on the thylakoid membranes of the chloroplast."
+ },
+ {
+  "c": "cet",
+  "s": "Biology",
+  "ch": "Sample",
+  "q": "Which ABO blood group is called the universal donor for red cells?",
+  "o": [
+   "A",
+   "B",
+   "AB",
+   "O"
+  ],
+  "a": 3,
+  "e": "Group O red cells have neither A nor B antigens."
+ },
+ {
+  "c": "cet",
+  "s": "Biology",
+  "ch": "Sample",
+  "q": "Which hormone prepares the body for the fight or flight response?",
+  "o": [
+   "Insulin",
+   "Adrenaline",
+   "Thyroxine",
+   "Oxytocin"
+  ],
+  "a": 1,
+  "e": "Adrenaline is released by the adrenal medulla."
+ },
+ {
+  "c": "cet",
+  "s": "Biology",
+  "ch": "Sample",
+  "q": "How many chromosomes are present in a normal human gamete?",
+  "o": [
+   "46",
+   "23",
+   "22",
+   "44"
+  ],
+  "a": 1,
+  "e": "Gametes are haploid, with 23 chromosomes."
+ },
+ {
+  "c": "cet",
+  "s": "Biology",
+  "ch": "Sample",
+  "q": "The codon AUG codes for which amino acid?",
+  "o": [
+   "Methionine",
+   "Serine",
+   "Glycine",
+   "Leucine"
+  ],
+  "a": 0,
+  "e": "AUG is the start codon and codes for methionine."
+ },
+ {
+  "c": "cet",
+  "s": "Physics",
+  "ch": "Sample",
+  "q": "What is the SI unit of magnetic flux density?",
+  "o": [
+   "Weber",
+   "Tesla",
+   "Henry",
+   "Gauss"
+  ],
+  "a": 1,
+  "e": "Tesla (T) is the SI unit of magnetic flux density."
+ },
+ {
+  "c": "cet",
+  "s": "Physics",
+  "ch": "Sample",
+  "q": "A body of mass 2 kg accelerates at 3 m/s². What is the net force on it?",
+  "o": [
+   "5 N",
+   "6 N",
+   "1.5 N",
+   "9 N"
+  ],
+  "a": 1,
+  "e": "F = m × a = 2 × 3 = 6 N."
+ },
+ {
+  "c": "cet",
+  "s": "Physics",
+  "ch": "Sample",
+  "q": "Which of these is not an electromagnetic wave?",
+  "o": [
+   "X-rays",
+   "Sound waves",
+   "Gamma rays",
+   "Radio waves"
+  ],
+  "a": 1,
+  "e": "Sound is a mechanical wave and needs a medium."
+ },
+ {
+  "c": "cet",
+  "s": "Physics",
+  "ch": "Sample",
+  "q": "The refractive index of a medium is equal to (c = speed of light in vacuum, v = speed in the medium):",
+  "o": [
+   "c / v",
+   "v / c",
+   "c × v",
+   "c − v"
+  ],
+  "a": 0,
+  "e": "n = c / v."
+ },
+ {
+  "c": "cet",
+  "s": "Physics",
+  "ch": "Sample",
+  "q": "The work done by a force acting perpendicular to the displacement is:",
+  "o": [
+   "Maximum",
+   "Zero",
+   "Negative",
+   "Infinite"
+  ],
+  "a": 1,
+  "e": "W = F d cos 90° = 0."
+ },
+ {
+  "c": "cet",
+  "s": "Chemistry",
+  "ch": "Sample",
+  "q": "What is the atomic number of carbon?",
+  "o": [
+   "4",
+   "6",
+   "8",
+   "12"
+  ],
+  "a": 1,
+  "e": "Carbon has 6 protons."
+ },
+ {
+  "c": "cet",
+  "s": "Chemistry",
+  "ch": "Sample",
+  "q": "What is the pH of pure water at 25 °C?",
+  "o": [
+   "0",
+   "7",
+   "14",
+   "1"
+  ],
+  "a": 1,
+  "e": "Pure water is neutral, with pH 7 at 25 °C."
+ },
+ {
+  "c": "cet",
+  "s": "Chemistry",
+  "ch": "Sample",
+  "q": "Which gas is released when zinc reacts with dilute hydrochloric acid?",
+  "o": [
+   "Oxygen",
+   "Hydrogen",
+   "Chlorine",
+   "Nitrogen"
+  ],
+  "a": 1,
+  "e": "Zn + 2HCl → ZnCl₂ + H₂."
+ },
+ {
+  "c": "cet",
+  "s": "Chemistry",
+  "ch": "Sample",
+  "q": "What is the general formula of alkanes?",
+  "o": [
+   "CₙH₂ₙ₊₂",
+   "CₙH₂ₙ",
+   "CₙH₂ₙ₋₂",
+   "CₙHₙ"
+  ],
+  "a": 0,
+  "e": "Alkanes are saturated hydrocarbons: CₙH₂ₙ₊₂."
+ },
+ {
+  "c": "cet",
+  "s": "Chemistry",
+  "ch": "Sample",
+  "q": "What is the hybridisation of carbon in methane?",
+  "o": [
+   "sp",
+   "sp²",
+   "sp³",
+   "dsp²"
+  ],
+  "a": 2,
+  "e": "Four sigma bonds give sp³ hybridisation."
+ }
+]

@@ -538,7 +538,7 @@ function pick(items,n,key){
 function msg(t,link){clear();root.appendChild(el("p","",t));var a=el("a","qbtn alt","Back");a.href=back;root.appendChild(a)}
 
 var BANK=[];
-fetch("questions.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+fetch(M==="cet"?"mcq-cet.json":"questions.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
   var seen={};
   (Array.isArray(j)?j:[]).forEach(function(x){
     if(!x||typeof x.q!=="string"||!Array.isArray(x.o)||x.o.length<2||typeof x.a!=="number"||x.a<0||x.a>=x.o.length)return;
@@ -549,7 +549,7 @@ fetch("questions.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;ret
 
 function poolFor(sub){
   return BANK.filter(function(x){
-    if(M==="cet")return(x.c==="cet"||x.c==="11"||x.c==="12")&&x.s===sub;
+    if(M==="cet")return x.s===sub;
     return x.c===C&&(S==="all"||x.s===S)})}
 
 var instant=true;
@@ -559,7 +559,7 @@ function intro(){
   var total,info;
   if(M==="cet"){
     total=0;Object.keys(CET).forEach(function(k){total+=Math.min(CET[k],poolFor(k).length)});
-    root.appendChild(el("p","","100 MCQs: Biology 50, Physics 25, Chemistry 25. Each question carries 2 marks, so the paper is out of 200 marks. No negative marking. Answers and explanations are shown after you submit."));
+    root.appendChild(el("p","","100 MCQs: Biology 50, Physics 25, Chemistry 25. Each question carries 2 marks, so the paper is out of 200 marks. No negative marking. A fresh random set of 100 every time; questions you have not seen yet come first. Answers and explanations are shown after you submit."));
     root.appendChild(el("p","note","This is a practice pattern for revision. The official MHT-CET 2027 papers are described on the CET page."));
   }else{
     total=Math.min(CFG.n,poolFor().length);

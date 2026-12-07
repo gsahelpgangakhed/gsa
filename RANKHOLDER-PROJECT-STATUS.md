@@ -34,10 +34,12 @@ Last updated: 7 December 2026. This file lists everything finished so far, how i
 - Class 11 and 12 pages also have a banner for 200 mixed MCQs and one for the CET Biology mock test.
 
 ## 4. Quiz (`quiz.html`)
-- **All questions come from one file:** `questions.json` (format in `QUESTIONS-FORMAT.md`). The file now holds only 12 sample questions. Replace it with the real file of 8,000 to 10,000 MCQs.
+- **Two question files (both kept in the website folder, hard-coded, not in Supabase):** `questions.json` for the Class 8 to 12 quizzes (12 sample questions now) and `mcq-cet.json` for the MHT-CET mock test only (16 sample questions now). Replace each with the real file of up to 8,000 to 10,000 MCQs. Format in `QUESTIONS-FORMAT.md`. Both files must be listed in `scripts/build.js` (already done).
 - **Class 8, 9, 10:** 10 MCQs per round, answer shown at once.
 - **Class 11, 12 (advanced):** 200 MCQs per session, a different set every time. Questions the student has not seen on that phone come first. Practice mode (answer after each question) or Exam mode (answers at the end). Question palette, timer, result with subject-wise score, review of wrong answers.
-- **CET Biology mock:** 100 MCQs: Biology 50, Physics 25, Chemistry 25. 2 marks each, out of 200. No negative marking. Uses questions marked class 11, 12 or "cet".
+- **CET Biology mock (PCB, no Mathematics):** 100 MCQs: Biology 50, Physics 25, Chemistry 25. 2 marks each, out of 200. No negative marking. Questions come only from `mcq-cet.json`. Every attempt is a new random set: questions are shuffled, and ones the student has not seen on that phone come first. Mathematics questions in that file are ignored.
+- **Check a big question file before uploading:** `node scripts/check-mcq.js mcq-cet.json` (needs Node.js) shows usable questions per subject, duplicates and the exact problem lines.
+- **Why not Supabase for questions:** 10,000 MCQs are only about 3 to 5 MB, which would also fit the Supabase free plan, so staff-page upload is possible later. For now the decision is to keep them hard-coded in the JSON files.
 - Tested with a 9,100 question file: 200 questions per session, zero repeats between two sessions, correct scoring.
 
 ## 5. MHT-CET and daily official notices
@@ -79,6 +81,7 @@ Last updated: 7 December 2026. This file lists everything finished so far, how i
 - **New files:** `api/get-file.js`, `supabase-materials-pdf.sql` (run once in Supabase after `supabase-materials.sql`).
 - **Old PDFs:** a PDF uploaded before this update is a public file. Delete it in the Staff Panel and upload it again so it becomes private.
 - **Staff** can open any PDF from the Staff Panel list (free or locked).
+- **Download link check:** before giving a link, `api/get-file.js` tests it against ImageKit (three link styles, forced download first, plain link last) and returns the first one ImageKit accepts. If ImageKit rejects all three, the student sees an error with the codes, which usually means a wrong `IK_PRIVATE_KEY` in Vercel or a deleted file.
 
 ## 7. How to upload (Windows cmd, inside the unzipped folder)
 ```
@@ -89,7 +92,7 @@ Log in with the **gsahelpgangakhed** GitHub account. `--force` replaces everythi
 ## 8. Everyday jobs
 | Job | How |
 |---|---|
-| Add real questions | Replace `questions.json` (GitHub > Add file > Upload files) |
+| Add real questions | Replace `questions.json` (Class 8 to 12 quizzes) or `mcq-cet.json` (MHT-CET mock) (GitHub > Add file > Upload files) |
 | Add notes, PYQs, PPT, images | Staff Panel (`staff.html`): choose standard, subject, section, upload |
 | Remove a wrong file | Staff Panel > Uploaded material > Delete |
 | New logo | Replace `assets/logo.jpg` (square, same file name). The current logo is a demo |
@@ -99,7 +102,7 @@ Log in with the **gsahelpgangakhed** GitHub account. `--force` replaces everythi
 ## 9. Pending
 - [ ] Real email, phone and address. Footer and legal pages still show the placeholder `support@rankholder.example`, and the contact page details are demo.
 - [ ] Real Rankholder logo (demo logo in use).
-- [ ] The real `questions.json`.
+- [ ] The real `questions.json` and the real `mcq-cet.json` (Biology, Physics, Chemistry only).
 - [ ] Run `supabase-materials-pdf.sql` once (PDF lock).
 - [ ] Payment gateway (Razorpay) and the webhook that writes to `purchases`. Price is Rs 50 per PDF for now (column `price_inr`).
 - [ ] Do the one-time ImageKit setup in section 6A (SQL, two Vercel keys, test upload).

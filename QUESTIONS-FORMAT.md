@@ -32,6 +32,22 @@ Rules:
 - Write maths and chemistry with plain Unicode: H₂O, x², √, ≤. HTML tags are not supported.
 - Class 11 and 12 quizzes: 200 MCQs per session, new questions every time (questions the student has not seen come first on that phone).
 - Class 8, 9, 10 quizzes: 10 MCQs per session.
-- MHT-CET Biology mock test: 100 MCQs, Biology 50, Physics 25, Chemistry 25, 2 marks each. It uses the Biology, Physics and Chemistry questions with `"c": "11"`, `"c": "12"` or `"c": "cet"`.
+- MHT-CET mock test: 100 MCQs, Biology 50, Physics 25, Chemistry 25, 2 marks each. It does NOT use this file. It uses its own file, `mcq-cet.json` (see below).
 - Duplicate questions are skipped automatically.
 - Upload from the phone: GitHub, open the repository, Add file, Upload files, choose `questions.json`, Commit. Then the site updates.
+
+## mcq-cet.json (MHT-CET mock test only)
+
+A second file in the main folder, same format as above, used only by the MHT-CET mock test. `c` is not needed.
+Use only these three subjects, spelled exactly: `Biology`, `Physics`, `Chemistry`. There is no Mathematics in the PCB mock, and other subjects are ignored.
+
+```json
+[
+  { "s": "Biology", "ch": "Genetics", "q": "The codon AUG codes for which amino acid?",
+    "o": ["Methionine", "Serine", "Glycine", "Leucine"], "a": 0, "e": "AUG is the start codon." }
+]
+```
+
+Each test picks 50 Biology, 25 Physics and 25 Chemistry questions at random, shuffles them, and shows new ones first.
+Put at least a few hundred of each subject so students do not see repeats. 8,000 to 10,000 in total is fine.
+Check the file before uploading: `node scripts/check-mcq.js mcq-cet.json`
