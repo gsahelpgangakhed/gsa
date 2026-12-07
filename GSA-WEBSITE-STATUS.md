@@ -178,8 +178,7 @@ service cloud.firestore {
 - New `privacy.html`, `terms.html`, `disclaimer.html` (draft text, to be reviewed). Footer links point to them.
 
 ## Pending (current)
-- [ ] Firebase config is still empty in every page (`var FB={apiKey:"",authDomain:"",projectId:"",appId:""}`). Student login works only after it is filled.
-- [ ] Supabase config (`var SB=`) for staff login.
+- [ ] Supabase project and keys (see Update 18). Login works only after this.
 - [ ] Real email, phone and address (footer, contact page, legal pages).
 - [ ] Real study material and video lectures.
 - [ ] Confirm surname spelling in the footer.
@@ -195,3 +194,15 @@ service cloud.firestore {
 - Brand name is "Rankholder" (no .in). The place name is not shown anywhere on the site. The Location button still opens Google Maps for the academy area.
 - Premium look: calmer hero, white trust strip under the hero, five class cards in one row, refined cards, buttons and footer.
 - Founder photo restored to the original full-quality file. Demo logo in `assets/logo.jpg`: replace with the real Rankholder logo (square, same file name).
+
+## Update 18 (Supabase login for students and staff)
+- Firebase is removed. Student and staff login both use Supabase (`var SB={url,key}` in every page).
+- Students sign up on the site and get role `student`. Staff accounts are created by the academy in Supabase (Authentication > Users) and marked `role = 'staff'` with SQL. Staff accounts work only in Staff login. Student login refuses staff accounts and Staff login refuses students.
+- Setup steps are in `SUPABASE-SETUP.md`. Run `supabase-setup.sql` once. Put the keys in with GitHub > Actions > Set Supabase keys.
+- Forgot password sends a reset email. The link opens the site and asks for a new password.
+- Pending: the Supabase project, the keys, the staff accounts, and the Site URL in Supabase (https://rankholder.in once the domain is live).
+- Important: the staff check in the browser only decides what the screen shows. Any private data later added (staff tools, answer keys) must be protected with Supabase row level security that checks `profiles.role`.
+
+## Update 19 (Vercel build)
+- Hosting is Vercel + GitHub. `vercel.json` runs `scripts/build.js`, which builds the site into `dist/` and puts the Supabase keys from the Vercel Environment Variables `SB_URL` and `SB_KEY` into every page. A service_role key is refused. Steps: `SUPABASE-SETUP.md`.
+- The GitHub Action "Set Supabase keys" is still there as a backup, but with Vercel it is not needed.

@@ -1,0 +1,33 @@
+name: Set Supabase keys
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Supabase Project URL (https://xxxx.supabase.co)"
+        required: true
+      key:
+        description: "Supabase anon public key (never the service_role key)"
+        required: true
+permissions:
+  contents: write
+jobs:
+  set:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/set-supabase.js
+        env:
+          SB_URL: ${{ inputs.url }}
+          SB_KEY: ${{ inputs.key }}
+      - name: Commit
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "gsa-bot"
+            git config user.email "gsa-bot@users.noreply.github.com"
+            git add -A
+            git commit -m "Set Supabase keys"
+            git push
+          fi

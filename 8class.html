@@ -584,6 +584,11 @@ document.querySelectorAll("[data-k]").forEach(function(el){
     <button class="btn fill" type="submit" style="justify-content:center">Create account</button>
     <p class="note" id="rnote" role="status"></p>
    </form>
+   <form id="pf" novalidate hidden>
+    <div><label for="np">New password</label><div class="pw"><input id="np" type="password" autocomplete="new-password" placeholder="At least 6 characters"><button class="pt" type="button" data-pw="np">Show</button></div></div>
+    <button class="btn fill" type="submit" style="justify-content:center">Save new password</button>
+    <p class="note" id="pn" role="status"></p>
+   </form>
    <div id="acct" hidden><div id="ad"></div><button class="btn fill" id="lo" type="button" style="justify-content:center;width:100%;margin-top:16px">Log out</button></div>
   </div>
  </div>
@@ -618,106 +623,110 @@ document.querySelectorAll("[data-k]").forEach(function(el){
   document.querySelectorAll('[data-login]').forEach(function(b){b.addEventListener('click',openLogin)});
   document.getElementById('dclose').addEventListener('click',function(){dlg.close()});
   dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
-  /* ===== STUDENT AUTH (Firebase) =====
-     Firebase console > Project settings > Your apps > Web app: paste the config values below. */
-  var FB={apiKey:"",authDomain:"",projectId:"",appId:""};
-  var fbp=null,cur=null;
-  function getFB(){
-    if(!FB.apiKey||!FB.projectId)return Promise.resolve(null);
-    if(!fbp){var V="https://www.gstatic.com/firebasejs/10.12.2/";
-      fbp=Promise.all([import(V+"firebase-app.js"),import(V+"firebase-auth.js"),import(V+"firebase-firestore.js")]).then(function(m){
-        var a=m[0].initializeApp(FB);return{A:m[1],F:m[2],au:m[1].getAuth(a),db:m[2].getFirestore(a)}});}
-    return fbp;
-  }
-  var $=function(id){return document.getElementById(id)};
-  function pane(w){
-    $("lf").hidden=w!=="login";$("rf").hidden=w!=="reg";$("acct").hidden=w!=="acct";$("sf").hidden=w!=="staff";$("sacct").hidden=w!=="sacct";$("tabs").hidden=w==="acct"||w==="staff"||w==="sacct";
-    document.querySelectorAll("[data-tab]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.tab===w)});
-    $("dt").textContent=w==="acct"?"My account":w==="reg"?"New student":w==="staff"?"Staff Login":w==="sacct"?"Staff account":"Student Login";
-    $("ds").textContent=w==="acct"||w==="sacct"?"You are logged in.":w==="reg"?"Create your free student account.":w==="staff"?"For academy staff only.":"Welcome back. Log in to continue.";
-    var ff={login:"lu",reg:"rn",staff:"su"}[w];if(ff)setTimeout(function(){$(ff).focus()},60);
-    if(w==="acct")showAcct();if(w==="sacct")showSAcct();
-  }
-  document.querySelectorAll("[data-tab]").forEach(function(b){b.addEventListener("click",function(){pane(b.dataset.tab)})});
-  $("rc").addEventListener("change",function(){$("bw").hidden=!this.value||this.value==="CET"});
-  function bad(id,n,msg){say(n,msg);var f=$(id);f.classList.add("bad");f.focus()}
-  function busy(f,on){var b=f.querySelector("button[type=submit]");b.disabled=on;b.dataset.t=b.dataset.t||b.textContent;b.textContent=on?"Please wait...":b.dataset.t}
-  ["input","change"].forEach(function(t){document.addEventListener(t,function(e){if(e.target.classList)e.target.classList.remove("bad")})});
-  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-pw]");if(!b)return;var i=$(b.dataset.pw),sh=i.type==="password";i.type=sh?"text":"password";b.textContent=sh?"Hide":"Show"});
-  $("rp").addEventListener("input",function(){var v=this.value,s=0;if(v.length>=6)s++;if(v.length>=10)s++;if(/[A-Z]/.test(v)&&/[a-z]/.test(v))s++;if(/\d/.test(v)&&/[^A-Za-z0-9]/.test(v))s++;var m=$("pm");m.style.width=(v?Math.max(s,1)*25:0)+"%";m.style.background=["#d64545","#d64545","#ffb020","#10c79c","#10a37f"][s]});
-  $("fp").addEventListener("click",function(){
-    var n=$("ln"),em=$("lu").value.trim();
-    if(!/^\S+@\S+\.\S+$/.test(em))return bad("lu",n,"Enter your email above, then tap Forgot password.");
-    say(n,"Sending reset link...",true);
-    getFB().then(function(f){if(!f){say(n,NOCFG);return}
-      return f.A.sendPasswordResetEmail(f.au,em).then(function(){say(n,"Reset link sent. Check your inbox and spam folder.",true)})
-    }).catch(function(x){say(n,errMsg(x))});
-  });
-  function say(el,msg,ok){el.style.color=ok?"":"#d64545";el.textContent=msg}
-  function errMsg(e){var c=e&&e.code||"";
-    if(c==="auth/email-already-in-use")return"This email is already registered. Please log in.";
-    if(c==="auth/invalid-credential"||c==="auth/wrong-password"||c==="auth/user-not-found")return"Email or password is incorrect.";
-    if(c==="auth/weak-password")return"Password is too weak. Use at least 6 characters.";
-    if(c==="auth/too-many-requests")return"Too many attempts. Please try again later.";
-    if(c==="permission-denied"||c==="firestore/permission-denied")return"Could not save your details. Please contact the academy.";
-    return"Something went wrong. Please try again.";}
-  var NOCFG="Student login is not connected yet. The academy needs to add the Firebase settings first.";
-  function showAcct(){
-    var s=cur||{};$("ad").innerHTML='<ul class="ad">'+[["Name",s.name],["Standard",s.standard==="CET"?"MHT-CET":"Class "+s.standard],["Board",s.board+" Board"],["Stream",s.stream],["Mobile",s.mobile],["Email",s.email]].map(function(r){return"<li><span>"+r[0]+"</span><b>"+esc(String(r[1]||""))+"</b></li>"}).join("")+"</ul>";
-  }
-  function refreshBtn(){var l=document.querySelector("#loginBtn span");
-    if(l)l.textContent=cur?cur.name.split(" ")[0]:staff?"Staff":"Student Login";
-    $("loginBtn").setAttribute("aria-label",cur||staff?"My account":"Student login");}
-  function setUser(s){cur=s;refreshBtn()}
-  function setStaff(u){staff=u;refreshBtn()}
-  /* ===== STAFF AUTH (Supabase) =====
-     Staff IDs are created directly in Supabase / backend. No staff sign-up here.
-     Supabase > Project settings > API: paste Project URL and anon public key below. */
+  /* ===== LOGIN (Supabase): students and staff =====
+     1) Supabase > Project settings > API: put the Project URL and the anon public key in SB below
+        (or run the "Set Supabase keys" action in GitHub > Actions).
+     2) Run supabase-setup.sql once in the Supabase SQL editor.
+     Staff IDs are created by the academy inside Supabase and marked role = staff.
+     They work only in Staff login. Students cannot become staff from the website. */
   var SB={url:"",key:""};
-  var sbp=null,staff=null;
-  var NOSB="Staff login is not connected yet. The academy needs to add the Supabase settings first.";
+  var sbp=null,cur=null,staff=null,gate=false;
+  var NOSB="Login is not connected yet. The academy needs to add the Supabase settings first.";
   function getSB(){
     if(!SB.url||!SB.key)return Promise.resolve(null);
     if(!sbp)sbp=import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm").then(function(m){return m.createClient(SB.url,SB.key)});
     return sbp;
   }
+  var $=function(id){return document.getElementById(id)};
+  function pane(w){
+    $("lf").hidden=w!=="login";$("rf").hidden=w!=="reg";$("acct").hidden=w!=="acct";$("sf").hidden=w!=="staff";$("sacct").hidden=w!=="sacct";$("pf").hidden=w!=="pf";
+    $("tabs").hidden=w==="acct"||w==="staff"||w==="sacct"||w==="pf";
+    document.querySelectorAll("[data-tab]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.tab===w)});
+    $("dt").textContent=w==="acct"?"My account":w==="reg"?"New student":w==="staff"?"Staff Login":w==="sacct"?"Staff account":w==="pf"?"New password":"Student Login";
+    $("ds").textContent=w==="acct"||w==="sacct"?"You are logged in.":w==="reg"?"Create your free student account.":w==="staff"?"For academy staff only.":w==="pf"?"Choose a new password for your account.":"Welcome back. Log in to continue.";
+    var ff={login:"lu",reg:"rn",staff:"su",pf:"np"}[w];if(ff)setTimeout(function(){$(ff).focus()},60);
+    if(w==="acct")showAcct();if(w==="sacct")showSAcct();
+  }
+  document.querySelectorAll("[data-tab]").forEach(function(b){b.addEventListener("click",function(){pane(b.dataset.tab)})});
+  $("rc").addEventListener("change",function(){$("bw").hidden=!this.value||this.value==="CET"});
+  function say(el,msg,ok){el.style.color=ok?"":"#d64545";el.textContent=msg}
+  function bad(id,n,msg){say(n,msg);var f=$(id);f.classList.add("bad");f.focus()}
+  function busy(f,on){var b=f.querySelector("button[type=submit]");b.disabled=on;b.dataset.t=b.dataset.t||b.textContent;b.textContent=on?"Please wait...":b.dataset.t}
+  ["input","change"].forEach(function(t){document.addEventListener(t,function(e){if(e.target.classList)e.target.classList.remove("bad")})});
+  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-pw]");if(!b)return;var i=$(b.dataset.pw),sh=i.type==="password";i.type=sh?"text":"password";b.textContent=sh?"Hide":"Show"});
+  $("rp").addEventListener("input",function(){var v=this.value,s=0;if(v.length>=6)s++;if(v.length>=10)s++;if(/[A-Z]/.test(v)&&/[a-z]/.test(v))s++;if(/\d/.test(v)&&/[^A-Za-z0-9]/.test(v))s++;var m=$("pm");m.style.width=(v?Math.max(s,1)*25:0)+"%";m.style.background=["#d64545","#d64545","#ffb020","#10c79c","#10a37f"][s]});
+  function errMsg(e){var m=String(e&&e.message||"").toLowerCase(),st=e&&e.status;
+    if(m.indexOf("already registered")>-1||m.indexOf("already been registered")>-1)return"This email is already registered. Please log in.";
+    if(m.indexOf("invalid login")>-1||m.indexOf("invalid credentials")>-1)return"Email or password is incorrect.";
+    if(m.indexOf("not confirmed")>-1)return"Please confirm your email first. Check your inbox and spam folder.";
+    if(m.indexOf("at least")>-1||m.indexOf("weak")>-1)return"Password is too weak. Use at least 6 characters.";
+    if(st===429||m.indexOf("rate limit")>-1||m.indexOf("too many")>-1)return"Too many attempts. Please try again later.";
+    return"Something went wrong. Please try again.";}
+  function esc(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function showAcct(){
+    var s=cur||{};$("ad").innerHTML='<ul class="ad">'+[["Name",s.name],["Standard",s.standard==="CET"?"MHT-CET":s.standard?"Class "+s.standard:""],["Board",s.board?s.board+" Board":""],["Stream",s.stream],["Mobile",s.mobile],["Email",s.email]].map(function(r){return"<li><span>"+r[0]+"</span><b>"+esc(String(r[1]||""))+"</b></li>"}).join("")+"</ul>";
+  }
   function showSAcct(){
-    var u=staff||{},md=u.user_metadata||{},am=u.app_metadata||{};
-    $("sad").innerHTML='<ul class="ad">'+[["Email",u.email],["Role",md.role||am.role||"Staff"]].map(function(r){return"<li><span>"+r[0]+"</span><b>"+esc(String(r[1]||""))+"</b></li>"}).join("")+"</ul>";
+    var u=staff||{};$("sad").innerHTML='<ul class="ad">'+[["Email",u.email],["Role","Staff"]].map(function(r){return"<li><span>"+r[0]+"</span><b>"+esc(String(r[1]||""))+"</b></li>"}).join("")+"</ul>";
+  }
+  function refreshBtn(){var l=document.querySelector("#loginBtn span");
+    if(l)l.textContent=cur?String(cur.name||"Student").split(" ")[0]:staff?"Staff":"Student Login";
+    $("loginBtn").setAttribute("aria-label",cur||staff?"My account":"Student login");}
+  function setUser(s){cur=s;refreshBtn()}
+  function setStaff(u){staff=u;refreshBtn()}
+  function loadProfile(c,u){
+    return c.from("profiles").select("role,full_name,mobile,standard,board,stream").eq("id",u.id).maybeSingle().then(function(r){
+      if(r&&r.error)return{role:"student",_err:true,full_name:(u.email||"").split("@")[0]};
+      if(r&&r.data)return r.data;
+      var m=u.user_metadata||{};return{role:"student",full_name:m.full_name||(u.email||"").split("@")[0],mobile:m.mobile||"",standard:m.standard||"",board:m.board||"",stream:"Science"};
+    });
+  }
+  function toUser(p,u){return{name:p.full_name||(u.email||"").split("@")[0],standard:p.standard||"",board:p.board||"",stream:p.stream||"Science",mobile:p.mobile||"",email:u.email}}
+  function applySession(c,sess){
+    if(!sess||!sess.user){setUser(null);setStaff(null);return Promise.resolve()}
+    return loadProfile(c,sess.user).then(function(p){
+      if(p.role==="staff"){setUser(null);setStaff({email:sess.user.email})}
+      else{setStaff(null);setUser(toUser(p,sess.user))}
+    });
   }
   $("tostaff").addEventListener("click",function(){pane("staff")});
   $("tostud").addEventListener("click",function(){pane("login")});
-  $("sf").addEventListener("submit",function(e){
-    e.preventDefault();var n=$("sn"),em=$("su").value.trim(),pw=$("sp").value;
-    if(!/^\S+@\S+\.\S+$/.test(em))return bad("su",n,"Enter a valid email address.");
-    if(!pw)return bad("sp",n,"Enter your password.");
-    say(n,"Logging in...",true);busy($("sf"),true);
-    getSB().then(function(c){
-      if(!c){say(n,NOSB);return}
-      return c.auth.signInWithPassword({email:em,password:pw}).then(function(r){
-        if(r.error)throw r.error;
-        setStaff(r.data.user);$("sf").reset();say(n,"",true);pane("sacct")})
-    }).catch(function(x){say(n,x&&/invalid/i.test(x.message||"")?"Email or password is incorrect.":"Something went wrong. Please try again.")}).then(function(){busy($("sf"),false)});
-  });
-  $("slo").addEventListener("click",function(){
-    getSB().then(function(c){return c&&c.auth.signOut()}).then(function(){setStaff(null);dlg.close();toast.textContent="You are logged out.";toast.classList.add("show");setTimeout(function(){toast.classList.remove("show")},2200)});
-  });
-  if(SB.url&&SB.key)getSB().then(function(c){
-    c.auth.getSession().then(function(r){if(r.data&&r.data.session)setStaff(r.data.session.user)});
-    c.auth.onAuthStateChange(function(ev,sess){setStaff(sess?sess.user:null)});
+  $("fp").addEventListener("click",function(){
+    var n=$("ln"),em=$("lu").value.trim();
+    if(!/^\S+@\S+\.\S+$/.test(em))return bad("lu",n,"Enter your email above, then tap Forgot password.");
+    say(n,"Sending reset link...",true);
+    getSB().then(function(c){if(!c){say(n,NOSB);return}
+      return c.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname}).then(function(r){if(r.error)throw r.error;say(n,"Reset link sent. Check your inbox and spam folder.",true)})
+    }).catch(function(x){say(n,errMsg(x))});
   });
   $("lf").addEventListener("submit",function(e){
     e.preventDefault();var n=$("ln"),em=$("lu").value.trim(),pw=$("lp").value;
     if(!/^\S+@\S+\.\S+$/.test(em))return bad("lu",n,"Enter a valid email address.");
     if(!pw)return bad("lp",n,"Enter your password.");
-    say(n,"Logging in...",true);busy($("lf"),true);
-    getFB().then(function(f){
-      if(!f){say(n,NOCFG);return}
-      return f.A.signInWithEmailAndPassword(f.au,em,pw).then(function(c){
-        return f.F.getDoc(f.F.doc(f.db,"students",c.user.uid)).then(function(d){
-          setUser(d.exists()?d.data():{name:em.split("@")[0],email:em,standard:"",board:"",stream:"Science",mobile:""});
-          $("lf").reset();say(n,"",true);pane("acct")})})
-    }).catch(function(x){say(n,errMsg(x))}).then(function(){busy($("lf"),false)});
+    say(n,"Logging in...",true);busy($("lf"),true);gate=true;
+    getSB().then(function(c){
+      if(!c){say(n,NOSB);return}
+      return c.auth.signInWithPassword({email:em,password:pw}).then(function(r){
+        if(r.error)throw r.error;
+        return loadProfile(c,r.data.user).then(function(p){
+          if(p.role==="staff")return c.auth.signOut().then(function(){say(n,"This is a staff account. Please use Staff login.")});
+          setStaff(null);setUser(toUser(p,r.data.user));$("lf").reset();say(n,"",true);pane("acct")})})
+    }).catch(function(x){say(n,errMsg(x))}).then(function(){gate=false;busy($("lf"),false)});
+  });
+  $("sf").addEventListener("submit",function(e){
+    e.preventDefault();var n=$("sn"),em=$("su").value.trim(),pw=$("sp").value;
+    if(!/^\S+@\S+\.\S+$/.test(em))return bad("su",n,"Enter a valid email address.");
+    if(!pw)return bad("sp",n,"Enter your password.");
+    say(n,"Logging in...",true);busy($("sf"),true);gate=true;
+    getSB().then(function(c){
+      if(!c){say(n,NOSB);return}
+      return c.auth.signInWithPassword({email:em,password:pw}).then(function(r){
+        if(r.error)throw r.error;
+        return loadProfile(c,r.data.user).then(function(p){
+          if(p._err)return c.auth.signOut().then(function(){say(n,"Staff roles are not set up yet. Please contact the academy.")});
+          if(p.role!=="staff")return c.auth.signOut().then(function(){say(n,"This account is not a staff account. Please use Student login.")});
+          setUser(null);setStaff({email:r.data.user.email});$("sf").reset();say(n,"",true);pane("sacct")})})
+    }).catch(function(x){say(n,errMsg(x))}).then(function(){gate=false;busy($("sf"),false)});
   });
   $("rf").addEventListener("submit",function(e){
     e.preventDefault();var n=$("rnote");
@@ -728,23 +737,41 @@ document.querySelectorAll("[data-k]").forEach(function(el){
     if(!/^\S+@\S+\.\S+$/.test(s.email))return bad("re",n,"Enter a valid email address.");
     if(pw.length<6)return bad("rp",n,"Password must be at least 6 characters.");
     if(!s.standard)return bad("rc",n,"Select your standard.");
-    say(n,"Creating your account...",true);busy($("rf"),true);
-    getFB().then(function(f){
-      if(!f){say(n,NOCFG);return}
-      return f.A.createUserWithEmailAndPassword(f.au,s.email,pw).then(function(c){
-        var rec=Object.assign({},s,{uid:c.user.uid,createdAt:f.F.serverTimestamp()});
-        return f.F.setDoc(f.F.doc(f.db,"students",c.user.uid),rec).then(function(){
-          setUser(s);$("rf").reset();$("bw").hidden=true;say(n,"",true);pane("acct")})})
-    }).catch(function(x){say(n,errMsg(x))}).then(function(){busy($("rf"),false)});
+    say(n,"Creating your account...",true);busy($("rf"),true);gate=true;
+    getSB().then(function(c){
+      if(!c){say(n,NOSB);return}
+      return c.auth.signUp({email:s.email,password:pw,options:{data:{full_name:s.name,mobile:s.mobile,standard:s.standard,board:s.board}}}).then(function(r){
+        if(r.error)throw r.error;
+        var u=r.data.user;
+        if(u&&u.identities&&u.identities.length===0)throw{message:"User already registered"};
+        $("rf").reset();$("bw").hidden=true;
+        if(!r.data.session){say(n,"Account created. We sent a confirmation link to your email. Confirm it, then log in.",true);return}
+        setStaff(null);setUser(s);say(n,"",true);pane("acct")})
+    }).catch(function(x){say(n,errMsg(x))}).then(function(){gate=false;busy($("rf"),false)});
   });
-  $("lo").addEventListener("click",function(){
-    getFB().then(function(f){return f&&f.A.signOut(f.au)}).then(function(){setUser(null);dlg.close();toast.textContent="You are logged out.";toast.classList.add("show");setTimeout(function(){toast.classList.remove("show")},2200)});
+  $("pf").addEventListener("submit",function(e){
+    e.preventDefault();var n=$("pn"),v=$("np").value;
+    if(v.length<6)return bad("np",n,"Password must be at least 6 characters.");
+    say(n,"Saving...",true);busy($("pf"),true);
+    getSB().then(function(c){return c.auth.updateUser({password:v}).then(function(r){
+      if(r.error)throw r.error;
+      return c.auth.getSession().then(function(s){return applySession(c,s.data.session)}).then(function(){$("pf").reset();say(n,"Password changed.",true);setTimeout(function(){pane(cur?"acct":staff?"sacct":"login")},900)})})
+    }).catch(function(x){say(n,errMsg(x))}).then(function(){busy($("pf"),false)});
   });
-  if(FB.apiKey&&FB.projectId)getFB().then(function(f){
-    f.A.onAuthStateChanged(f.au,function(u){
-      if(!u){setUser(null);return}
-      f.F.getDoc(f.F.doc(f.db,"students",u.uid)).then(function(d){setUser(d.exists()?d.data():{name:u.email.split("@")[0],email:u.email,standard:"",board:"",stream:"Science",mobile:""})});
-    })});
+  function logout(){
+    getSB().then(function(c){return c&&c.auth.signOut()}).then(function(){setUser(null);setStaff(null);dlg.close();toast.textContent="You are logged out.";toast.classList.add("show");setTimeout(function(){toast.classList.remove("show")},2200)});
+  }
+  $("lo").addEventListener("click",logout);
+  $("slo").addEventListener("click",logout);
+  if(SB.url&&SB.key)getSB().then(function(c){
+    c.auth.getSession().then(function(r){return applySession(c,r.data&&r.data.session)});
+    c.auth.onAuthStateChange(function(ev,sess){
+      if(ev==="PASSWORD_RECOVERY"){openLogin();pane("pf");return}
+      if(ev==="SIGNED_OUT"){setUser(null);setStaff(null);return}
+      if(gate)return;
+      setTimeout(function(){applySession(c,sess)},0);
+    });
+  });
   var cf=document.getElementById('form');if(cf)cf.addEventListener('submit',function(e){
     e.preventDefault();
     var n=document.getElementById('n').value.trim(),em=document.getElementById('e').value.trim(),note=document.getElementById('fnote');
