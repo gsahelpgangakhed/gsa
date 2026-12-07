@@ -37,8 +37,26 @@ module.exports = async (req, res) => {
     const m = /^(https:\/\/ik\.imagekit\.io\/[^/]+)\/(.+)$/.exec(f.url);
     if (!m) { res.status(500).json({ error: "Bad file address." }); return; }
     const exp = Math.floor(Date.now() / 1000) + 15 * 60;
-    const withAttach = f.url + (f.url.includes("?") ? "&" : "?") + "ik-attachment=true";
-    const sig = crypto.createHmac("sha1", priv).update(withAttach.replace(m[1] + "/", "") + exp).digest("hex");
-    res.status(200).json({ url: withAttach + "&ik-t=" + exp + "&ik-s=" + sig });
+    const rel = f.url.replace(m[1] + "/", ""), sep = f.url.includes("?") ? "&" : "?";
+    const sign = (str) => crypto.createHmac("sha1", priv).update(str + exp).digest("hex");
+    // ImageKit's signed-link rules are checked here before a link is handed out.
+    // Try: forced download (attachment signed), forced download (attachment added after the signature), plain link.
+    const variants = [
+      f.url + sep + "ik-attachment=true&ik-t=" + exp + "&ik-s=" + sign(rel + sep + "ik-attachment=true"),
+      f.url + sep + "ik-t=" + exp + "&ik-s=" + sign(rel) + "&ik-attachment=true",
+      f.url + sep + "ik-t=" + exp + "&ik-s=" + sign(rel)
+    ];
+    const seen = [];
+    for (const v of variants) {
+      try {
+        const r = await fetch(v, { headers: { Range: "bytes=0-0" } });
+        try { if (r.body && r.body.cancel) await r.body.cancel(); } catch (e) {}
+        seen.push(r.status);
+        if (r.status === 200 || r.status === 206) { res.status(200).json({ url: v }); return; }
+      } catch (e) { seen.push(0); }
+    }
+    if (seen.every((x) => x === 0)) { res.status(200).json({ url: variants[2] }); return; }
+    res.status(502).json({ error: "ImageKit rejected the download link (code " + seen.join(", ") + "). Check IK_PRIVATE_KEY in Vercel and that the file still exists in ImageKit." });
+    return;
   } catch (e) { res.status(500).json({ error: "Something went wrong. Please try again." }); }
 };
