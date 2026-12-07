@@ -459,23 +459,70 @@ footer h4{text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:var
 <main>
 <div class="page active" id="p-notes">
   <div class="phead"><div class="wrap"><a class="crumb" href="materials.html"><svg class="i"><use href="#back"/></svg>Study Material</a><h1>Notes</h1><p>Short, exam-ready notes.</p></div></div>
-  <section class="s"><div class="wrap two">
-    <div>
-      <div class="ic"><svg class="i"><use href="#note"/></svg></div>
-      <h2 class="t">About Notes</h2>
-      <p class="sub">Short, exam-ready notes for quick revision.</p>
-      <p style="color:var(--muted)">The full list of what is included will appear here when the material is published.</p>
-    </div>
-    <div class="pbox">
-      <span class="badge"><svg class="i"><use href="#clock"/></svg>Coming soon</span>
-      <p class="plabel">Notes</p>
-      <div class="amt">&#8377;100</div>
-      <button class="btn fill" type="button" data-soon="Notes" style="justify-content:center;width:100%">Buy for &#8377;100</button>
-      <p class="pnote">Payment will open when this material goes live.</p>
-    </div>
+  <section class="s"><div class="wrap" style="max-width:860px">
+    <p class="minfo" id="minfo">Log in as a student to download. Free PDFs open after login. Locked PDFs need a &#8377;50 payment (online payment coming soon).</p>
+    <div class="mfil"><label for="mc">Class</label><select id="mc"><option value="">All classes</option><option value="8">Class 8th</option><option value="9">Class 9th</option><option value="10">Class 10th</option><option value="11">Class 11th</option><option value="12">Class 12th</option><option value="CET">MHT-CET</option></select></div>
+    <div id="mlist" aria-live="polite"><span class="soonb">Loading...</span></div>
   </div></section>
 </div>
 </main>
+<script>
+(function(){
+var KIND="notes",ORDER=["8","9","10","11","12","CET"];
+var LOCK='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+var st=document.createElement("style");st.textContent=".mfil{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 16px}.mfil label{font-weight:700}.mfil select{height:44px;padding:0 12px;border:1.5px solid #dfe4ff;border-radius:12px;background:#fff;font:inherit;min-width:180px}.minfo{margin:0 0 16px;padding:12px 16px;border-radius:12px;background:#eef1ff;border:1px solid #dfe4ff;color:#1a1d3f;font-size:15px}.mcard{background:#fff;border:1px solid #dfe4ff;border-radius:16px;padding:16px 18px;margin-bottom:16px}.mcard h3{font-size:20px;margin:0 0 6px}.mcard h4{font:800 15px var(--body);color:#566080;margin:12px 0 4px}.mcard ul{margin:0;padding-left:18px}.mcard li{margin:6px 0;word-break:break-word}.mcard a{color:#2f5bff}.pdfb{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:5px 13px;border-radius:99px;border:1px solid #b9c6f5;background:#eef1ff;color:#12143a;font:700 13px inherit;cursor:pointer}.pdfb.pd{background:#fff7dd;border-color:#ffd978;color:#8a5b00}.pdfb:disabled{opacity:.6;cursor:wait}.pdfn{display:block;color:#b3263f;font-size:13px;font-weight:700}.soonb{display:inline-block;padding:3px 11px;border-radius:99px;background:#fff7dd;border:1px solid #ffd978;color:#8a5b00;font-size:13px;font-weight:700}";document.head.appendChild(st);
+var box=document.getElementById("mlist"),sel=document.getElementById("mc"),info=document.getElementById("minfo"),rows=[];
+function lbl(s){return s==="CET"?"MHT-CET":"Class "+s+"th"}
+function token(){try{var S=window.RHSB,ref=S.url.replace("https://","").split(".")[0],ss=JSON.parse(localStorage.getItem("sb-"+ref+"-auth-token")||"null");if(ss&&ss.access_token&&ss.expires_at>Date.now()/1000+20)return ss.access_token}catch(e){}return""}
+function soon(t){var s=document.createElement("span");s.className="soonb";s.textContent=t;return s}
+function getPdf(m,b,n){
+  var tk=token();n.textContent="";
+  if(!tk){n.textContent="Please log in as a student to download.";var lb=document.getElementById("loginBtn");if(lb)lb.click();return}
+  b.disabled=true;
+  fetch("/api/get-file?id="+encodeURIComponent(m.id),{headers:{Authorization:"Bearer "+tk}}).then(function(r){return r.json().then(function(j){
+    b.disabled=false;
+    if(r.ok&&j.url){location.href=j.url;return}
+    n.textContent=j.locked?"Locked. Pay \u20B9"+(Number(j.price)||50)+" to download (online payment coming soon).":(j.error||"Could not download.");
+  })}).catch(function(){b.disabled=false;n.textContent="Network problem. Please try again."});
+}
+function render(){
+  box.innerHTML="";info.hidden=!!token();
+  var f=sel.value,g={};
+  rows.forEach(function(r){if(f&&r.std!==f)return;(g[r.std]=g[r.std]||{});(g[r.std][r.subject]=g[r.std][r.subject]||[]).push(r)});
+  var any=false;
+  ORDER.forEach(function(std){
+    var gs=g[std];if(!gs)return;any=true;
+    var c=document.createElement("div");c.className="mcard";var h=document.createElement("h3");h.textContent=lbl(std);c.appendChild(h);
+    Object.keys(gs).forEach(function(sub){
+      var h4=document.createElement("h4");h4.textContent=sub;c.appendChild(h4);
+      var ul=document.createElement("ul");
+      gs[sub].forEach(function(m){
+        var li=document.createElement("li");
+        if(m.file_type==="pdf"){
+          li.appendChild(document.createTextNode(m.title));
+          var b=document.createElement("button"),n=document.createElement("small");b.type="button";n.className="pdfn";
+          var free=m.is_free!==false,pr=Number(m.price_inr)||50;
+          if(free){b.className="pdfb";b.textContent="Download free"}
+          else{b.className="pdfb pd";b.setAttribute("aria-label","Locked. Pay \u20B9"+pr);b.innerHTML=LOCK+"\u00A0\u20B9"+pr}
+          b.onclick=function(){getPdf(m,b,n)};li.appendChild(b);li.appendChild(n);
+        }else{var a=document.createElement("a");a.href=m.url;a.target="_blank";a.rel="noopener";a.textContent=m.title;li.appendChild(a)}
+        ul.appendChild(li)});
+      c.appendChild(ul)});
+    box.appendChild(c)});
+  if(!any)box.appendChild(soon("Coming soon"));
+}
+sel.addEventListener("change",render);
+window.addEventListener("load",function(){
+  var S=window.RHSB;
+  if(!S||!S.url||!S.key){render();return}
+  var h={apikey:S.key};if(S.key.indexOf("eyJ")===0)h.Authorization="Bearer "+S.key;
+  fetch(S.url+"/rest/v1/materials?select=id,std,subject,title,url,file_type,is_free,price_inr&kind=eq."+KIND+"&order=created_at.desc&limit=1000",{headers:h})
+    .then(function(r){return r.ok?r.json():[]}).catch(function(){return[]}).then(function(d){
+      rows=d.filter(function(r){return/^https:\/\/ik\.imagekit\.io\//.test(r.url)});render()});
+});
+})();
+</script>
+
 
 <footer><div class="wrap">
   <div class="fg">
@@ -568,7 +615,7 @@ footer h4{text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:var
      2) Run supabase-setup.sql once in the Supabase SQL editor.
      Staff IDs are created by the academy inside Supabase and marked role = staff.
      They work only in Staff login. Students cannot become staff from the website. */
-  var SB={url:"",key:""};
+  var SB={url:"",key:""};window.RHSB=SB;
   var sbp=null,cur=null,staff=null,gate=false;
   var NOSB="Login is not connected yet. The academy needs to add the Supabase settings first.";
   function getSB(){

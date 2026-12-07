@@ -484,15 +484,16 @@ footer h4{text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:var
   <section class="s"><div class="wrap">
     <h2 class="t">MHT-CET study material</h2>
     <p class="sub">Notes and previous year questions added by the academy. New files appear here automatically.</p>
-    <style>.cmg{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.cmc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}.cmc h3{font-size:19px;margin:0 0 6px}.cmc .sr{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.cmc .sr b{min-width:54px}.cmc .v{flex:1;min-width:0}.cmc ul{margin:0;padding-left:18px}.cmc li{margin:4px 0;word-break:break-word}.soonb{display:inline-block;padding:3px 11px;border-radius:99px;background:#fff7dd;border:1px solid #ffd978;color:#8a5b00;font-size:13px;font-weight:700}@media(max-width:720px){.cmg{grid-template-columns:1fr}}</style>
-    <div class="cmg"><div class="cmc"><h3>Physics</h3><div class="sr"><b>Notes</b><div class="v" data-k="Physics|notes"></div></div><div class="sr"><b>PYQs</b><div class="v" data-k="Physics|pyq"></div></div></div><div class="cmc"><h3>Chemistry</h3><div class="sr"><b>Notes</b><div class="v" data-k="Chemistry|notes"></div></div><div class="sr"><b>PYQs</b><div class="v" data-k="Chemistry|pyq"></div></div></div><div class="cmc"><h3>Mathematics</h3><div class="sr"><b>Notes</b><div class="v" data-k="Mathematics|notes"></div></div><div class="sr"><b>PYQs</b><div class="v" data-k="Mathematics|pyq"></div></div></div><div class="cmc"><h3>Biology</h3><div class="sr"><b>Notes</b><div class="v" data-k="Biology|notes"></div></div><div class="sr"><b>PYQs</b><div class="v" data-k="Biology|pyq"></div></div></div></div>
+    <style>.cmg{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.cmc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}.cmc h3{font-size:19px;margin:0 0 6px}.cmc .sr{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.cmc .sr b{min-width:96px}.cmc .v{flex:1;min-width:0}.cmc ul{margin:0;padding-left:18px}.cmc li{margin:4px 0;word-break:break-word}.soonb{display:inline-block;padding:3px 11px;border-radius:99px;background:#fff7dd;border:1px solid #ffd978;color:#8a5b00;font-size:13px;font-weight:700}@media(max-width:720px){.cmg{grid-template-columns:1fr}}</style>
+    <div class="cmg"><div class="cmc"><h3>Physics</h3><div class="sr"><b>Notes</b><div class="v" data-k="Physics|notes"></div></div><div class="sr"><b>PYQs</b><div class="v" data-k="Physics|pyq"></div></div><div class="sr"><b>Question Bank</b><div class="v" data-k="Physics|qbank"></div></div><div class="sr"><b>Answer Bank</b><div class="v" data-k="Physics|answerkey"></div></div></div><div class="cmc"><h3>Chemistry</h3><div class="sr"><b>Notes</b><div class="v" data-k="Chemistry|notes"></div></div><div class="sr"><b>PYQs</b><div class="v" data-k="Chemistry|pyq"></div></div><div class="sr"><b>Question Bank</b><div class="v" data-k="Chemistry|qbank"></div></div><div class="sr"><b>Answer Bank</b><div class="v" data-k="Chemistry|answerkey"></div></div></div><div class="cmc"><h3>Mathematics</h3><div class="sr"><b>Notes</b><div class="v" data-k="Mathematics|notes"></div></div><div class="sr"><b>PYQs</b><div class="v" data-k="Mathematics|pyq"></div></div><div class="sr"><b>Question Bank</b><div class="v" data-k="Mathematics|qbank"></div></div><div class="sr"><b>Answer Bank</b><div class="v" data-k="Mathematics|answerkey"></div></div></div><div class="cmc"><h3>Biology</h3><div class="sr"><b>Notes</b><div class="v" data-k="Biology|notes"></div></div><div class="sr"><b>PYQs</b><div class="v" data-k="Biology|pyq"></div></div><div class="sr"><b>Question Bank</b><div class="v" data-k="Biology|qbank"></div></div><div class="sr"><b>Answer Bank</b><div class="v" data-k="Biology|answerkey"></div></div></div></div>
   </div></section>
 <script>
-var MAT={"Physics":{"notes":[],"pyq":[]},"Chemistry":{"notes":[],"pyq":[]},"Mathematics":{"notes":[],"pyq":[]},"Biology":{"notes":[],"pyq":[]}};
+var MAT={"Physics":{"notes":[],"pyq":[],"qbank":[],"answerkey":[]},"Chemistry":{"notes":[],"pyq":[],"qbank":[],"answerkey":[]},"Mathematics":{"notes":[],"pyq":[],"qbank":[],"answerkey":[]},"Biology":{"notes":[],"pyq":[],"qbank":[],"answerkey":[]}};
 var STD="CET";
 function renderMat(){
-var cs=document.createElement("style");cs.textContent=".pdfb{margin-left:8px;padding:5px 13px;border-radius:99px;border:1px solid #b9c6f5;background:#eef1ff;color:#12143a;font:700 13px inherit;cursor:pointer}.pdfb.pd{background:#fff7dd;border-color:#ffd978;color:#8a5b00}.pdfb:disabled{opacity:.6;cursor:wait}.pdfn{display:block;color:#b3263f;font-size:13px;font-weight:700}";
-if(!document.getElementById("pdfcss")){cs.id="pdfcss";document.head.appendChild(cs)}
+var LOCK='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+if(!document.getElementById("pdfcss")){var cs=document.createElement("style");cs.id="pdfcss";cs.textContent=".qt{margin-right:8px}.ql{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}.qbtn.alt{background:#fff;color:#12143a;border:1px solid #dfe4ff}.pdfb{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:5px 13px;border-radius:99px;border:1px solid #b9c6f5;background:#eef1ff;color:#12143a;font:700 13px inherit;cursor:pointer}.pdfb.pd{background:#fff7dd;border-color:#ffd978;color:#8a5b00}.pdfb:disabled{opacity:.6;cursor:wait}.pdfn{display:block;color:#b3263f;font-size:13px;font-weight:700}.soonb{display:inline-block;padding:3px 11px;border-radius:99px;background:#fff7dd;border:1px solid #ffd978;color:#8a5b00;font-size:13px;font-weight:700}";document.head.appendChild(cs);
+  document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".qt");if(!t)return;var l=t.parentNode.querySelector(".ql"),o=l.hidden;l.hidden=!o;t.setAttribute("aria-expanded",String(o))})}
 document.querySelectorAll("[data-k]").forEach(function(el){
   var k=el.getAttribute("data-k").split("|"),list=(MAT[k[0]]||{})[k[1]]||[];
   el.innerHTML="";
@@ -503,7 +504,8 @@ document.querySelectorAll("[data-k]").forEach(function(el){
     if(m.pdf){
       li.appendChild(document.createTextNode(m.t));
       var b=document.createElement("button"),n=document.createElement("small");b.type="button";n.className="pdfn";
-      b.className="pdfb"+(m.free?"":" pd");b.textContent=m.free?"Download PDF (free)":"Download PDF \u20B9"+m.price;
+      if(m.free){b.className="pdfb";b.textContent="Download free"}
+      else{b.className="pdfb pd";b.setAttribute("aria-label","Locked. Pay \u20B9"+(Number(m.price)||50));b.innerHTML=LOCK+"\u00A0\u20B9"+(Number(m.price)||50)}
       b.onclick=function(){getPdf(m,b,n)};li.appendChild(b);li.appendChild(n);
     }else{var a=document.createElement("a");a.href=m.u;a.target="_blank";a.rel="noopener";a.textContent=m.t;li.appendChild(a)}
     ul.appendChild(li)});
@@ -520,7 +522,7 @@ function getPdf(m,b,n){
   fetch("/api/get-file?id="+encodeURIComponent(m.id),{headers:{Authorization:"Bearer "+tk}}).then(function(r){return r.json().then(function(j){
     b.disabled=false;
     if(r.ok&&j.url){location.href=j.url;return}
-    n.textContent=j.locked?"Locked. Pay \u20B9"+(j.price||50)+" to download (online payment coming soon).":(j.error||"Could not download.");
+    n.textContent=j.locked?"Locked. Pay \u20B9"+(Number(j.price)||50)+" to download (online payment coming soon).":(j.error||"Could not download.");
   })}).catch(function(){b.disabled=false;n.textContent="Network problem. Please try again."});
 }
 renderMat();

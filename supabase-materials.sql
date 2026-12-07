@@ -13,7 +13,7 @@ create table if not exists public.materials (
   id uuid primary key default gen_random_uuid(),
   std text not null check (std in ('8','9','10','11','12','CET')),
   subject text not null check (subject in ('Science','Mathematics','Physics','Chemistry','Biology')),
-  kind text not null check (kind in ('notes','pyq')),
+  kind text not null check (kind in ('notes','pyq','qbank','answerkey')),
   title text not null check (char_length(title) between 1 and 150),
   url text not null check (url like 'https://ik.imagekit.io/%'),
   file_id text not null,

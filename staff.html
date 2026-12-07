@@ -106,7 +106,7 @@ input:focus,select:focus{border-color:var(--blue)}
         <div class="f"><label for="std">Standard</label>
           <select id="std"><option value="">Select standard</option><option value="8">Class 8th</option><option value="9">Class 9th</option><option value="10">Class 10th</option><option value="11">Class 11th</option><option value="12">Class 12th</option><option value="CET">MHT-CET</option></select></div>
         <div class="f"><label for="sub">Subject</label><select id="sub" disabled><option value="">Select standard first</option></select></div>
-        <div class="f"><label for="kind">Section</label><select id="kind"><option value="notes">Notes</option><option value="pyq">PYQs</option></select></div>
+        <div class="f"><label for="kind">Section</label><select id="kind"><option value="notes">Notes</option><option value="pyq">PYQs</option><option value="qbank">Question Bank</option><option value="answerkey">Answer Bank</option></select></div>
       </div>
       <label style="display:flex;gap:10px;align-items:flex-start;font-weight:600;margin:0 0 14px;cursor:pointer"><input type="checkbox" id="free" style="width:20px;height:20px;margin-top:2px"><span>Free PDF (any logged-in student can download). Leave unticked to lock the PDF at ₹50.<br><small style="color:var(--muted);font-weight:400">Applies to PDF files only. PPT and images stay free. PDFs are always stored privately.</small></span></label>
       <label for="ttl">Title (optional, for a single file)</label>
@@ -145,6 +145,7 @@ input:focus,select:focus{border-color:var(--blue)}
   var SUBJ={"8":["Science","Mathematics"],"9":["Science","Mathematics"],"10":["Science","Mathematics"],"11":["Physics","Chemistry","Mathematics","Biology"],"12":["Physics","Chemistry","Mathematics","Biology"],"CET":["Physics","Chemistry","Mathematics","Biology"]};
   var PAGE={"8":"8class.html","9":"9class.html","10":"10class.html","11":"11class.html","12":"12class.html","CET":"cet.html"};
   var LBL=function(s){return s==="CET"?"MHT-CET":"Class "+s};
+  var KL={notes:"Notes",pyq:"PYQs",qbank:"Question Bank",answerkey:"Answer Bank"};
   var MAX=20*1024*1024, EXT={pdf:1,ppt:1,pptx:1,jpg:1,jpeg:1,png:1,webp:1};
   var sbp=null,client=null,token="",queue=[],busy=false;
 
@@ -268,7 +269,7 @@ input:focus,select:focus{border-color:var(--blue)}
     p.then(function(){
       busy=false;$("go").disabled=false;
       var ok=todo.length-fails;
-      say(m,ok+" file(s) uploaded to "+LBL(std)+" > "+sub+" > "+(kind==="pyq"?"PYQs":"Notes")+"."+(fails?" "+fails+" failed.":""),fails?"er":"ok");
+      say(m,ok+" file(s) uploaded to "+LBL(std)+" > "+sub+" > "+KL[kind]+"."+(fails?" "+fails+" failed.":""),fails?"er":"ok");
       if(ok){$("ttl").value="";queue=queue.filter(function(q){return!q.done});render();loadLib()}
     });
   });
@@ -286,7 +287,7 @@ input:focus,select:focus{border-color:var(--blue)}
       $("lempty").hidden=r.data.length>0;
       r.data.forEach(function(m){
         var li=document.createElement("li"),k=kindOf("x."+(m.file_type||""));
-        li.innerHTML='<span class="ico '+k+'">'+esc((m.file_type||"file").toUpperCase().slice(0,4))+'</span><div class="mid"><a href="'+(m.file_type==="pdf"?'#':esc(m.url))+'" target="_blank" rel="noopener" data-id="'+esc(m.id)+'" '+(m.file_type==="pdf"?'data-pdf="1"':'')+'>'+esc(m.title)+'</a><div>'+(m.file_type==="pdf"?(m.is_free?'<b style="color:var(--green)">FREE PDF</b> &middot; ':'<b style="color:#b3263f">LOCKED &#8377;'+(m.price_inr||50)+'</b> &middot; '):'')+esc(LBL(m.std))+' &middot; '+esc(m.subject)+' &middot; '+(m.kind==="pyq"?"PYQs":"Notes")+(m.size_bytes?' &middot; '+size(m.size_bytes):'')+' &middot; '+new Date(m.created_at).toLocaleDateString("en-IN")+'</div></div>';
+        li.innerHTML='<span class="ico '+k+'">'+esc((m.file_type||"file").toUpperCase().slice(0,4))+'</span><div class="mid"><a href="'+(m.file_type==="pdf"?'#':esc(m.url))+'" target="_blank" rel="noopener" data-id="'+esc(m.id)+'" '+(m.file_type==="pdf"?'data-pdf="1"':'')+'>'+esc(m.title)+'</a><div>'+(m.file_type==="pdf"?(m.is_free?'<b style="color:var(--green)">FREE PDF</b> &middot; ':'<b style="color:#b3263f">LOCKED &#8377;'+(m.price_inr||50)+'</b> &middot; '):'')+esc(LBL(m.std))+' &middot; '+esc(m.subject)+' &middot; '+(KL[m.kind]||m.kind)+(m.size_bytes?' &middot; '+size(m.size_bytes):'')+' &middot; '+new Date(m.created_at).toLocaleDateString("en-IN")+'</div></div>';
         var pa=li.querySelector("a[data-pdf]");if(pa)pa.onclick=function(e){e.preventDefault();openPdf(m.id)};
         var b=document.createElement("button");b.type="button";b.className="bt dan";b.textContent="Delete";
         b.onclick=function(){del(m,b)};li.appendChild(b);ul.appendChild(li);

@@ -20,7 +20,7 @@ Last updated: 7 December 2026. This file lists everything finished so far, how i
 | `cet.html` | MHT-CET 2027 pattern, Class 11 and 12 chapters for PCM and PCB, free official links, CET Biology mock test, daily CET Cell notices |
 | `updates.html` | Exam Updates: Maharashtra Board and CBSE (Class 10 and 12) links, dates and daily notices |
 | `syllabus.html` | Class 10 and 12 syllabus, CBSE and Maharashtra Board |
-| `materials.html`, `notes.html`, `pyq.html`, `question-bank.html`, `answer-keys.html`, `ppt.html` | Study material hub and its sections ("Coming soon" until content is added) |
+| `materials.html`, `notes.html`, `pyq.html`, `question-bank.html`, `answer-keys.html` | Study Material hub with exactly 4 sections: Notes, PYQs, Question Bank, Answer Bank. Each section page lists everything uploaded for it, class by class, with a class filter. (`ppt.html` was removed.) |
 | `prep.html`, `content.html`, `qualifications.html`, `about.html`, `contact.html` | Learning and prep, content process, qualifications, about, contact |
 | `privacy.html`, `terms.html`, `disclaimer.html` | Legal pages (draft text) |
 | `staff.html` | Staff Panel: staff-only upload page (see section 6A). Not listed in menus or sitemap |
@@ -28,6 +28,7 @@ Last updated: 7 December 2026. This file lists everything finished so far, how i
 | `robots.txt`, `sitemap.xml`, `vercel.json` | Search engine files and Vercel settings |
 
 ## 3. Class pages
+- Each subject has: Notes, PYQs, Question Bank, Answer Bank and one Quiz button (tap it to open the quiz list).
 - Class 8, 9, 10: Science and Mathematics. Class 11, 12: Physics, Chemistry, Mathematics, Biology.
 - Notes and PYQs show "Coming soon" until material exists. Files uploaded from the Staff Panel appear here automatically (section 6A). You can still add a manual link in the `MAT` list near the bottom, for example `"Science":{"notes":[{"t":"Chapter 1 notes","u":"https://link"}],"pyq":[]}`.
 - Class 11 and 12 pages also have a banner for 200 mixed MCQs and one for the CET Biology mock test.
@@ -56,9 +57,10 @@ Last updated: 7 December 2026. This file lists everything finished so far, how i
 ## 6A. Staff Panel and file uploads (ImageKit + Supabase)
 - **Flow:** Staff login (popup on any page) now opens `staff.html` straight away. The popup also has an "Open staff panel" button. `staff.html` has its own staff login too, so it can be bookmarked.
 - **Only staff:** the page checks the Supabase role. Students and logged-out visitors only see the login box.
-- **Upload form:** choose Standard (8th, 9th, 10th, 11th, 12th, MHT-CET), Subject (8 to 10: Science, Mathematics. 11, 12, CET: Physics, Chemistry, Mathematics, Biology), Section (Notes or PYQs), optional title, then pick files. Accepted: PDF, PPT, PPTX, JPG, PNG, WEBP, up to 20 MB each. Several files at once, with a progress bar.
+- **Upload form:** choose Standard (8th, 9th, 10th, 11th, 12th, MHT-CET), Subject (8 to 10: Science, Mathematics. 11, 12, CET: Physics, Chemistry, Mathematics, Biology), Section (Notes, PYQs, Question Bank or Answer Bank), optional title, then pick files. Accepted: PDF, PPT, PPTX, JPG, PNG, WEBP, up to 20 MB each. Several files at once, with a progress bar.
 - **Uploaded material list:** below the form, filter by standard, open a file, or delete it (deletes from ImageKit and from the website).
-- **Where files show:** `8class.html` to `12class.html` (Notes and PYQs of that subject) and the new "MHT-CET study material" block in `cet.html`.
+- **Where files show (both places):** (1) the class page of that standard, `8class.html` to `12class.html`, under the subject, in Notes, PYQs, Question Bank or Answer Bank, and the "MHT-CET study material" block in `cet.html`; (2) the matching Study Material section page (`notes.html`, `pyq.html`, `question-bank.html`, `answer-keys.html`), grouped by class and subject. One upload shows in both.
+- **Organised storage:** ImageKit folders are `/rankholder/<standard>/<subject>/<section>` (for example `/rankholder/12/Physics/pyq`). PDFs go in as private files.
 - **How it works:** the file goes from the browser straight to ImageKit (free plan). The ImageKit private key never reaches the browser: `api/ik-auth.js` (signs the upload) and `api/ik-delete.js` (deletes) run on Vercel and first confirm the user is staff. The list of files (standard, subject, section, title, link) is kept in the Supabase table `materials`. Everyone can read it, only staff can add or delete (row level security).
 - **New files:** `staff.html`, `api/_staff.js`, `api/ik-auth.js`, `api/ik-delete.js`, `supabase-materials.sql`.
 - **One-time setup (needed before uploads work):**
@@ -71,7 +73,7 @@ Last updated: 7 December 2026. This file lists everything finished so far, how i
 ### 6A-2. PDF lock (free PDF and Rs 50 PDF)
 - **Upload:** in the Staff Panel there is a "Free PDF" tick. Ticked = free for every logged-in student. Not ticked = locked at Rs 50. Applies to PDF files only. PPT and images stay free and open as normal links.
 - **PDFs are always uploaded as private files** in ImageKit. Their plain link does not open. The staff panel does this automatically, nothing extra to do.
-- **Student side:** the class pages show each PDF as a title with a button ("Download PDF (free)" or "Download PDF Rs 50"). The real link is **not** in the page. On click the site checks the student login and `api/get-file.js` returns a 15-minute download link. Not logged in: the login popup opens. Paid PDF not bought: shows "Locked".
+- **Student side:** the class pages and the Study Material sections show each PDF as a title with a button: "Download free" for free PDFs, and a lock icon with Rs 50 for locked PDFs (the price comes from `price_inr`, default 50). The real link is **not** in the page. On click the site checks the student login and `api/get-file.js` returns a 15-minute download link. Not logged in: the login popup opens. Paid PDF not bought: shows "Locked".
 - **Payment is not connected yet**, so every paid PDF stays locked for everyone except staff.
 - **Later (payment gateway):** the webhook only has to insert one row into the Supabase table `purchases` (`user_id`, `material_id`, `payment_ref`) using the server-side service_role key. That unlocks the PDF for that student. Never put the service_role key in the website files.
 - **New files:** `api/get-file.js`, `supabase-materials-pdf.sql` (run once in Supabase after `supabase-materials.sql`).
@@ -102,7 +104,9 @@ Log in with the **gsahelpgangakhed** GitHub account. `--force` replaces everythi
 - [ ] Payment gateway (Razorpay) and the webhook that writes to `purchases`. Price is Rs 50 per PDF for now (column `price_inr`).
 - [ ] Do the one-time ImageKit setup in section 6A (SQL, two Vercel keys, test upload).
 - [ ] Real notes, PYQs, question banks, answer keys, PPTs and video lectures (upload through the Staff Panel).
-- [ ] Staff Panel currently feeds Notes and PYQs on class pages and CET only. The separate pages `notes.html`, `pyq.html`, `question-bank.html`, `answer-keys.html`, `ppt.html` still say "Coming soon".
+- [ ] Run `supabase-materials-kinds.sql` once (adds Question Bank and Answer Bank to the allowed sections).
+- [ ] Delete the old `ppt.html` from the project folder and GitHub (no longer used).
+- [ ] Quiz: every subject on the class pages now has one "Quiz" button that opens a small list. The list holds one quiz today and says "More quizzes coming soon". Add the many quizzes later.
 - [ ] Buy the domain rankholder.in and connect it in Vercel. Then set the same address in Supabase > Authentication > URL Configuration.
 - [ ] Contact form is a demo (sends nothing). Connect it to an email service.
 - [ ] Have the privacy, terms and disclaimer pages checked by a knowledgeable person.
