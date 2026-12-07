@@ -1,12 +1,12 @@
-# Rankholder, Gangakhed: Website Status
+# Rankholder: Website Status
 
 Single-file website: `index.html` (HTML + CSS + JS in one file, logo and founder photo embedded as base64).
 
 ## Academy details
-- **Name:** Rankholder, Gangakhed
+- **Name:** Rankholder
 - **Founder:** S.R. Chavan sir (M.Sc., Shivaji Institute of Education Society, Parbhani)
 - **Slogan:** Your rank, our mission.
-- **Logo tagline:** Global Knowledge, Local Impact
+- **Logo tagline:** Maharashtra Board · CBSE · MHT-CET
 - **Audience:** Students of Class 8th to 12th
 
 ## Pages (hash routing, no page reload)
@@ -190,3 +190,8 @@ service cloud.firestore {
 - Home page: "Choose your class" cards for Class 8, 9, 10, 11, 12. Each opens its own page: `8class.html`, `9class.html`, `10class.html`, `11class.html`, `12class.html` with subject cards (Notes, PYQs, Quiz). Add notes and PYQ links in the `MAT` list at the bottom of each class page.
 - `quiz.html`: Class 8 to 10 quick quiz (10 MCQs, instant answer). Class 11 and 12 advanced quiz (200 MCQs per session, practice or exam mode, new questions every time, unseen questions first). MHT-CET Biology mock test: 100 MCQs (Biology 50, Physics 25, Chemistry 25), 2 marks each, 200 marks.
 - All questions come from one file, `questions.json` (format in `QUESTIONS-FORMAT.md`). The file in the zip holds 12 sample questions only.
+
+## Update 17 (Rankholder brand, premium look)
+- Brand name is "Rankholder" (no .in). The place name is not shown anywhere on the site. The Location button still opens Google Maps for the academy area.
+- Premium look: calmer hero, white trust strip under the hero, five class cards in one row, refined cards, buttons and footer.
+- Founder photo restored to the original full-quality file. Demo logo in `assets/logo.jpg`: replace with the real Rankholder logo (square, same file name).
