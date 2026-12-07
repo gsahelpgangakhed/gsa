@@ -1,0 +1,104 @@
+# Rankholder: Complete Project Status
+
+Last updated: 7 December 2026. This file lists everything finished so far, how it works, and what is still pending.
+
+## 1. Basics
+- **Brand name:** Rankholder (written without ".in"). The domain to buy is **rankholder.in**; it appears only in links (canonical, sitemap, social tags).
+- **Slogan:** Your rank, our mission.
+- **Audience:** Class 8 to 12 students, Maharashtra Board, CBSE and MHT-CET. Science focus.
+- **Founder page:** S.R. Chavan sir (original full-quality photo in `assets/founder.jpg`).
+- **Rule:** no place name is shown anywhere on the site. The footer Location button opens Google Maps (the map search text is inside the link, not visible).
+- **Hosting:** Vercel + GitHub (repository `gsahelpgangakhed/gsa`). Every push to GitHub redeploys on Vercel.
+- **Design:** premium and official look: deep navy hero, white trust strip, class cards, refined buttons and footer. Works on phones with no sideways scroll.
+
+## 2. Pages (every page has its own CSS and JavaScript inside the HTML file)
+| File | What it is |
+|---|---|
+| `index.html` | Home: hero, trust strip, "Choose your class" cards (8 to 12), main sections, founder, login band |
+| `8class.html` to `12class.html` | One page per class: subject cards with Notes, PYQs and Quiz |
+| `quiz.html` | Quiz engine (see section 4) |
+| `cet.html` | MHT-CET 2027 pattern, Class 11 and 12 chapters for PCM and PCB, free official links, CET Biology mock test, daily CET Cell notices |
+| `updates.html` | Exam Updates: Maharashtra Board and CBSE (Class 10 and 12) links, dates and daily notices |
+| `syllabus.html` | Class 10 and 12 syllabus, CBSE and Maharashtra Board |
+| `materials.html`, `notes.html`, `pyq.html`, `question-bank.html`, `answer-keys.html`, `ppt.html` | Study material hub and its sections ("Coming soon" until content is added) |
+| `prep.html`, `content.html`, `qualifications.html`, `about.html`, `contact.html` | Learning and prep, content process, qualifications, about, contact |
+| `privacy.html`, `terms.html`, `disclaimer.html` | Legal pages (draft text) |
+| `staff.html` | Staff Panel: staff-only upload page (see section 6A). Not listed in menus or sitemap |
+| `404.html` | Page not found |
+| `robots.txt`, `sitemap.xml`, `vercel.json` | Search engine files and Vercel settings |
+
+## 3. Class pages
+- Class 8, 9, 10: Science and Mathematics. Class 11, 12: Physics, Chemistry, Mathematics, Biology.
+- Notes and PYQs show "Coming soon" until material exists. Files uploaded from the Staff Panel appear here automatically (section 6A). You can still add a manual link in the `MAT` list near the bottom, for example `"Science":{"notes":[{"t":"Chapter 1 notes","u":"https://link"}],"pyq":[]}`.
+- Class 11 and 12 pages also have a banner for 200 mixed MCQs and one for the CET Biology mock test.
+
+## 4. Quiz (`quiz.html`)
+- **All questions come from one file:** `questions.json` (format in `QUESTIONS-FORMAT.md`). The file now holds only 12 sample questions. Replace it with the real file of 8,000 to 10,000 MCQs.
+- **Class 8, 9, 10:** 10 MCQs per round, answer shown at once.
+- **Class 11, 12 (advanced):** 200 MCQs per session, a different set every time. Questions the student has not seen on that phone come first. Practice mode (answer after each question) or Exam mode (answers at the end). Question palette, timer, result with subject-wise score, review of wrong answers.
+- **CET Biology mock:** 100 MCQs: Biology 50, Physics 25, Chemistry 25. 2 marks each, out of 200. No negative marking. Uses questions marked class 11, 12 or "cet".
+- Tested with a 9,100 question file: 200 questions per session, zero repeats between two sessions, correct scoring.
+
+## 5. MHT-CET and daily official notices
+- `cet.html` carries the MHT-CET 2027 summary: three papers of 100 marks and 90 minutes each, no negative marking, two attempts, 80% weightage Class 12 and 20% Class 11. Sources: CET Cell announcement as reported by news sites.
+- The CET mock test pattern (100 MCQs, 2 marks) is the academy's own practice pattern and differs from the official Biology paper (100 questions, 1 mark each). The mock page says so.
+- **Daily updates:** GitHub Action `Update exam notices` (`.github/workflows/update-notices.yml`, `scripts/update-notices.js`) runs every day at 8:00 AM IST. It reads notices and PDF links from the CET Cell, Maharashtra Board and CBSE websites and rewrites the marked blocks in `cet.html` and `updates.html`. The "Official notices last checked" label at the bottom of both pages shows the last run. It never changes a page if a site cannot be read.
+- Run it by hand: GitHub > Actions > Update exam notices > Run workflow. If a permission error appears: Settings > Actions > General > Workflow permissions > Read and write.
+
+## 6. Login (Supabase) for students and staff
+- **Students:** sign up on the site (name, mobile, email, password, class, board). They always get the role `student`.
+- **Staff:** accounts are created by the academy in Supabase (Authentication > Users) and marked `staff` with SQL. They log in only through **Staff login**. Student login refuses a staff account and Staff login refuses a student account.
+- A student cannot make themselves staff from the website: the browser has read-only access to its own profile row.
+- Forgot password sends a reset email; the link returns to the site and asks for a new password.
+- **Setup done by the academy:** Supabase project, `supabase-setup.sql` run, staff account `gsahelp.07@gmail.com` marked staff, keys placed in Vercel. Steps are in `SUPABASE-SETUP.md`.
+- **Keys:** Vercel Environment Variables `SB_URL` and `SB_KEY` (anon public key only). `scripts/build.js` builds the site into `dist/` at deploy time, puts the keys in every page and refuses a service_role key.
+
+## 6A. Staff Panel and file uploads (ImageKit + Supabase)
+- **Flow:** Staff login (popup on any page) now opens `staff.html` straight away. The popup also has an "Open staff panel" button. `staff.html` has its own staff login too, so it can be bookmarked.
+- **Only staff:** the page checks the Supabase role. Students and logged-out visitors only see the login box.
+- **Upload form:** choose Standard (8th, 9th, 10th, 11th, 12th, MHT-CET), Subject (8 to 10: Science, Mathematics. 11, 12, CET: Physics, Chemistry, Mathematics, Biology), Section (Notes or PYQs), optional title, then pick files. Accepted: PDF, PPT, PPTX, JPG, PNG, WEBP, up to 20 MB each. Several files at once, with a progress bar.
+- **Uploaded material list:** below the form, filter by standard, open a file, or delete it (deletes from ImageKit and from the website).
+- **Where files show:** `8class.html` to `12class.html` (Notes and PYQs of that subject) and the new "MHT-CET study material" block in `cet.html`.
+- **How it works:** the file goes from the browser straight to ImageKit (free plan). The ImageKit private key never reaches the browser: `api/ik-auth.js` (signs the upload) and `api/ik-delete.js` (deletes) run on Vercel and first confirm the user is staff. The list of files (standard, subject, section, title, link) is kept in the Supabase table `materials`. Everyone can read it, only staff can add or delete (row level security).
+- **New files:** `staff.html`, `api/_staff.js`, `api/ik-auth.js`, `api/ik-delete.js`, `supabase-materials.sql`.
+- **One-time setup (needed before uploads work):**
+  1. Supabase > SQL Editor: run `supabase-materials.sql` once.
+  2. ImageKit: sign up, then Developer options > copy the **Public key** and **Private key**.
+  3. Vercel > Settings > Environment Variables: add `IK_PUBLIC_KEY` and `IK_PRIVATE_KEY` (all environments), then Redeploy. `SB_URL` and `SB_KEY` are reused.
+  4. Log in as staff, open Staff Panel, upload a test PDF, check it on the class page.
+- **Limits:** ImageKit free plan has monthly storage and bandwidth limits. Check the ImageKit dashboard now and then.
+
+## 7. How to upload (Windows cmd, inside the unzipped folder)
+```
+git init & git config user.name "GSA" & git config user.email "gsa@users.noreply.github.com" & git add -A & git commit -m "Update" & git branch -M main & git remote remove origin & git remote add origin https://gsahelpgangakhed@github.com/gsahelpgangakhed/gsa.git & git push -u origin main --force
+```
+Log in with the **gsahelpgangakhed** GitHub account. `--force` replaces everything in that repository.
+
+## 8. Everyday jobs
+| Job | How |
+|---|---|
+| Add real questions | Replace `questions.json` (GitHub > Add file > Upload files) |
+| Add notes, PYQs, PPT, images | Staff Panel (`staff.html`): choose standard, subject, section, upload |
+| Remove a wrong file | Staff Panel > Uploaded material > Delete |
+| New logo | Replace `assets/logo.jpg` (square, same file name). The current logo is a demo |
+| New staff member | Create the user in Supabase, then run the `update public.profiles set role='staff' ...` SQL |
+| Check notices ran | GitHub > Actions, or the "last checked" label on `cet.html` and `updates.html` |
+
+## 9. Pending
+- [ ] Real email, phone and address. Footer and legal pages still show the placeholder `support@rankholder.example`, and the contact page details are demo.
+- [ ] Real Rankholder logo (demo logo in use).
+- [ ] The real `questions.json`.
+- [ ] Do the one-time ImageKit setup in section 6A (SQL, two Vercel keys, test upload).
+- [ ] Real notes, PYQs, question banks, answer keys, PPTs and video lectures (upload through the Staff Panel).
+- [ ] Staff Panel currently feeds Notes and PYQs on class pages and CET only. The separate pages `notes.html`, `pyq.html`, `question-bank.html`, `answer-keys.html`, `ppt.html` still say "Coming soon".
+- [ ] Buy the domain rankholder.in and connect it in Vercel. Then set the same address in Supabase > Authentication > URL Configuration.
+- [ ] Contact form is a demo (sends nothing). Connect it to an email service.
+- [ ] Have the privacy, terms and disclaimer pages checked by a knowledgeable person.
+- [ ] Footer line "Razorpay account holder and bank account holder" names a person. No payments are live; decide whether to keep it, and confirm the surname spelling.
+- [ ] Syllabus summaries: check against the official PDFs each year.
+
+## 10. Honest notes
+- The Staff Panel and the two `api/` functions were tested only with a mock server and a syntax check here, not against real ImageKit and Supabase. Check the first real upload and delete, and tell me any error text you see.
+- The daily notice reader was tested on a mock website, not on the live CET Cell, Maharashtra Board and CBSE sites. Check the first real run in the Actions tab. If a site blocks it, that block simply stays unchanged.
+- The staff check in the browser only decides what the screen shows. Any private data added later must be protected with Supabase row level security that checks `profiles.role`.
+- The Vercel build was tested locally. Confirm the first deploy shows no error.

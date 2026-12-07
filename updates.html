@@ -545,7 +545,7 @@ footer h4{text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:var
     <p class="note" id="sn" role="status"></p>
     <button class="lk" id="tostud" type="button">Back to student login</button>
    </form>
-   <div id="sacct" hidden><div id="sad"></div><button class="btn fill" id="slo" type="button" style="justify-content:center;width:100%;margin-top:16px">Log out</button></div>
+   <div id="sacct" hidden><div id="sad"></div><a class="btn fill" href="staff.html" style="justify-content:center;width:100%;margin-top:16px;text-decoration:none">Open staff panel</a><button class="btn fill" id="slo" type="button" style="justify-content:center;width:100%;margin-top:16px">Log out</button></div>
    <form id="rf" novalidate hidden>
     <div class="row2"><div><label for="rn">Full name</label><input id="rn" type="text" autocomplete="name"></div>
     <div><label for="rm">Mobile number</label><div class="mob"><span>+91</span><input id="rm" type="tel" inputmode="numeric" maxlength="14" placeholder="10-digit number" autocomplete="tel"></div></div></div>
@@ -698,7 +698,7 @@ footer h4{text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:var
         return loadProfile(c,r.data.user).then(function(p){
           if(p._err)return c.auth.signOut().then(function(){say(n,"Staff roles are not set up yet. Please contact the academy.")});
           if(p.role!=="staff")return c.auth.signOut().then(function(){say(n,"This account is not a staff account. Please use Student login.")});
-          setUser(null);setStaff({email:r.data.user.email});$("sf").reset();say(n,"",true);pane("sacct")})})
+          setUser(null);setStaff({email:r.data.user.email});$("sf").reset();say(n,"",true);pane("sacct");location.href="staff.html"})})
     }).catch(function(x){say(n,errMsg(x))}).then(function(){gate=false;busy($("sf"),false)});
   });
   $("rf").addEventListener("submit",function(e){

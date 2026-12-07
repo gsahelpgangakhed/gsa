@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Staff Panel | Rankholder</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#12143a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/logo.jpg">
+<style>
+:root{--ink:#12143a;--navy:#12143a;--navy2:#1d2260;--blue:#2f5bff;--violet:#7a4dff;--coral:#ff5a7a;--mint:#10c79c;--green:#0a9b78;--gold:#ffc533;--paper:#f5f7ff;--text:#1a1d3f;--muted:#566080;--line:#dfe4ff;--soft:#eef1ff;--display:'Plus Jakarta Sans',system-ui,sans-serif;--body:'Mukta',system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:16px/1.55 var(--body);padding-top:env(safe-area-inset-top,0px);min-height:100vh}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15}
+a{color:var(--blue)}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(135deg,#12143a,#1d2260);color:#fff}
+header .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{display:flex;align-items:center;gap:10px;font:800 18px var(--display);color:#fff;text-decoration:none}
+.brand img{width:38px;height:38px;border-radius:10px;object-fit:cover}
+.brand small{display:block;font:600 12px var(--body);opacity:.75;letter-spacing:.04em}
+.hr{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.who{font-size:14px;opacity:.85;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 18px;border:0;border-radius:12px;font:700 15px var(--body);cursor:pointer;text-decoration:none;transition:transform .12s,box-shadow .12s}
+.bt.pri{background:linear-gradient(135deg,#2f5bff,#7a4dff);color:#fff;box-shadow:0 8px 20px rgba(47,91,255,.35)}
+.bt.pri:hover{transform:translateY(-1px)}
+.bt.lite{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.bt.out{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.bt.dan{background:#fff0f2;color:#b3263f;border:1px solid #ffc9d2;min-height:36px;padding:0 12px;font-size:14px}
+.bt:disabled{opacity:.6;cursor:not-allowed;transform:none}
+main{padding:26px 0 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 10px 26px rgba(47,91,255,.08);margin-bottom:22px}
+.card h2{font-size:22px;margin-bottom:4px}
+.card>p.sub{margin:0 0 18px;color:var(--muted)}
+.g2{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+label{display:block;font:700 14px var(--body);margin:0 0 6px}
+input[type=text],input[type=email],input[type=password],select{width:100%;height:46px;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+input:focus,select:focus{border-color:var(--blue)}
+.f{margin-bottom:14px}
+.drop{border:2px dashed #b9c6f5;border-radius:16px;background:var(--soft);padding:26px 16px;text-align:center;cursor:pointer;transition:background .15s,border-color .15s}
+.drop.on{background:#e3eaff;border-color:var(--blue)}
+.drop b{display:block;font:800 17px var(--display)}
+.drop span{color:var(--muted);font-size:14px}
+.drop input{display:none}
+.files{list-style:none;margin:14px 0 0;padding:0}
+.files li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fafbff}
+.files .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.files .st{font-size:13px;color:var(--muted)}
+.files .st.ok{color:var(--green);font-weight:700}.files .st.er{color:#d64545;font-weight:700}
+.files .bar{grid-column:1/-1;height:6px;border-radius:99px;background:#e4e9ff;overflow:hidden}
+.files .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2f5bff,#10c79c);transition:width .15s}
+.rm{border:0;background:none;color:#b3263f;font-weight:700;cursor:pointer;padding:4px 8px}
+.msg{min-height:22px;margin:12px 0 0;font-weight:700}
+.msg.er{color:#d64545}.msg.ok{color:var(--green)}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px}
+.tools>div{flex:1;min-width:150px}
+.lib{list-style:none;margin:0;padding:0}
+.lib li{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.ico{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 12px var(--display);color:#fff;background:var(--blue)}
+.ico.pdf{background:#e5484d}.ico.ppt{background:#f08a24}.ico.img{background:#10a37f}
+.lib .mid{flex:1;min-width:0}
+.lib .mid a{font-weight:700;text-decoration:none;color:var(--ink);word-break:break-word}
+.lib .mid a:hover{color:var(--blue)}
+.lib .mid div{font-size:13px;color:var(--muted)}
+.empty{color:var(--muted);padding:14px 0}
+.gate{max-width:440px;margin:30px auto}
+.gate h1{font-size:26px;margin-bottom:6px}
+.note{font-size:14px;color:var(--muted)}
+[hidden]{display:none!important}
+@media (max-width:720px){.g2{grid-template-columns:1fr}.who{max-width:150px}.lib li{flex-wrap:wrap}.card{padding:18px 16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/logo.jpg" alt="" width="38" height="38"><span>Rankholder<small>STAFF PANEL</small></span></a>
+  <div class="hr">
+    <span class="who" id="who" hidden></span>
+    <a class="bt lite" href="index.html">Website</a>
+    <button class="bt lite" id="out" type="button" hidden>Log out</button>
+  </div>
+</div></header>
+
+<main><div class="wrap">
+
+  <div class="card gate" id="gate">
+    <h1>Staff login</h1>
+    <p class="note" id="gnote">For academy staff only. Log in to upload study material.</p>
+    <form id="lf" novalidate style="margin-top:16px">
+      <div class="f"><label for="em">Staff email</label><input id="em" type="email" autocomplete="username" placeholder="staff@example.com"></div>
+      <div class="f"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"></div>
+      <button class="bt pri" type="submit" style="width:100%">Log in as staff</button>
+      <p class="msg" id="lmsg" role="status"></p>
+    </form>
+  </div>
+
+  <div id="panel" hidden>
+
+    <section class="card">
+      <h2>Upload study material</h2>
+      <p class="sub">Choose where the file should appear on the website, then add PDF, PPT or images.</p>
+      <div class="g2">
+        <div class="f"><label for="std">Standard</label>
+          <select id="std"><option value="">Select standard</option><option value="8">Class 8th</option><option value="9">Class 9th</option><option value="10">Class 10th</option><option value="11">Class 11th</option><option value="12">Class 12th</option><option value="CET">MHT-CET</option></select></div>
+        <div class="f"><label for="sub">Subject</label><select id="sub" disabled><option value="">Select standard first</option></select></div>
+        <div class="f"><label for="kind">Section</label><select id="kind"><option value="notes">Notes</option><option value="pyq">PYQs</option></select></div>
+      </div>
+      <label for="ttl">Title (optional, for a single file)</label>
+      <input class="f" id="ttl" type="text" maxlength="150" placeholder="Example: Chapter 1 notes" style="margin-bottom:14px">
+      <label class="drop" id="drop" for="fi" style="display:block">
+        <b>Tap to choose files, or drop them here</b>
+        <span>PDF, PPT, PPTX, JPG, PNG, WEBP. Up to 20 MB each.</span>
+        <input id="fi" type="file" multiple accept=".pdf,.ppt,.pptx,.jpg,.jpeg,.png,.webp,application/pdf,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,image/jpeg,image/png,image/webp">
+      </label>
+      <ul class="files" id="files"></ul>
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="bt pri" id="go" type="button">Upload files</button>
+        <button class="bt out" id="clr" type="button">Clear list</button>
+      </div>
+      <p class="msg" id="umsg" role="status"></p>
+    </section>
+
+    <section class="card">
+      <h2>Uploaded material</h2>
+      <p class="sub">Everything here is already live on the matching page.</p>
+      <div class="tools">
+        <div><label for="fstd">Show standard</label><select id="fstd"><option value="">All</option><option value="8">Class 8th</option><option value="9">Class 9th</option><option value="10">Class 10th</option><option value="11">Class 11th</option><option value="12">Class 12th</option><option value="CET">MHT-CET</option></select></div>
+      </div>
+      <ul class="lib" id="lib"></ul>
+      <p class="empty" id="lempty" hidden>Nothing uploaded yet.</p>
+      <p class="msg" id="lmsg2" role="status"></p>
+    </section>
+
+  </div>
+</div></main>
+
+<script>
+(function(){
+  var SB={url:"",key:""};
+  var $=function(id){return document.getElementById(id)};
+  var SUBJ={"8":["Science","Mathematics"],"9":["Science","Mathematics"],"10":["Science","Mathematics"],"11":["Physics","Chemistry","Mathematics","Biology"],"12":["Physics","Chemistry","Mathematics","Biology"],"CET":["Physics","Chemistry","Mathematics","Biology"]};
+  var PAGE={"8":"8class.html","9":"9class.html","10":"10class.html","11":"11class.html","12":"12class.html","CET":"cet.html"};
+  var LBL=function(s){return s==="CET"?"MHT-CET":"Class "+s};
+  var MAX=20*1024*1024, EXT={pdf:1,ppt:1,pptx:1,jpg:1,jpeg:1,png:1,webp:1};
+  var sbp=null,client=null,token="",queue=[],busy=false;
+
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function say(el,m,t){el.className="msg"+(t?" "+t:"");el.textContent=m||""}
+  function ext(n){var m=/\.([A-Za-z0-9]+)$/.exec(n);return m?m[1].toLowerCase():""}
+  function kindOf(n){var e=ext(n);return e==="pdf"?"pdf":(e==="ppt"||e==="pptx")?"ppt":"img"}
+  function size(b){return b>1048576?(b/1048576).toFixed(1)+" MB":Math.max(1,Math.round(b/1024))+" KB"}
+  function getSB(){
+    if(!SB.url||!SB.key)return Promise.resolve(null);
+    if(!sbp)sbp=import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm").then(function(m){return m.createClient(SB.url,SB.key)});
+    return sbp;
+  }
+
+  /* ---------- gate: only staff may see the panel ---------- */
+  function show(on,email){
+    $("gate").hidden=on;$("panel").hidden=!on;$("out").hidden=!on;$("who").hidden=!on;
+    if(on){$("who").textContent=email;loadLib()}
+  }
+  function checkStaff(c,session){
+    if(!session||!session.user){token="";show(false);return Promise.resolve(false)}
+    return c.from("profiles").select("role").eq("id",session.user.id).maybeSingle().then(function(r){
+      if(r&&r.data&&r.data.role==="staff"){token=session.access_token;show(true,session.user.email);return true}
+      return c.auth.signOut().then(function(){show(false);say($("lmsg"),"This account is not a staff account.","er");return false});
+    });
+  }
+  getSB().then(function(c){
+    if(!c){say($("lmsg"),"Login is not connected yet. Add the Supabase settings first.","er");return}
+    client=c;
+    c.auth.getSession().then(function(s){return checkStaff(c,s.data.session)});
+    c.auth.onAuthStateChange(function(ev,s){if(ev==="TOKEN_REFRESHED"&&s)token=s.access_token;if(ev==="SIGNED_OUT"){token="";show(false)}});
+  });
+  $("lf").addEventListener("submit",function(e){
+    e.preventDefault();
+    var em=$("em").value.trim(),pw=$("pw").value,m=$("lmsg");
+    if(!/^\S+@\S+\.\S+$/.test(em)){say(m,"Enter a valid email.","er");return}
+    if(!pw){say(m,"Enter your password.","er");return}
+    if(!client){say(m,"Login is not connected yet.","er");return}
+    var b=this.querySelector("button");b.disabled=true;say(m,"Please wait...");
+    client.auth.signInWithPassword({email:em,password:pw}).then(function(r){
+      b.disabled=false;
+      if(r.error){say(m,/invalid/i.test(r.error.message)?"Email or password is incorrect.":"Could not log in. Try again.","er");return}
+      say(m,"");$("lf").reset();return checkStaff(client,r.data.session);
+    });
+  });
+  $("out").addEventListener("click",function(){client&&client.auth.signOut().then(function(){show(false);say($("lmsg"),"You are logged out.","ok")})});
+
+  /* ---------- upload form ---------- */
+  $("std").addEventListener("change",function(){
+    var s=SUBJ[this.value],sel=$("sub");
+    sel.innerHTML=s?'<option value="">Select subject</option>'+s.map(function(x){return'<option>'+x+'</option>'}).join(""):'<option value="">Select standard first</option>';
+    sel.disabled=!s;
+  });
+  function render(){
+    var ul=$("files");ul.innerHTML="";
+    queue.forEach(function(q,i){
+      var li=document.createElement("li");
+      li.innerHTML='<span class="nm">'+esc(q.file.name)+'</span><span class="st '+(q.cls||"")+'">'+esc(q.status||size(q.file.size))+'</span><div class="bar"><i style="width:'+(q.pct||0)+'%"></i></div>';
+      if(!busy&&!q.done){var b=document.createElement("button");b.type="button";b.className="rm";b.textContent="Remove";b.onclick=function(){queue.splice(i,1);render()};li.insertBefore(b,li.querySelector(".bar"))}
+      ul.appendChild(li);
+    });
+  }
+  function addFiles(list){
+    var bad=[];
+    Array.prototype.forEach.call(list,function(f){
+      if(!EXT[ext(f.name)]){bad.push(f.name+" (type not allowed)");return}
+      if(f.size>MAX){bad.push(f.name+" (over 20 MB)");return}
+      if(f.size===0){bad.push(f.name+" (empty)");return}
+      queue.push({file:f});
+    });
+    render();say($("umsg"),bad.length?"Skipped: "+bad.join(", "):"",bad.length?"er":"");
+  }
+  $("fi").addEventListener("change",function(){addFiles(this.files);this.value=""});
+  var dr=$("drop");
+  ["dragenter","dragover"].forEach(function(t){dr.addEventListener(t,function(e){e.preventDefault();dr.classList.add("on")})});
+  ["dragleave","drop"].forEach(function(t){dr.addEventListener(t,function(e){e.preventDefault();dr.classList.remove("on")})});
+  dr.addEventListener("drop",function(e){if(e.dataTransfer&&e.dataTransfer.files)addFiles(e.dataTransfer.files)});
+  $("clr").addEventListener("click",function(){if(busy)return;queue=[];render();say($("umsg"),"")});
+
+  function authToken(){
+    return fetch("/api/ik-auth",{headers:{Authorization:"Bearer "+token},cache:"no-store"}).then(function(r){
+      return r.json().then(function(j){if(!r.ok)throw new Error(j.error||"Upload is not ready yet.");return j});
+    });
+  }
+  function sendToIK(q,a,folder){
+    return new Promise(function(res,rej){
+      var fd=new FormData();
+      fd.append("file",q.file);fd.append("fileName",q.file.name);fd.append("publicKey",a.publicKey);
+      fd.append("signature",a.signature);fd.append("expire",a.expire);fd.append("token",a.token);
+      fd.append("folder",folder);fd.append("useUniqueFileName","true");
+      var x=new XMLHttpRequest();x.open("POST","https://upload.imagekit.io/api/v1/files/upload");
+      x.upload.onprogress=function(e){if(e.lengthComputable){q.pct=Math.round(e.loaded/e.total*100);q.status="Uploading "+q.pct+"%";render()}};
+      x.onload=function(){var j={};try{j=JSON.parse(x.responseText)}catch(e){}
+        if(x.status>=200&&x.status<300&&j.url&&j.fileId)res(j);else rej(new Error(j.message||"ImageKit upload failed."))};
+      x.onerror=function(){rej(new Error("Network error. Check your internet."))};
+      x.send(fd);
+    });
+  }
+  function uploadOne(q,meta,single){
+    q.status="Starting...";q.pct=0;q.cls="";render();
+    var folder="/rankholder/"+meta.std+"/"+meta.subject+"/"+meta.kind;
+    return authToken().then(function(a){return sendToIK(q,a,folder)}).then(function(j){
+      var title=(single&&meta.title)?meta.title:q.file.name.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").trim();
+      return client.from("materials").insert({std:meta.std,subject:meta.subject,kind:meta.kind,title:title.slice(0,150),url:j.url,file_id:j.fileId,file_type:ext(q.file.name),size_bytes:q.file.size}).then(function(r){
+        if(r.error)throw new Error("Saved the file, but could not add it to the list: "+r.error.message);
+        q.done=true;q.pct=100;q.status="Done";q.cls="ok";render();
+      });
+    }).catch(function(e){q.status=e.message;q.cls="er";q.pct=0;render();throw e});
+  }
+  $("go").addEventListener("click",function(){
+    if(busy)return;
+    var std=$("std").value,sub=$("sub").value,kind=$("kind").value,m=$("umsg");
+    if(!std){say(m,"Select the standard.","er");return}
+    if(!sub){say(m,"Select the subject.","er");return}
+    var todo=queue.filter(function(q){return!q.done});
+    if(!todo.length){say(m,"Add at least one file.","er");return}
+    var meta={std:std,subject:sub,kind:kind,title:$("ttl").value.trim()},single=todo.length===1;
+    busy=true;$("go").disabled=true;say(m,"Uploading...");
+    var fails=0,p=Promise.resolve();
+    todo.forEach(function(q){p=p.then(function(){return uploadOne(q,meta,single)}).catch(function(){fails++})});
+    p.then(function(){
+      busy=false;$("go").disabled=false;
+      var ok=todo.length-fails;
+      say(m,ok+" file(s) uploaded to "+LBL(std)+" > "+sub+" > "+(kind==="pyq"?"PYQs":"Notes")+"."+(fails?" "+fails+" failed.":""),fails?"er":"ok");
+      if(ok){$("ttl").value="";queue=queue.filter(function(q){return!q.done});render();loadLib()}
+    });
+  });
+
+  /* ---------- library list ---------- */
+  $("fstd").addEventListener("change",loadLib);
+  function loadLib(){
+    if(!client)return;
+    var q=client.from("materials").select("id,std,subject,kind,title,url,file_id,file_type,size_bytes,created_at").order("created_at",{ascending:false}).limit(300);
+    var f=$("fstd").value;if(f)q=q.eq("std",f);
+    q.then(function(r){
+      var ul=$("lib");ul.innerHTML="";
+      if(r.error){say($("lmsg2"),"Could not load the list. Run supabase-materials.sql in Supabase first.","er");return}
+      say($("lmsg2"),"");
+      $("lempty").hidden=r.data.length>0;
+      r.data.forEach(function(m){
+        var li=document.createElement("li"),k=kindOf("x."+(m.file_type||""));
+        li.innerHTML='<span class="ico '+k+'">'+esc((m.file_type||"file").toUpperCase().slice(0,4))+'</span><div class="mid"><a href="'+esc(m.url)+'" target="_blank" rel="noopener">'+esc(m.title)+'</a><div>'+esc(LBL(m.std))+' &middot; '+esc(m.subject)+' &middot; '+(m.kind==="pyq"?"PYQs":"Notes")+(m.size_bytes?' &middot; '+size(m.size_bytes):'')+' &middot; '+new Date(m.created_at).toLocaleDateString("en-IN")+'</div></div>';
+        var b=document.createElement("button");b.type="button";b.className="bt dan";b.textContent="Delete";
+        b.onclick=function(){del(m,b)};li.appendChild(b);ul.appendChild(li);
+      });
+    });
+  }
+  function del(m,b){
+    if(!confirm('Delete "'+m.title+'" from the website? This cannot be undone.'))return;
+    b.disabled=true;
+    fetch("/api/ik-delete",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({fileId:m.file_id})})
+      .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||"Could not delete.")})})
+      .then(function(){return client.from("materials").delete().eq("id",m.id)})
+      .then(function(r){if(r&&r.error)throw new Error(r.error.message);say($("lmsg2"),"Deleted.","ok");loadLib()})
+      .catch(function(e){b.disabled=false;say($("lmsg2"),e.message,"er")});
+  }
+})();
+</script>
+</body>
+</html>

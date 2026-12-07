@@ -482,6 +482,19 @@ footer h4{text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:var
     <a class="btn fill" href="quiz.html?c=cet">Start mock test <svg class="i"><use href="#arrow"/></svg></a>
   </div></section>
   <section class="s"><div class="wrap">
+    <h2 class="t">MHT-CET study material</h2>
+    <p class="sub">Notes and previous year questions added by the academy. New files appear here automatically.</p>
+    <style>.cmg{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.cmc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}.cmc h3{font-size:19px;margin:0 0 6px}.cmc .sr{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.cmc .sr b{min-width:54px}.cmc .v{flex:1;min-width:0}.cmc ul{margin:0;padding-left:18px}.cmc li{margin:4px 0;word-break:break-word}.soonb{display:inline-block;padding:3px 11px;border-radius:99px;background:#fff7dd;border:1px solid #ffd978;color:#8a5b00;font-size:13px;font-weight:700}@media(max-width:720px){.cmg{grid-template-columns:1fr}}</style>
+    <div class="cmg"><div class="cmc"><h3>Physics</h3><div class="sr"><b>Notes</b><div class="v" data-k="Physics|notes"></div></div><div class="sr"><b>PYQs</b><div class="v" data-k="Physics|pyq"></div></div></div><div class="cmc"><h3>Chemistry</h3><div class="sr"><b>Notes</b><div class="v" data-k="Chemistry|notes"></div></div><div class="sr"><b>PYQs</b><div class="v" data-k="Chemistry|pyq"></div></div></div><div class="cmc"><h3>Mathematics</h3><div class="sr"><b>Notes</b><div class="v" data-k="Mathematics|notes"></div></div><div class="sr"><b>PYQs</b><div class="v" data-k="Mathematics|pyq"></div></div></div><div class="cmc"><h3>Biology</h3><div class="sr"><b>Notes</b><div class="v" data-k="Biology|notes"></div></div><div class="sr"><b>PYQs</b><div class="v" data-k="Biology|pyq"></div></div></div></div>
+  </div></section>
+<script>
+var MAT={"Physics":{"notes":[],"pyq":[]},"Chemistry":{"notes":[],"pyq":[]},"Mathematics":{"notes":[],"pyq":[]},"Biology":{"notes":[],"pyq":[]}};
+function renderMat(){document.querySelectorAll("[data-k]").forEach(function(el){var k=el.getAttribute("data-k").split("|"),list=(MAT[k[0]]||{})[k[1]]||[];el.innerHTML="";if(!list.length){var s=document.createElement("span");s.className="soonb";s.textContent="Coming soon";el.appendChild(s);return}var ul=document.createElement("ul");list.forEach(function(m){var li=document.createElement("li"),a=document.createElement("a");a.href=m.u;a.target="_blank";a.rel="noopener";a.textContent=m.t;li.appendChild(a);ul.appendChild(li)});el.appendChild(ul)})}
+renderMat();
+window.addEventListener("load",function(){var S=window.RHSB;if(!S||!S.url||!S.key)return;var h={apikey:S.key};if(S.key.indexOf("eyJ")===0)h.Authorization="Bearer "+S.key;
+fetch(S.url+"/rest/v1/materials?select=subject,kind,title,url&std=eq.CET&order=created_at.desc&limit=500",{headers:h}).then(function(r){return r.ok?r.json():[]}).then(function(rows){var n=0;rows.forEach(function(r){if(MAT[r.subject]&&MAT[r.subject][r.kind]&&/^https:\/\/ik\.imagekit\.io\//.test(r.url)){MAT[r.subject][r.kind].push({t:r.title,u:r.url});n++}});if(n)renderMat()}).catch(function(){})});
+</script>
+  <section class="s"><div class="wrap">
     <h2 class="t">Official CET Cell updates</h2>
     <p class="sub">Latest notices from the Maharashtra State CET Cell, checked automatically every day. Always open the official notice before acting on it.</p>
     <div class="facts">
@@ -551,7 +564,7 @@ footer h4{text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:var
     <p class="note" id="sn" role="status"></p>
     <button class="lk" id="tostud" type="button">Back to student login</button>
    </form>
-   <div id="sacct" hidden><div id="sad"></div><button class="btn fill" id="slo" type="button" style="justify-content:center;width:100%;margin-top:16px">Log out</button></div>
+   <div id="sacct" hidden><div id="sad"></div><a class="btn fill" href="staff.html" style="justify-content:center;width:100%;margin-top:16px;text-decoration:none">Open staff panel</a><button class="btn fill" id="slo" type="button" style="justify-content:center;width:100%;margin-top:16px">Log out</button></div>
    <form id="rf" novalidate hidden>
     <div class="row2"><div><label for="rn">Full name</label><input id="rn" type="text" autocomplete="name"></div>
     <div><label for="rm">Mobile number</label><div class="mob"><span>+91</span><input id="rm" type="tel" inputmode="numeric" maxlength="14" placeholder="10-digit number" autocomplete="tel"></div></div></div>
@@ -647,7 +660,7 @@ mh:{f:[["Physics, Chemistry, Biology","70 theory + 30 practical"],["Maths and St
      2) Run supabase-setup.sql once in the Supabase SQL editor.
      Staff IDs are created by the academy inside Supabase and marked role = staff.
      They work only in Staff login. Students cannot become staff from the website. */
-  var SB={url:"",key:""};
+  var SB={url:"",key:""};window.RHSB=SB;
   var sbp=null,cur=null,staff=null,gate=false;
   var NOSB="Login is not connected yet. The academy needs to add the Supabase settings first.";
   function getSB(){
@@ -743,7 +756,7 @@ mh:{f:[["Physics, Chemistry, Biology","70 theory + 30 practical"],["Maths and St
         return loadProfile(c,r.data.user).then(function(p){
           if(p._err)return c.auth.signOut().then(function(){say(n,"Staff roles are not set up yet. Please contact the academy.")});
           if(p.role!=="staff")return c.auth.signOut().then(function(){say(n,"This account is not a staff account. Please use Student login.")});
-          setUser(null);setStaff({email:r.data.user.email});$("sf").reset();say(n,"",true);pane("sacct")})})
+          setUser(null);setStaff({email:r.data.user.email});$("sf").reset();say(n,"",true);pane("sacct");location.href="staff.html"})})
     }).catch(function(x){say(n,errMsg(x))}).then(function(){gate=false;busy($("sf"),false)});
   });
   $("rf").addEventListener("submit",function(e){
