@@ -482,7 +482,8 @@ function getPdf(m,b,n){
   fetch("/api/get-file?id="+encodeURIComponent(m.id),{headers:{Authorization:"Bearer "+tk}}).then(function(r){return r.json().then(function(j){
     b.disabled=false;
     if(r.ok&&j.url){location.href=j.url;return}
-    n.textContent=j.locked?"Locked. Pay \u20B9"+(Number(j.price)||50)+" to download (online payment coming soon).":(j.error||"Could not download.");
+    if(j.locked&&window.RHPay){window.RHPay.start(m,tk,b,n);return}
+    n.textContent=j.locked?"Locked. Pay \u20B9"+(Number(j.price)||50)+" to download.":(j.error||"Could not download.");
   })}).catch(function(){b.disabled=false;n.textContent="Network problem. Please try again."});
 }
 function render(){
@@ -777,5 +778,6 @@ window.addEventListener("load",function(){
   var yr=document.getElementById('yr');if(yr)yr.textContent=new Date().getFullYear();
 })();
 </script>
+<script src="rh-pay.js" defer></script>
 </body>
 </html>

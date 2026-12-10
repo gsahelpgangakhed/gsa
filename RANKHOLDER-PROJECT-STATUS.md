@@ -76,7 +76,7 @@ Last updated: 7 December 2026. This file lists everything finished so far, how i
 - **Upload:** in the Staff Panel there is a "Free PDF" tick. Ticked = free for every logged-in student. Not ticked = locked at Rs 50. Applies to PDF files only. PPT and images stay free and open as normal links.
 - **PDFs are always uploaded as private files** in ImageKit. Their plain link does not open. The staff panel does this automatically, nothing extra to do.
 - **Student side:** the class pages and the Study Material sections show each PDF as a title with a button: "Download free" for free PDFs, and a lock icon with Rs 50 for locked PDFs (the price comes from `price_inr`, default 50). The real link is **not** in the page. On click the site checks the student login and `api/get-file.js` returns a 15-minute download link. Not logged in: the login popup opens. Paid PDF not bought: shows "Locked".
-- **Payment is not connected yet**, so every paid PDF stays locked for everyone except staff.
+- **Razorpay payment is connected (Test mode ready).** Locked PDF button opens the Razorpay popup; after payment the PDF downloads. Setup: `RAZORPAY-SETUP.md`.
 - **Later (payment gateway):** the webhook only has to insert one row into the Supabase table `purchases` (`user_id`, `material_id`, `payment_ref`) using the server-side service_role key. That unlocks the PDF for that student. Never put the service_role key in the website files.
 - **New files:** `api/get-file.js`, `supabase-materials-pdf.sql` (run once in Supabase after `supabase-materials.sql`).
 - **Old PDFs:** a PDF uploaded before this update is a public file. Delete it in the Staff Panel and upload it again so it becomes private.
@@ -104,7 +104,7 @@ Log in with the **gsahelpgangakhed** GitHub account. `--force` replaces everythi
 - [ ] Real Rankholder logo (demo logo in use).
 - [ ] The real `questions.json` and the real `mcq-cet.json` (Biology, Physics, Chemistry only).
 - [ ] Run `supabase-materials-pdf.sql` once (PDF lock).
-- [ ] Payment gateway (Razorpay) and the webhook that writes to `purchases`. Price is Rs 50 per PDF for now (column `price_inr`).
+- [ ] Razorpay: add the 4 Vercel keys from `RAZORPAY-SETUP.md`, test in Test mode, then switch to Live keys. Price is Rs 50 per PDF for now (column `price_inr`).
 - [ ] Do the one-time ImageKit setup in section 6A (SQL, two Vercel keys, test upload).
 - [ ] Real notes, PYQs, question banks, answer keys, PPTs and video lectures (upload through the Staff Panel).
 - [ ] Run `supabase-materials-kinds.sql` once (adds Question Bank and Answer Bank to the allowed sections).
