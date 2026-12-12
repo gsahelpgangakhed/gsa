@@ -5,14 +5,23 @@
     return fetch(path, { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + tk }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); });
   }
+  var ckP = null;
   function loadCheckout(cb) {
-    if (window.Razorpay) return cb(true);
-    var s = document.createElement("script");
-    s.src = "https://checkout.razorpay.com/v1/checkout.js";
-    s.onload = function () { cb(true); };
-    s.onerror = function () { cb(false); };
-    document.head.appendChild(s);
+    if (window.Razorpay) { if (cb) cb(true); return Promise.resolve(true); }
+    if (!ckP) ckP = new Promise(function (ok) {
+      var s = document.createElement("script");
+      s.src = "https://checkout.razorpay.com/v1/checkout.js";
+      s.async = true;
+      s.onload = function () { ok(true); };
+      s.onerror = function () { ckP = null; ok(false); };
+      document.head.appendChild(s);
+    });
+    if (cb) ckP.then(cb);
+    return ckP;
   }
+  // Warm up the payment window while the student is still reading the page, so the button reacts at once.
+  function warm() { loadCheckout(); }
+  if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 4000 }); else setTimeout(warm, 2500);
   function download(m, tk, b, n) {
     fetch("/api/get-file?id=" + encodeURIComponent(m.id), { headers: { Authorization: "Bearer " + tk } })
       .then(function (r) { return r.json().then(function (j) {
@@ -25,10 +34,11 @@
   window.RHPay = {
     start: function (m, tk, b, n) {
       b.disabled = true; n.textContent = "Opening payment...";
+      var ck = loadCheckout();
       api("/api/create-order", tk, { id: m.id }).then(function (o) {
         if (!o.ok) { b.disabled = false; n.textContent = o.j.error || "Could not start the payment."; return; }
         if (o.j.already) { download(m, tk, b, n); return; }
-        loadCheckout(function (ok) {
+        ck.then(function (ok) {
           if (!ok) { b.disabled = false; n.textContent = "Could not load the payment window. Check your internet."; return; }
           var rz = new window.Razorpay({
             key: o.j.key, amount: o.j.amount, currency: o.j.currency, order_id: o.j.order_id,

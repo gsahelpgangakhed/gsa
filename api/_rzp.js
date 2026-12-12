@@ -37,6 +37,16 @@ async function requireUser(req, res, e) {
   } catch (x) { res.status(500).json({ error: "Could not verify the login." }); return null; }
 }
 
+// Same check as requireUser, but returns the user (or null) without sending a reply, so it can run in parallel with other calls.
+async function getUser(e, jwt) {
+  if (!jwt) return null;
+  try {
+    const u = await fetch(e.sbUrl + "/auth/v1/user", { headers: { apikey: e.sbKey, Authorization: "Bearer " + jwt } });
+    return u.ok ? await u.json() : null;
+  } catch (x) { return null; }
+}
+function bearer(req) { return String(req.headers.authorization || "").replace(/^Bearer\s+/i, ""); }
+
 // One PDF row from the materials table (read with the student's own token, same as get-file.js).
 async function getMaterial(e, jwt, id) {
   const r = await fetch(e.sbUrl + "/rest/v1/materials?select=id,title,file_type,is_free,price_inr&id=eq." + encodeURIComponent(id), { headers: { apikey: e.sbKey, Authorization: "Bearer " + jwt } });
@@ -76,4 +86,4 @@ function safeEqual(a, b) {
   return x.length === y.length && crypto.timingSafeEqual(x, y);
 }
 
-module.exports = { crypto, env, ready, readBody, requireUser, getMaterial, alreadyBought, rzp, grantPurchase, safeEqual };
+module.exports = { crypto, env, ready, readBody, requireUser, getUser, bearer, getMaterial, alreadyBought, rzp, grantPurchase, safeEqual };

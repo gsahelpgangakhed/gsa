@@ -17,22 +17,18 @@ module.exports = async (req, res) => {
     const u = await fetch(base + "/auth/v1/user", { headers: H });
     if (!u.ok) { res.status(401).json({ error: "Session expired. Please log in again." }); return; }
     const user = await u.json();
-    const mr = await fetch(base + "/rest/v1/materials?select=id,url,file_type,is_free,price_inr&id=eq." + id, { headers: H });
-    const rows = mr.ok ? await mr.json() : [];
+    // file row, staff role and purchase row are asked at the same time (was three calls one after the other)
+    const q = (p) => fetch(base + p, { headers: H }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
+    const uid = encodeURIComponent(user.id);
+    const [rows, prof, buy] = await Promise.all([
+      q("/rest/v1/materials?select=id,url,file_type,is_free,price_inr&id=eq." + id),
+      q("/rest/v1/profiles?select=role&id=eq." + uid),
+      q("/rest/v1/purchases?select=material_id&material_id=eq." + id + "&user_id=eq." + uid)
+    ]);
     const f = rows[0];
     if (!f) { res.status(404).json({ error: "File not found." }); return; }
     if (f.file_type !== "pdf") { res.status(200).json({ url: f.url }); return; }
-    let allowed = !!f.is_free;
-    if (!allowed) {
-      const pr = await fetch(base + "/rest/v1/profiles?select=role&id=eq." + encodeURIComponent(user.id), { headers: H });
-      const p = pr.ok ? await pr.json() : [];
-      if (p[0] && p[0].role === "staff") allowed = true;
-    }
-    if (!allowed) {
-      const br = await fetch(base + "/rest/v1/purchases?select=material_id&material_id=eq." + id + "&user_id=eq." + encodeURIComponent(user.id), { headers: H });
-      const b = br.ok ? await br.json() : [];
-      if (b.length) allowed = true;
-    }
+    const allowed = !!f.is_free || !!(prof[0] && prof[0].role === "staff") || buy.length > 0;
     if (!allowed) { res.status(402).json({ locked: true, price: f.price_inr || 50 }); return; }
     const m = /^(https:\/\/ik\.imagekit\.io\/[^/]+)\/(.+)$/.exec(f.url);
     if (!m) { res.status(500).json({ error: "Bad file address." }); return; }

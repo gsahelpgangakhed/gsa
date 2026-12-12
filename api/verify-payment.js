@@ -7,15 +7,18 @@ module.exports = async (req, res) => {
   if (req.method !== "POST") { res.status(405).json({ error: "Method not allowed" }); return; }
   const e = Z.env();
   if (!Z.ready(e)) { res.status(500).json({ error: "Payment is not set up on the server yet." }); return; }
-  const a = await Z.requireUser(req, res, e); if (!a) return;
+  const jwt = Z.bearer(req);
+  if (!jwt) { res.status(401).json({ error: "Please log in to continue." }); return; }
   const b = Z.readBody(req);
   const oid = String(b.razorpay_order_id || ""), pid = String(b.razorpay_payment_id || ""), sig = String(b.razorpay_signature || "");
   if (!/^order_\w+$/.test(oid) || !/^pay_\w+$/.test(pid) || !sig) { res.status(400).json({ error: "Bad payment details." }); return; }
   const expect = Z.crypto.createHmac("sha256", e.keySecret).update(oid + "|" + pid).digest("hex");
   if (!Z.safeEqual(expect, sig)) { res.status(400).json({ error: "Payment signature did not match." }); return; }
   try {
-    const o = await Z.rzp(e, "GET", "/v1/orders/" + oid);
-    const p = await Z.rzp(e, "GET", "/v1/payments/" + pid);
+    // login check, order and payment lookups all at once (was three calls one after the other)
+    const [user, o, p] = await Promise.all([Z.getUser(e, jwt), Z.rzp(e, "GET", "/v1/orders/" + oid), Z.rzp(e, "GET", "/v1/payments/" + pid)]);
+    if (!user) { res.status(401).json({ error: "Session expired. Please log in again." }); return; }
+    const a = { user, jwt };
     if (!o.ok || !p.ok) { res.status(502).json({ error: "Could not confirm the payment with Razorpay." }); return; }
     const n = o.j.notes || {};
     if (n.user_id !== a.user.id) { res.status(403).json({ error: "This payment belongs to another account." }); return; }
