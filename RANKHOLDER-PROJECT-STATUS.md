@@ -1,6 +1,6 @@
 # Rankholder: Complete Project Status
 
-Last updated: 7 December 2026. This file lists everything finished so far, how it works, and what is still pending.
+Last updated: 12 December 2026. This file lists everything finished so far, how it works, and what is still pending.
 
 ## 1. Basics
 - **Brand name:** Rankholder (written without ".in"). The domain to buy is **rankholder.in**; it appears only in links (canonical, sitemap, social tags).
@@ -9,7 +9,7 @@ Last updated: 7 December 2026. This file lists everything finished so far, how i
 - **Founder page:** S.R. Chavan sir (original full-quality photo in `assets/founder.jpg`).
 - **Rule:** no place name is shown anywhere on the site. The footer Location button opens Google Maps (the map search text is inside the link, not visible).
 - **Hosting:** Vercel + GitHub (repository `gsahelpgangakhed/gsa`). Every push to GitHub redeploys on Vercel.
-- **Design:** premium and official look: deep navy hero, white trust strip, class cards, refined buttons and footer. Works on phones with no sideways scroll.
+- **Design:** premium and official look: deep navy hero, white trust strip, class cards, refined buttons and footer. Works on phones with no sideways scroll. Since 12 Dec 2026 a shared UI layer (`rh-ui.css`, `rh-ui.js`, section 11) controls header, cards, empty states and footer on every page.
 
 ## 2. Pages (every page has its own CSS and JavaScript inside the HTML file)
 | File | What it is |
@@ -25,6 +25,7 @@ Last updated: 7 December 2026. This file lists everything finished so far, how i
 | `privacy.html`, `terms.html`, `disclaimer.html` | Legal pages (draft text) |
 | `staff.html` | Staff Panel: staff-only upload page (see section 6A). Not listed in menus or sitemap |
 | `404.html` | Page not found |
+| `rh-ui.css`, `rh-ui.js` | Shared UI layer loaded by every page (header dropdowns, cards, Coming soon states, tables, footer). See section 11 |
 | `robots.txt`, `sitemap.xml`, `vercel.json` | Search engine files and Vercel settings |
 
 ## 3. Class pages
@@ -113,7 +114,7 @@ Log in with the **gsahelpgangakhed** GitHub account. `--force` replaces everythi
 - [ ] Buy the domain rankholder.in and connect it in Vercel. Then set the same address in Supabase > Authentication > URL Configuration.
 - [ ] Contact form is a demo (sends nothing). Connect it to an email service.
 - [ ] Have the privacy, terms and disclaimer pages checked by a knowledgeable person.
-- [ ] Footer line "Razorpay account holder and bank account holder" names a person. No payments are live; decide whether to keep it, and confirm the surname spelling.
+- [x] Footer now shows a payment trust block (UPI, Cards, NetBanking, "100% Secure Payment") with "Payment gateway account holder: Santosh Ravsaheb Chavan". The old "bank account holder" line is removed. Confirm the spelling matches the Razorpay account before going live.
 - [ ] Syllabus summaries: check against the official PDFs each year.
 
 ## 10. Honest notes
@@ -123,3 +124,13 @@ Log in with the **gsahelpgangakhed** GitHub account. `--force` replaces everythi
 - The daily notice reader was tested on a mock website, not on the live CET Cell, Maharashtra Board and CBSE sites. Check the first real run in the Actions tab. If a site blocks it, that block simply stays unchanged.
 - The staff check in the browser only decides what the screen shows. Any private data added later must be protected with Supabase row level security that checks `profiles.role`.
 - The Vercel build was tested locally. Confirm the first deploy shows no error.
+
+## 11. UI refresh (12 December 2026)
+- **How it is built:** every page keeps its own inline CSS; `rh-ui.css` is linked after it and only refines. `rh-ui.js` adds dropdowns and the availability states. `scripts/build.js` now copies both files into `dist/`. Header and footer HTML are the same on every page (not `staff.html`, which has none, and the old `ppt.html`, which was skipped).
+- **Header:** top bar on laptop with two dropdowns: **About** (About and Founder, Content Creation) and **Courses and Material** (Study Material, Syllabus and Guidelines, MHT-CET, Learning and Prep). Exam Updates and Contact stay single links. On phones it is a drawer with the same groups as an accordion. The current page lights up its group. **Student Login** is the one gradient button (44px tall, lift on hover); it shows "Login" on narrow phones.
+- **Hero:** tighter headline (line-height 1.03, letter-spacing -0.038em), calmer subtext, and a new Class 8th to 12th bar chart (gradient bars with soft shadows, gridlines, labels on one baseline).
+- **Cards:** one radius (16px), 24px padding, 20px gap, equal heights. "Read more / Open" links sit at the bottom of each card. Class pages show subjects in a two-column grid.
+- **Coming soon:** grey pill instead of yellow. Rows that have nothing yet are dimmed. Rows with material (and Quiz) get a green dot. Each subject card shows "N of 5 live" with a small bar; it updates by itself when staff upload files. Learning and Prep and Content Creation cards use a muted disabled look. To show a date, add `data-eta="Jan 2027"` on that card (shows "Expected Jan 2027"). No dates are invented.
+- **MHT-CET page:** pattern is now three paper cards, four rule cards (negative marking, weightage, difficulty, official site), a paper-wise table and PCM / PCB "who writes which paper" cards. Numbers are the same as before; the totals per subject in the table (Physics 50, Chemistry 50) are simple arithmetic from the earlier text. Syllabus pages got spec-style fact boxes, a highlighted summary line and chapter chips.
+- **Footer:** bank wording removed. Balanced columns (Explore, Courses and Material, Legal, Contact), then a payment block. 5 columns on laptop, 4 on tablet, 2 on phones.
+- **Pending checks:** payments are still in Razorpay Test mode, so the "100% Secure Payment" block should go live only after Live keys are set. Real email, phone and logo are still pending (section 9).

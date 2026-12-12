@@ -42,7 +42,7 @@ for (const f of fs.readdirSync(".")) {
     if (ok) h = h.replace(/var SB=\{url:"[^"]*",key:"[^"]*"\};/, () => 'var SB={url:"' + url + '",key:"' + key + '"};');
     h = speedUp(h);
     fs.writeFileSync(path.join(out, f), h); pages++;
-  } else if (["questions.json", "mcq-cet.json", "rh-pay.js", "robots.txt", "sitemap.xml"].includes(f)) {
+  } else if (["questions.json", "mcq-cet.json", "rh-pay.js", "rh-ui.css", "rh-ui.js", "robots.txt", "sitemap.xml"].includes(f)) {
     fs.copyFileSync(f, path.join(out, f));
   }
 }
