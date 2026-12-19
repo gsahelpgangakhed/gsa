@@ -106,7 +106,7 @@ input:focus,select:focus{border-color:var(--blue)}
         <div class="f"><label for="std">Standard</label>
           <select id="std"><option value="">Select standard</option><option value="8">Class 8th</option><option value="9">Class 9th</option><option value="10">Class 10th</option><option value="11">Class 11th</option><option value="12">Class 12th</option><option value="CET">MHT-CET</option></select></div>
         <div class="f"><label for="sub">Subject</label><select id="sub" disabled><option value="">Select standard first</option></select></div>
-        <div class="f"><label for="kind">Section</label><select id="kind"><option value="notes">Notes</option><option value="pyq">PYQs</option><option value="qbank">Question Bank</option><option value="answerkey">Answer Bank</option></select></div>
+        <div class="f"><label for="kind">Section</label><select id="kind"><option value="notes">Notes</option><option value="pyq">PYQs</option><option value="qbank">Question Bank</option><option value="answerkey">Answer Bank</option><option value="ppt">PPT</option></select></div>
       </div>
       <label style="display:flex;gap:10px;align-items:flex-start;font-weight:600;margin:0 0 14px;cursor:pointer"><input type="checkbox" id="free" style="width:20px;height:20px;margin-top:2px"><span>Free PDF (any logged-in student can download). Leave unticked to lock the PDF at ₹50.<br><small style="color:var(--muted);font-weight:400">Applies to PDF files only. PPT and images stay free. PDFs are always stored privately.</small></span></label>
       <label for="ttl">Title (optional, for a single file)</label>
@@ -145,7 +145,7 @@ input:focus,select:focus{border-color:var(--blue)}
   var SUBJ={"8":["Science","Mathematics"],"9":["Science","Mathematics"],"10":["Science","Mathematics"],"11":["Physics","Chemistry","Mathematics","Biology"],"12":["Physics","Chemistry","Mathematics","Biology"],"CET":["Physics","Chemistry","Mathematics","Biology"]};
   var PAGE={"8":"8class.html","9":"9class.html","10":"10class.html","11":"11class.html","12":"12class.html","CET":"cet.html"};
   var LBL=function(s){return s==="CET"?"MHT-CET":"Class "+s};
-  var KL={notes:"Notes",pyq:"PYQs",qbank:"Question Bank",answerkey:"Answer Bank"};
+  var KL={notes:"Notes",pyq:"PYQs",qbank:"Question Bank",answerkey:"Answer Bank",ppt:"PPT"};
   var MAX=20*1024*1024, EXT={pdf:1,ppt:1,pptx:1,jpg:1,jpeg:1,png:1,webp:1};
   var sbp=null,client=null,token="",queue=[],busy=false;
 
@@ -262,6 +262,7 @@ input:focus,select:focus{border-color:var(--blue)}
     if(!sub){say(m,"Select the subject.","er");return}
     var todo=queue.filter(function(q){return!q.done});
     if(!todo.length){say(m,"Add at least one file.","er");return}
+    if(kind==="ppt"){var nonppt=todo.filter(function(q){var e=ext(q.file.name);return e!=="ppt"&&e!=="pptx"});if(nonppt.length){say(m,"PPT section accepts only .ppt or .pptx files. Remove: "+nonppt.map(function(q){return q.file.name}).join(", "),"er");return}}
     var meta={std:std,subject:sub,kind:kind,title:$("ttl").value.trim()},single=todo.length===1;
     busy=true;$("go").disabled=true;say(m,"Uploading...");
     var fails=0,p=Promise.resolve();

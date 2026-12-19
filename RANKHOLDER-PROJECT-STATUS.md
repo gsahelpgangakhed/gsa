@@ -134,3 +134,8 @@ Log in with the **gsahelpgangakhed** GitHub account. `--force` replaces everythi
 - **MHT-CET page:** pattern is now three paper cards, four rule cards (negative marking, weightage, difficulty, official site), a paper-wise table and PCM / PCB "who writes which paper" cards. Numbers are the same as before; the totals per subject in the table (Physics 50, Chemistry 50) are simple arithmetic from the earlier text. Syllabus pages got spec-style fact boxes, a highlighted summary line and chapter chips.
 - **Footer:** bank wording removed. Balanced columns (Explore, Courses and Material, Legal, Contact), then a payment block. 5 columns on laptop, 4 on tablet, 2 on phones.
 - **Pending checks:** payments are still in Razorpay Test mode, so the "100% Secure Payment" block should go live only after Live keys are set. Real email, phone and logo are still pending (section 9).
+
+## 12. PPT section, CET Practice Test, CET and NEET cards (19 December 2026)
+- **PPT:** new Staff Panel section "PPT" (accepts .ppt/.pptx only). `ppt.html` lists all uploaded PPTs class by class (filter, or `ppt.html?c=12`). On Class 9, 10, 11 and 12 pages a "PPTs" banner opens it (it replaced the "All subjects mixed: 200 MCQs" banner on 11 and 12). PPTs are always free (no lock). **Run `supabase-materials-ppt.sql` once in Supabase** or PPT uploads will be rejected.
+- **CET Practice Test:** "MHT-CET Biology mock test" is renamed "CET Practice Test" (class 11/12 banner, `cet.html`, quiz title). It still uses Biology, Physics and Chemistry MCQs only (`mcq-cet.json`).
+- **Home page:** "Choose your class" now also has an MHT-CET card (all materials, PYQs, Practice Test) and a NEET card showing "Coming soon". Desktop grid is 4 per row.

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quiz | Rankholder</title>
-<meta name="description" content="MCQ practice quizzes for Class 8 to 12 and MHT-CET Biology mock test. Rankholder.">
+<meta name="description" content="MCQ practice quizzes for Class 8 to 12 and CET Practice Test. Rankholder.">
 <link rel="canonical" href="https://rankholder.in/quiz.html">
 <meta property="og:url" content="https://rankholder.in/quiz.html">
 <meta property="og:image" content="https://rankholder.in/assets/logo.jpg">
@@ -526,7 +526,7 @@ var root=document.getElementById("qroot"),P=new URLSearchParams(location.search)
 var C=(P.get("c")||"12").toLowerCase(),S=P.get("s")||"all",M=P.get("m")||"";
 if(!M)M=C==="cet"?"cet":(+C>=11?"adv":"quick");
 var CET={Biology:50,Physics:25,Chemistry:25},LET="ABCD";
-var CFG={quick:{n:10,label:"Quick quiz",mark:1},adv:{n:200,label:"Advanced practice",mark:1},cet:{n:100,label:"MHT-CET Biology mock test",mark:2}}[M]||{n:10,label:"Quiz",mark:1};
+var CFG={quick:{n:10,label:"Quick quiz",mark:1},adv:{n:200,label:"Advanced practice",mark:1},cet:{n:100,label:"CET Practice Test",mark:2}}[M]||{n:10,label:"Quiz",mark:1};
 var back=C==="cet"?"cet.html":(C+"class.html");
 document.getElementById("qback").href=back;
 document.getElementById("qtitle").textContent=C==="cet"?CFG.label:"Class "+C+(S!=="all"?" · "+S:"")+" · "+CFG.label;

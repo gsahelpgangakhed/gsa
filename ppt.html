@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PPTs | Rankholder</title>
-<meta name="description" content="PPTs. Rankholder. Science coaching for Class 8th to 12th.">
+<meta name="description" content="PPTs for every class. Rankholder. Science coaching for Class 8th to 12th.">
 <link rel="canonical" href="https://rankholder.in/ppt.html">
 <meta property="og:url" content="https://rankholder.in/ppt.html">
 <meta property="og:image" content="https://rankholder.in/assets/logo.jpg">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rankholder">
 <meta property="og:title" content="PPTs | Rankholder">
-<meta property="og:description" content="PPTs. Rankholder. Science coaching for Class 8th to 12th.">
+<meta property="og:description" content="PPTs for every class. Rankholder. Science coaching for Class 8th to 12th.">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -405,7 +405,7 @@ footer h4{text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:var
 @media (max-width:820px){.trust ul{grid-template-columns:repeat(2,minmax(0,1fr))}.trust li{border-left:0;border-top:1px solid var(--line);padding:14px 4px}.trust li:nth-child(-n+2){border-top:0}}
 
 </style>
-</head>
+<link rel="stylesheet" href="rh-ui.css"><script src="rh-ui.js" defer></script></head>
 <body data-nav="materials">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5z"/><path d="M22 10v6M6 12v5c3 3 9 3 12 0v-5"/></symbol>
@@ -442,51 +442,109 @@ footer h4{text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:var
     <span><b>Rankholder</b><small>Class 8 to 12</small></span>
   </a>
   <nav id="nav" aria-label="Main"><ul id="menu">
-    <li><a href="index.html" data-nav="home">Home</a></li>
-    <li><a href="about.html" data-nav="about">About</a></li>
-    <li><a href="materials.html" data-nav="materials">Study Material</a></li>
-    <li><a href="syllabus.html" data-nav="syllabus">Syllabus</a></li>
-    <li><a href="cet.html" data-nav="cet">MHT-CET</a></li>
-    <li><a href="updates.html" data-nav="updates">Exam Updates</a></li>
-    <li><a href="prep.html" data-nav="prep">Learning &amp; Prep</a></li>
-    <li><a href="content.html" data-nav="content">Content Creation</a></li>
-    <li><a href="contact.html" data-nav="contact">Contact</a></li>
+    <li><a class="nl" href="index.html" data-nav="home">Home</a></li>
+    <li class="has-sub"><button class="nl" type="button" aria-expanded="false" aria-haspopup="true">About <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <ul class="sub">
+        <li><a href="about.html" data-nav="about"><b>About &amp; Founder</b><small>Our mission and S.R. Chavan sir</small></a></li>
+        <li><a href="content.html" data-nav="content"><b>Content Creation</b><small>How we make lectures, notes and practice sets</small></a></li>
+      </ul></li>
+    <li class="has-sub"><button class="nl" type="button" aria-expanded="false" aria-haspopup="true">Courses &amp; Material <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <ul class="sub">
+        <li><a href="materials.html" data-nav="materials"><b>Study Material</b><small>Notes, PYQs, question bank, answer bank</small></a></li>
+        <li><a href="syllabus.html" data-nav="syllabus"><b>Syllabus &amp; Guidelines</b><small>Class 10 and 12, CBSE and Maharashtra Board</small></a></li>
+        <li><a href="cet.html" data-nav="cet"><b>MHT-CET</b><small>Pattern, chapters and mock test</small></a></li>
+        <li><a href="prep.html" data-nav="prep"><b>Learning &amp; Prep</b><small>Video lectures, exam prep and quizzes</small></a></li>
+      </ul></li>
+    <li><a class="nl" href="updates.html" data-nav="updates">Exam Updates</a></li>
+    <li><a class="nl" href="contact.html" data-nav="contact">Contact</a></li>
   </ul></nav>
-  <button class="login" id="loginBtn" type="button" aria-label="Student login"><svg class="i" style="font-size:18px"><use href="#user"/></svg><span>Student Login</span></button>
+  <button class="login" id="loginBtn" type="button" aria-label="Student login"><svg class="i" style="font-size:18px"><use href="#user"/></svg><span class="lg-full">Student Login</span><span class="lg-short">Login</span></button>
   <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
 </div></header>
 
 <main>
-<div class="page active" id="p-ppts">
-  <div class="phead"><div class="wrap"><a class="crumb" href="materials.html"><svg class="i"><use href="#back"/></svg>Study Material</a><h1>PPTs</h1><p>Slides used in class.</p></div></div>
-  <section class="s"><div class="wrap two">
-    <div>
-      <div class="ic"><svg class="i"><use href="#ppt"/></svg></div>
-      <h2 class="t">About PPTs</h2>
-      <p class="sub">Slides used in class, ready for revision at home.</p>
-      <p style="color:var(--muted)">The full list of what is included will appear here when the material is published.</p>
-    </div>
-    <div class="pbox">
-      <span class="badge"><svg class="i"><use href="#clock"/></svg>Coming soon</span>
-      <p class="plabel">PPTs</p>
-      <div class="amt">&#8377;100</div>
-      <button class="btn fill" type="button" data-soon="PPTs" style="justify-content:center;width:100%">Buy for &#8377;100</button>
-      <p class="pnote">Payment will open when this material goes live.</p>
-    </div>
+<div class="page active" id="p-ppt">
+  <div class="phead"><div class="wrap"><a class="crumb" href="materials.html"><svg class="i"><use href="#back"/></svg>Study Material</a><h1>PPTs</h1><p>Class-wise presentations. Free to open for every student.</p></div></div>
+  <section class="s"><div class="wrap" style="max-width:860px">
+    <p class="minfo" id="minfo">PPTs are free. Tap a title to open it.</p>
+    <div class="mfil"><label for="mc">Class</label><select id="mc"><option value="">All classes</option><option value="8">Class 8th</option><option value="9">Class 9th</option><option value="10">Class 10th</option><option value="11">Class 11th</option><option value="12">Class 12th</option><option value="CET">MHT-CET</option></select></div>
+    <div id="mlist" aria-live="polite"><span class="soonb">Loading...</span></div>
   </div></section>
 </div>
 </main>
+<script>
+(function(){
+var KIND="ppt",ORDER=["8","9","10","11","12","CET"];
+var LOCK='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+var st=document.createElement("style");st.textContent=".mfil{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 16px}.mfil label{font-weight:700}.mfil select{height:44px;padding:0 12px;border:1.5px solid #dfe4ff;border-radius:12px;background:#fff;font:inherit;min-width:180px}.minfo{margin:0 0 16px;padding:12px 16px;border-radius:12px;background:#eef1ff;border:1px solid #dfe4ff;color:#1a1d3f;font-size:15px}.mcard{background:#fff;border:1px solid #dfe4ff;border-radius:16px;padding:16px 18px;margin-bottom:16px}.mcard h3{font-size:20px;margin:0 0 6px}.mcard h4{font:800 15px var(--body);color:#566080;margin:12px 0 4px}.mcard ul{margin:0;padding-left:18px}.mcard li{margin:6px 0;word-break:break-word}.mcard a{color:#2f5bff}.pdfb{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:5px 13px;border-radius:99px;border:1px solid #b9c6f5;background:#eef1ff;color:#12143a;font:700 13px inherit;cursor:pointer}.pdfb.pd{background:#fff7dd;border-color:#ffd978;color:#8a5b00}.pdfb:disabled{opacity:.6;cursor:wait}.pdfn{display:block;color:#b3263f;font-size:13px;font-weight:700}.soonb{display:inline-block;padding:3px 11px;border-radius:99px;background:#fff7dd;border:1px solid #ffd978;color:#8a5b00;font-size:13px;font-weight:700}";document.head.appendChild(st);
+var box=document.getElementById("mlist"),sel=document.getElementById("mc"),info=document.getElementById("minfo"),rows=[];
+function lbl(s){return s==="CET"?"MHT-CET":"Class "+s+"th"}
+function token(){try{var S=window.RHSB,ref=S.url.replace("https://","").split(".")[0],ss=JSON.parse(localStorage.getItem("sb-"+ref+"-auth-token")||"null");if(ss&&ss.access_token&&ss.expires_at>Date.now()/1000+20)return ss.access_token}catch(e){}return""}
+function soon(t){var s=document.createElement("span");s.className="soonb";s.textContent=t;return s}
+function getPdf(m,b,n){
+  var tk=token();n.textContent="";
+  if(!tk){n.textContent="Please log in as a student to download.";var lb=document.getElementById("loginBtn");if(lb)lb.click();return}
+  b.disabled=true;
+  fetch("/api/get-file?id="+encodeURIComponent(m.id),{headers:{Authorization:"Bearer "+tk}}).then(function(r){return r.json().then(function(j){
+    b.disabled=false;
+    if(r.ok&&j.url){location.href=j.url;return}
+    if(j.locked&&window.RHPay){window.RHPay.start(m,tk,b,n);return}
+    n.textContent=j.locked?"Locked. Pay \u20B9"+(Number(j.price)||50)+" to download.":(j.error||"Could not download.");
+  })}).catch(function(){b.disabled=false;n.textContent="Network problem. Please try again."});
+}
+function render(){
+  box.innerHTML="";info.hidden=false;
+  var f=sel.value,g={};
+  rows.forEach(function(r){if(f&&r.std!==f)return;(g[r.std]=g[r.std]||{});(g[r.std][r.subject]=g[r.std][r.subject]||[]).push(r)});
+  var any=false;
+  ORDER.forEach(function(std){
+    var gs=g[std];if(!gs)return;any=true;
+    var c=document.createElement("div");c.className="mcard";var h=document.createElement("h3");h.textContent=lbl(std);c.appendChild(h);
+    Object.keys(gs).forEach(function(sub){
+      var h4=document.createElement("h4");h4.textContent=sub;c.appendChild(h4);
+      var ul=document.createElement("ul");
+      gs[sub].forEach(function(m){
+        var li=document.createElement("li");
+        if(m.file_type==="pdf"){
+          li.appendChild(document.createTextNode(m.title));
+          var b=document.createElement("button"),n=document.createElement("small");b.type="button";n.className="pdfn";
+          var free=m.is_free!==false,pr=Number(m.price_inr)||50;
+          if(free){b.className="pdfb";b.textContent="Download free"}
+          else{b.className="pdfb pd";b.setAttribute("aria-label","Locked. Pay \u20B9"+pr);b.innerHTML=LOCK+"\u00A0\u20B9"+pr}
+          b.onclick=function(){getPdf(m,b,n)};li.appendChild(b);li.appendChild(n);
+        }else{var a=document.createElement("a");a.href=m.url;a.target="_blank";a.rel="noopener";a.textContent=m.title;li.appendChild(a)}
+        ul.appendChild(li)});
+      c.appendChild(ul)});
+    box.appendChild(c)});
+  if(!any)box.appendChild(soon("Coming soon"));
+}
+sel.addEventListener("change",render);
+window.addEventListener("load",function(){
+  var S=window.RHSB;
+  var qc=new URLSearchParams(location.search).get("c");if(qc&&sel.querySelector('option[value="'+qc+'"]'))sel.value=qc;
+  if(!S||!S.url||!S.key){render();return}
+  var h={apikey:S.key};if(S.key.indexOf("eyJ")===0)h.Authorization="Bearer "+S.key;
+  fetch(S.url+"/rest/v1/materials?select=id,std,subject,title,url,file_type,is_free,price_inr&kind=eq."+KIND+"&order=created_at.desc&limit=1000",{headers:h})
+    .then(function(r){return r.ok?r.json():[]}).catch(function(){return[]}).then(function(d){
+      rows=d.filter(function(r){return/^https:\/\/ik\.imagekit\.io\//.test(r.url)});render()});
+});
+})();
+</script>
 
-<footer><div class="wrap">
-  <div class="fg">
-    <div><div class="fb"><img src="assets/logo.jpg" alt="" width="360" height="360" loading="lazy" decoding="async"><b>Rankholder</b></div><p style="margin:0;max-width:30ch">Your rank, our mission. Science coaching for Class 8th to 12th.</p><p class="hold">Razorpay account holder and bank account holder:<br><b>Santosh Rao Saheb Chavan</b></p></div>
-    <div><h4>Explore</h4><ul><li><a href="about.html">About</a></li><li><a href="materials.html">Study Material</a></li><li><a href="syllabus.html">Syllabus</a></li><li><a href="cet.html">MHT-CET</a></li><li><a href="updates.html">Exam Updates</a></li><li><a href="prep.html">Learning &amp; Prep</a></li><li><a href="content.html">Content Creation</a></li></ul></div>
-    <div><h4>Legal</h4><ul>
-      <li><a href="privacy.html">Privacy Policy</a></li>
-      <li><a href="terms.html">Terms of Use</a></li>
-      <li><a href="disclaimer.html">Disclaimer</a></li></ul></div>
-    <div><h4>Contact</h4><ul><li><a href="mailto:support@rankholder.example">support@rankholder.example</a></li><li>Maharashtra, India</li><li><a class="locbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Doctor+Line+Gangakhed+Maharashtra" target="_blank" rel="noopener" aria-label="Open location in Google Maps"><svg class="i"><use href="#pin"/></svg>Location</a></li></ul></div>
+
+<footer class="rf"><div class="wrap">
+  <div class="rf-top">
+    <div class="rf-brand"><div class="fb"><img src="assets/logo.jpg" alt="" width="360" height="360" loading="lazy" decoding="async"><b>Rankholder</b></div><p>Your rank, our mission. Science coaching for Class 8th to 12th.</p><ul class="rf-chips"><li>Maharashtra Board</li><li>CBSE</li><li>MHT-CET</li></ul></div>
+    <div class="rf-col"><h4>Explore</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="updates.html">Exam Updates</a></li><li><a href="content.html">Content Creation</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="rf-col"><h4>Courses &amp; Material</h4><ul><li><a href="materials.html">Study Material</a></li><li><a href="syllabus.html">Syllabus</a></li><li><a href="cet.html">MHT-CET</a></li><li><a href="prep.html">Learning &amp; Prep</a></li></ul></div>
+    <div class="rf-col"><h4>Legal</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li><li><a href="disclaimer.html">Disclaimer</a></li></ul></div>
+    <div class="rf-col"><h4>Contact</h4><ul><li><a href="mailto:support@rankholder.example">support@rankholder.example</a></li><li>Maharashtra, India</li><li><a class="locbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Doctor+Line+Gangakhed+Maharashtra" target="_blank" rel="noopener" aria-label="Open location in Google Maps"><svg class="i"><use href="#pin"/></svg>Location</a></li></ul></div>
   </div>
+  <section class="rf-pay" aria-labelledby="rfpay-h">
+    <div class="rf-pay-l"><span class="rf-shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.3 8 8 9 4.7-1 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><div><h4 id="rfpay-h">100% Secure Payment</h4><p>Payments open in Razorpay's secure checkout. Your card, UPI and bank details are never stored on this website.</p></div></div>
+    <ul class="rf-badges" aria-label="Accepted payment methods"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h13"/><path d="m17 20 4-4-4-4"/><path d="M21 16H8"/></svg>UPI</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></svg>Cards</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg>NetBanking</li></ul>
+    <p class="rf-holder">Payment gateway account holder<b>Santosh Ravsaheb Chavan</b></p>
+  </section>
   <div class="copy"><span>© <span id="yr">2026</span> Rankholder.</span><span>Your rank, our mission.</span></div>
 </div></footer>
 
@@ -568,7 +626,7 @@ footer h4{text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:var
      2) Run supabase-setup.sql once in the Supabase SQL editor.
      Staff IDs are created by the academy inside Supabase and marked role = staff.
      They work only in Staff login. Students cannot become staff from the website. */
-  var SB={url:"",key:""};
+  var SB={url:"",key:""};window.RHSB=SB;
   var sbp=null,cur=null,staff=null,gate=false;
   var NOSB="Login is not connected yet. The academy needs to add the Supabase settings first.";
   function getSB(){
@@ -730,5 +788,6 @@ footer h4{text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:var
   var yr=document.getElementById('yr');if(yr)yr.textContent=new Date().getFullYear();
 })();
 </script>
+<script src="rh-pay.js" defer></script>
 </body>
 </html>
