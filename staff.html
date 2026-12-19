@@ -104,7 +104,7 @@ input:focus,select:focus{border-color:var(--blue)}
       <p class="sub">Choose where the file should appear on the website, then add PDF, PPT or images.</p>
       <div class="g2">
         <div class="f"><label for="std">Standard</label>
-          <select id="std"><option value="">Select standard</option><option value="8">Class 8th</option><option value="9">Class 9th</option><option value="10">Class 10th</option><option value="11">Class 11th</option><option value="12">Class 12th</option><option value="CET">MHT-CET</option></select></div>
+          <select id="std"><option value="">Select standard</option><option value="8">Class 8th</option><option value="9">Class 9th</option><option value="10">Class 10th</option><option value="11">Class 11th</option><option value="12">Class 12th</option><option value="CET">MHT-CET</option><option value="NEET">NEET</option></select></div>
         <div class="f"><label for="sub">Subject</label><select id="sub" disabled><option value="">Select standard first</option></select></div>
         <div class="f"><label for="kind">Section</label><select id="kind"><option value="notes">Notes</option><option value="pyq">PYQs</option><option value="qbank">Question Bank</option><option value="answerkey">Answer Bank</option><option value="ppt">PPT</option></select></div>
       </div>
@@ -128,7 +128,7 @@ input:focus,select:focus{border-color:var(--blue)}
       <h2>Uploaded material</h2>
       <p class="sub">Everything here is already live on the matching page.</p>
       <div class="tools">
-        <div><label for="fstd">Show standard</label><select id="fstd"><option value="">All</option><option value="8">Class 8th</option><option value="9">Class 9th</option><option value="10">Class 10th</option><option value="11">Class 11th</option><option value="12">Class 12th</option><option value="CET">MHT-CET</option></select></div>
+        <div><label for="fstd">Show standard</label><select id="fstd"><option value="">All</option><option value="8">Class 8th</option><option value="9">Class 9th</option><option value="10">Class 10th</option><option value="11">Class 11th</option><option value="12">Class 12th</option><option value="CET">MHT-CET</option><option value="NEET">NEET</option></select></div>
       </div>
       <ul class="lib" id="lib"></ul>
       <p class="empty" id="lempty" hidden>Nothing uploaded yet.</p>
@@ -142,9 +142,9 @@ input:focus,select:focus{border-color:var(--blue)}
 (function(){
   var SB={url:"",key:""};
   var $=function(id){return document.getElementById(id)};
-  var SUBJ={"8":["Science","Mathematics"],"9":["Science","Mathematics"],"10":["Science","Mathematics"],"11":["Physics","Chemistry","Mathematics","Biology"],"12":["Physics","Chemistry","Mathematics","Biology"],"CET":["Physics","Chemistry","Mathematics","Biology"]};
-  var PAGE={"8":"8class.html","9":"9class.html","10":"10class.html","11":"11class.html","12":"12class.html","CET":"cet.html"};
-  var LBL=function(s){return s==="CET"?"MHT-CET":"Class "+s};
+  var SUBJ={"8":["Science","Mathematics"],"9":["Science","Mathematics"],"10":["Science","Mathematics"],"11":["Physics","Chemistry","Mathematics","Biology"],"12":["Physics","Chemistry","Mathematics","Biology"],"CET":["Physics","Chemistry","Mathematics","Biology"],"NEET":["Physics","Chemistry","Biology"]};
+  var PAGE={"8":"8class.html","9":"9class.html","10":"10class.html","11":"11class.html","12":"12class.html","CET":"cet.html","NEET":"neet.html"};
+  var LBL=function(s){return s==="CET"?"MHT-CET":s==="NEET"?"NEET":"Class "+s};
   var KL={notes:"Notes",pyq:"PYQs",qbank:"Question Bank",answerkey:"Answer Bank",ppt:"PPT"};
   var MAX=20*1024*1024, EXT={pdf:1,ppt:1,pptx:1,jpg:1,jpeg:1,png:1,webp:1};
   var sbp=null,client=null,token="",queue=[],busy=false;

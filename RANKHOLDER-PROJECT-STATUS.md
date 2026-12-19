@@ -139,3 +139,9 @@ Log in with the **gsahelpgangakhed** GitHub account. `--force` replaces everythi
 - **PPT:** new Staff Panel section "PPT" (accepts .ppt/.pptx only). `ppt.html` lists all uploaded PPTs class by class (filter, or `ppt.html?c=12`). On Class 9, 10, 11 and 12 pages a "PPTs" banner opens it (it replaced the "All subjects mixed: 200 MCQs" banner on 11 and 12). PPTs are always free (no lock). **Run `supabase-materials-ppt.sql` once in Supabase** or PPT uploads will be rejected.
 - **CET Practice Test:** "MHT-CET Biology mock test" is renamed "CET Practice Test" (class 11/12 banner, `cet.html`, quiz title). It still uses Biology, Physics and Chemistry MCQs only (`mcq-cet.json`).
 - **Home page:** "Choose your class" now also has an MHT-CET card (all materials, PYQs, Practice Test) and a NEET card showing "Coming soon". Desktop grid is 4 per row.
+
+## 13. PPT in every subject, CET layout, NEET live (19 December 2026)
+- **Every subject card** (Class 8 to 12, CET, NEET) now has a **PPT** row. PPTs uploaded in the Staff Panel (Section: PPT) show there, and also on `ppt.html`.
+- **CET page:** the MHT-CET study material block is now at the top, with an "Open all CET PPTs" button.
+- **NEET:** new page `neet.html` (Physics, Chemistry, Biology; Notes, PYQs, Question Bank, Answer Bank, PPT). NEET Practice Test shows Coming soon. Staff Panel has a NEET standard. NEET is in the header menu (Courses and Material), footer, home page card and sitemap, and in every Study Material list page.
+- **Run the new `supabase-materials-ppt.sql` once** (it now allows the PPT section and the NEET standard). Run it again even if you ran the earlier version.
