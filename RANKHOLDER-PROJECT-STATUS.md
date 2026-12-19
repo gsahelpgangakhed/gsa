@@ -146,7 +146,9 @@ Log in with the **gsahelpgangakhed** GitHub account. `--force` replaces everythi
 - [x] Footer now shows a payment trust block (UPI, Cards, NetBanking, "100% Secure Payment") with "Payment gateway account holder: Santosh Ravsaheb Chavan". The old "bank account holder" line is removed. Confirm the spelling matches the Razorpay account before going live.
 - [ ] Syllabus summaries: check against the official PDFs each year.
 - [ ] **Step 1 to 3 (19 Dec 2026):** do the setup in section 15 (SQL, service key variable, `patch-api-ppt-lock.js`), then test one free PPT, one Rs 100 PPT, one subscription in Razorpay Test mode, one full test, the Students tab and the usage card.
-- [ ] Add real Homi Bhabha questions (Supabase `test_questions`) and delete the sample test.
+- [ ] Add real Homi Bhabha questions through Staff Panel > Tests > Add questions (section 16), then delete the sample test.
+- [x] Real contact details are in all pages (email gsa.help007@gmail.com, phone +91 85309 38716), done 20 Dec 2026. When `rankholder.in` is live, change the email to a domain address (run `set-contact.js` again with the new email).
+- [ ] Replace `assets/logo.jpg`, then work through the launch checklist in section 16.
 - [ ] Old public PPTs: delete and upload again so they become private.
 
 ## 10. Honest notes
@@ -178,7 +180,7 @@ Log in with the **gsahelpgangakhed** GitHub account. `--force` replaces everythi
 - **NEET:** new page `neet.html` (Physics, Chemistry, Biology; Notes, PYQs, Question Bank, Answer Bank, PPT). NEET Practice Test shows Coming soon. Staff Panel has a NEET standard. NEET is in the header menu (Courses and Material), footer, home page card and sitemap, and in every Study Material list page.
 - **Run the new `supabase-materials-ppt.sql` once** (it now allows the PPT section and the NEET standard). Run it again even if you ran the earlier version.
 
-## 14. PLAN (design). STATUS: Steps 1 to 3 were built on 19 December 2026 (see section 15). Step 4 is still open.
+## 14. PLAN (design). STATUS: Steps 1 to 3 were built on 19 December 2026 (see section 15). Step 4 tools were built on 19 December 2026 (section 16); the content and launch work itself is still open.
 The design below is kept as the reference. Each step ends with one zip and one push command.
 
 ### Step 1: Lock PPTs at Rs 100 each
@@ -251,7 +253,7 @@ The design below is kept as the reference. Each step ends with one zip and one p
 2. **Vercel > Environment Variables:** add the Supabase **service_role** key as `SB_SERVICE_KEY` (server only, never in website files). `api/_ts.js` also accepts the names `SUPABASE_SERVICE_ROLE_KEY` or `SUPABASE_SERVICE_KEY`. Razorpay keys are read as `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` (or `RZP_KEY_ID` and `RZP_KEY_SECRET`). **If your existing Razorpay variables have other names, tell me the names or add these two.** Optional: `IK_STORAGE_LIMIT_GB` and `IK_BANDWIDTH_LIMIT_GB` (numbers from the ImageKit dashboard, to show "used of total"), `TESTSERIES_PRICE_INR` (default 100), `TESTSERIES_DAYS` (default 30). Redeploy after adding.
 3. **Patch the four existing api files for PPT** (they were not in the zip I received): in the repository folder run `node patch-api-ppt-lock.js`, then `git diff`. It changes the `file_type === "pdf"` test to `["pdf","ppt","pptx"].includes(...)` in `api/get-file.js`, `api/create-order.js`, `api/verify-payment.js` and `api/razorpay-webhook.js`, and lists lines that still show a Rs 50 default. **Push the api patch before (or together with) the pages**, otherwise a locked PPT cannot be opened.
 4. Push the zip (command in section 0). Then in the Staff Panel upload one free PPT and one locked PPT, and test both.
-5. Add real Homi Bhabha questions: Supabase > Table Editor > `test_questions` (columns: `test_id`, `subject`, `question`, `options` as JSON like `["A","B","C","D"]`, `correct` = 0 for the first option, `explanation`). Create each test in the `tests` table (`question_count`, `marks_per_question`, `duration_minutes`). A Staff Panel question uploader is not built yet.
+5. Add real Homi Bhabha questions: Supabase > Table Editor > `test_questions` (columns: `test_id`, `subject`, `question`, `options` as JSON like `["A","B","C","D"]`, `correct` = 0 for the first option, `explanation`). Create each test in the `tests` table (`question_count`, `marks_per_question`, `duration_minutes`). The Staff Panel question uploader is now built (section 16), so use that instead of the Table Editor.
 
 ### Notes and limits
 - The Students tab reads `profiles`. It looks for the columns `full_name` or `name`, `mobile` or `phone`, `email`, `class`, `board`, `created_at`. If a column has another name or the email is only in Supabase Authentication, that cell shows "-". Tell me the real column names and it is a one-line fix.
@@ -259,3 +261,19 @@ The design below is kept as the reference. Each step ends with one zip and one p
 - ImageKit usage numbers refresh about every 6 hours. The panel never shows the words "free" or "free limit".
 - Checkout script comes from `checkout.razorpay.com`. If `vercel.json` has a Content-Security-Policy, that host must be allowed (the existing PDF payment already needs it).
 - Still pending: real questions, real contact details and logo, domain, Razorpay Live keys, legal review (section 9).
+
+## 16. Step 4 tools built (19 December 2026) and the launch checklist. Built and syntax-checked only, NOT tested live.
+
+### What was added
+- **Staff Panel > Tests tab.** Add a series, create a test (title, questions per attempt, marks per question, minutes), and **bulk-add questions** by pasting from Excel or choosing a .csv file. Column order: `subject, question, A, B, C, D, correct, explanation` (2 to 6 options; `correct` is a letter A to F or a number 1 to 6). It checks every row first and shows what will be skipped; only valid rows are imported. Tick "Delete the existing questions of this test first" to replace a test's questions. A test can hold more questions than one attempt uses (example: 200 in the bank, 50 per attempt, a different random set for each student). Each test also has Hide/Make live and Delete.
+- **`refund.html` (Cancellation and Refund Policy)**, linked in every footer and in the sitemap. `privacy.html` now mentions purchase records, test scores, Razorpay and ImageKit. `terms.html` has a new "Payments and subscriptions" section. **These are drafts that I wrote from the plan defaults. The owner must read them and change anything that is not the academy's real rule** (7-day refund window, 3-working-day reply, no refund after download or use, 5 to 7 working days for the bank). Razorpay checks for these pages when it activates a live account, and no refund page existed before.
+- **`set-contact.js`.** Run once in the website folder: `node set-contact.js your@email.com 9876543210`. It replaces the placeholder `support@rankholder.example` on every page and adds the phone line in the footers and on the Contact page. The phone is optional. Delete the file after use.
+
+### Launch checklist (owner tasks, in this order)
+1. **Content.** Real questions for Homi Bhabha, then MHT-CET and NEET series (Staff Panel > Tests). Real notes, PYQs, PPTs through the Upload tab. Delete the sample test and old public PPTs (upload them again so they are private).
+2. **Contact and logo.** Contact details are done (see section 14 list). Replace `assets/logo.jpg` with the real logo (same file name, square image).
+3. **Domain `rankholder.in`.** Buy it. Vercel > project > Settings > Domains > add it and the `www` version, then set the DNS records Vercel shows at the domain seller. Pages already use `https://rankholder.in/...` in canonical links and the sitemap.
+4. **Supabase after the domain is live.** Authentication > URL Configuration: set Site URL to `https://rankholder.in` and add `https://rankholder.in/**` (and the `www` version) to Redirect URLs, so password-reset and login links come back to the real site.
+5. **Razorpay Live.** Finish the Razorpay account activation (business details and bank account of the account holder shown in the footer). Create **Live** keys. In Vercel replace the Razorpay key id and key secret with the Live ones, and the webhook secret if the webhook is used, then **Redeploy**. Make a real small payment yourself on one cheap file, check that the file unlocks and the payment appears in the Razorpay dashboard, then refund it from the dashboard.
+6. **Legal pages.** Read `privacy.html`, `terms.html`, `disclaimer.html`, `refund.html` once, with the real business name and address, and fix any rule that is not true for the academy. Consider a lawyer's check before heavy advertising.
+7. **Final test on a phone:** sign up as a new student, buy one PPT, subscribe to Test Series, play 2 tests, try a 3rd (it must be refused), see My Results, then check the Students tab and the storage card in the Staff Panel.

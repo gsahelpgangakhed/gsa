@@ -117,7 +117,7 @@ input:focus,select:focus{border-color:var(--blue)}
       <div id="ucls"></div>
     </section>
 
-    <div class="tabs"><button class="bt out on" id="tbUp" type="button">Upload</button><button class="bt out" id="tbSt" type="button">Students</button></div>
+    <div class="tabs"><button class="bt out on" id="tbUp" type="button">Upload</button><button class="bt out" id="tbSt" type="button">Students</button><button class="bt out" id="tbTs" type="button">Tests</button></div>
 
     <div id="tabUp">
 
@@ -157,6 +157,45 @@ input:focus,select:focus{border-color:var(--blue)}
       <p class="msg" id="lmsg2" role="status"></p>
     </section>
 
+    </div>
+
+    <div id="tabTs" hidden>
+      <section class="card">
+        <h2>Test Series: series and tests</h2>
+        <p class="sub">Create a series, then a test inside it. A test can hold more questions than one attempt uses: every student gets a random set of the number you set below.</p>
+        <div class="g2">
+          <div class="f"><label for="nsT">New series title</label><input id="nsT" type="text" maxlength="100" placeholder="Example: MHT-CET Practice Series"></div>
+          <div class="f"><label for="nsC">Class (optional)</label><input id="nsC" type="text" maxlength="10" placeholder="9, 11, 12, CET"></div>
+        </div>
+        <button class="bt out" id="nsB" type="button">Add series</button>
+        <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+        <div class="g2">
+          <div class="f"><label for="ntS">Series</label><select id="ntS"></select></div>
+          <div class="f"><label for="ntT">Test title</label><input id="ntT" type="text" maxlength="120" placeholder="Example: Homi Bhabha Test 1"></div>
+          <div class="f"><label for="ntN">Questions per attempt</label><input id="ntN" type="number" min="1" max="300" value="50"></div>
+          <div class="f"><label for="ntM">Marks per question</label><input id="ntM" type="number" min="0.25" step="0.25" value="1"></div>
+          <div class="f"><label for="ntD">Duration (minutes)</label><input id="ntD" type="number" min="1" max="300" value="60"></div>
+        </div>
+        <button class="bt pri" id="ntB" type="button">Create test</button>
+        <p class="msg" id="ntm" role="status"></p>
+      </section>
+      <section class="card">
+        <h2>Add questions</h2>
+        <p class="sub">Paste from Excel, or choose a .csv file. Columns in this order: subject, question, A, B, C, D, correct (A to D, or 1 to 4), explanation. A first row with these names is allowed. Use 2 to 6 options. In Excel use File &gt; Save as &gt; CSV UTF-8.</p>
+        <div class="f"><label for="tqT">Add to test</label><select id="tqT"></select></div>
+        <textarea id="tqX" rows="8" placeholder="Science&#9;Which gas do plants take in?&#9;Oxygen&#9;Carbon dioxide&#9;Nitrogen&#9;Hydrogen&#9;B&#9;Plants take in carbon dioxide." style="width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;font:14px/1.5 monospace;margin-bottom:10px"></textarea>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px"><input id="tqF" type="file" accept=".csv,.txt,text/csv,text/plain"><a class="bt out" id="tqD" href="#" download="questions-template.csv">Download template</a></div>
+        <label style="display:flex;gap:10px;align-items:center;font-weight:600;margin:0 0 12px;cursor:pointer"><input type="checkbox" id="tqR" style="width:20px;height:20px"><span>Delete the existing questions of this test first</span></label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="bt out" id="tqC" type="button">Check</button><button class="bt pri" id="tqI" type="button" disabled>Import</button></div>
+        <p class="msg" id="tqm" role="status"></p>
+        <div id="tqP"></div>
+      </section>
+      <section class="card">
+        <h2>All tests</h2>
+        <ul class="lib" id="tlist"></ul>
+        <p class="empty" id="tle" hidden>No tests yet.</p>
+        <p class="msg" id="tlm" role="status"></p>
+      </section>
     </div>
 
     <div id="tabSt" hidden>
@@ -353,12 +392,14 @@ input:focus,select:focus{border-color:var(--blue)}
 
   /* ---------- tabs ---------- */
   function tab(w){
-    $("tabUp").hidden=w!=="up";$("tabSt").hidden=w!=="st";
-    $("tbUp").className="bt out"+(w==="up"?" on":"");$("tbSt").className="bt out"+(w==="st"?" on":"");
+    $("tabUp").hidden=w!=="up";$("tabSt").hidden=w!=="st";$("tabTs").hidden=w!=="ts";
+    $("tbUp").className="bt out"+(w==="up"?" on":"");$("tbSt").className="bt out"+(w==="st"?" on":"");$("tbTs").className="bt out"+(w==="ts"?" on":"");
     if(w==="st"&&!stLoaded)loadStudents();
+    if(w==="ts")loadTests();
   }
   $("tbUp").addEventListener("click",function(){tab("up")});
   $("tbSt").addEventListener("click",function(){tab("st")});
+  $("tbTs").addEventListener("click",function(){tab("ts")});
 
   /* ---------- storage and bandwidth (ImageKit) ---------- */
   function gbytes(b){return b>=1073741824?(b/1073741824).toFixed(2)+" GB":(b/1048576).toFixed(1)+" MB"}
@@ -430,6 +471,106 @@ input:focus,select:focus{border-color:var(--blue)}
   $("stq").addEventListener("input",function(){if(stLoaded)drawStudents()});
   $("stc").addEventListener("change",function(){if(stLoaded)drawStudents()});
   $("str").addEventListener("click",function(){stLoaded=false;loadStudents()});
+
+  /* ---------- tests: series, tests, bulk questions ---------- */
+  var SER=[],TST=[],QC={},parsed=[];
+  var TPL="subject,question,A,B,C,D,correct,explanation\nScience,Which gas do plants take in for photosynthesis?,Oxygen,Carbon dioxide,Nitrogen,Hydrogen,B,Plants take in carbon dioxide.\n";
+  $("tqD").href="data:text/csv;charset=utf-8,"+encodeURIComponent(TPL);
+  function loadTests(){
+    if(!client)return;
+    Promise.all([client.from("test_series").select("id,title,class").order("sort"),client.from("tests").select("id,series_id,title,question_count,marks_per_question,duration_minutes,active").order("created_at",{ascending:false})]).then(function(r){
+      if(r[0].error||r[1].error){say($("tlm"),"Run supabase-testseries.sql in Supabase first.","er");return}
+      SER=r[0].data;TST=r[1].data;
+      return Promise.all(TST.map(function(t){return client.from("test_questions").select("id",{count:"exact",head:true}).eq("test_id",t.id).then(function(c){QC[t.id]=c.count||0})}));
+    }).then(function(){drawTests()}).catch(function(e){say($("tlm"),e.message,"er")});
+  }
+  function serName(id){var s=SER.filter(function(x){return x.id===id})[0];return s?s.title:"Series"}
+  function drawTests(){
+    var opt=SER.map(function(s){return'<option value="'+esc(s.id)+'">'+esc(s.title)+'</option>'}).join("");
+    $("ntS").innerHTML=opt||'<option value="">Add a series first</option>';
+    var cur=$("tqT").value;
+    $("tqT").innerHTML=TST.map(function(t){return'<option value="'+esc(t.id)+'">'+esc(serName(t.series_id)+" > "+t.title)+' ('+(QC[t.id]||0)+' questions)</option>'}).join("")||'<option value="">Create a test first</option>';
+    if(cur)$("tqT").value=cur;
+    var ul=$("tlist");ul.innerHTML="";$("tle").hidden=TST.length>0;
+    TST.forEach(function(t){
+      var li=document.createElement("li");
+      li.innerHTML='<span class="ico">TEST</span><div class="mid"><b>'+esc(t.title)+'</b><div>'+esc(serName(t.series_id))+' &middot; '+(QC[t.id]||0)+' in bank &middot; '+t.question_count+' per attempt &middot; '+t.duration_minutes+' min &middot; '+(t.active?'<b style="color:var(--green)">LIVE</b>':'<b style="color:#b3263f">HIDDEN</b>')+'</div></div>';
+      var a=document.createElement("button");a.type="button";a.className="bt out";a.textContent=t.active?"Hide":"Make live";
+      a.onclick=function(){a.disabled=true;client.from("tests").update({active:!t.active}).eq("id",t.id).then(function(r){if(r.error)say($("tlm"),r.error.message,"er");loadTests()})};
+      var d=document.createElement("button");d.type="button";d.className="bt dan";d.textContent="Delete";
+      d.onclick=function(){if(!confirm('Delete test "'+t.title+'" with all its questions and student attempts? This cannot be undone.'))return;d.disabled=true;client.from("tests").delete().eq("id",t.id).then(function(r){say($("tlm"),r.error?r.error.message:"Deleted.",r.error?"er":"ok");loadTests()})};
+      li.appendChild(a);li.appendChild(d);ul.appendChild(li);
+    });
+  }
+  $("nsB").addEventListener("click",function(){
+    var t=$("nsT").value.trim();if(!t){say($("ntm"),"Enter the series title.","er");return}
+    var b=this;b.disabled=true;
+    client.from("test_series").insert({title:t,class:$("nsC").value.trim()||null,category:t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"general",sort:SER.length+1}).then(function(r){
+      b.disabled=false;if(r.error){say($("ntm"),r.error.message,"er");return}
+      $("nsT").value="";$("nsC").value="";say($("ntm"),"Series added.","ok");loadTests()});
+  });
+  $("ntB").addEventListener("click",function(){
+    var sid=$("ntS").value,t=$("ntT").value.trim(),n=parseInt($("ntN").value,10),m=parseFloat($("ntM").value),d=parseInt($("ntD").value,10);
+    if(!sid){say($("ntm"),"Add a series first.","er");return}
+    if(!t){say($("ntm"),"Enter the test title.","er");return}
+    if(!(n>0)||!(m>0)||!(d>0)){say($("ntm"),"Questions, marks and duration must be more than 0.","er");return}
+    var b=this;b.disabled=true;
+    client.from("tests").insert({series_id:sid,title:t,question_count:n,marks_per_question:m,duration_minutes:d}).then(function(r){
+      b.disabled=false;if(r.error){say($("ntm"),r.error.message,"er");return}
+      $("ntT").value="";say($("ntm"),"Test created. Now add its questions below.","ok");loadTests()});
+  });
+  function parseTable(txt){
+    txt=txt.replace(/^\uFEFF/,"");
+    var first=txt.split(/\r?\n/)[0]||"",d=first.indexOf("\t")>=0?"\t":",";
+    var rows=[],row=[],cur="",q=false;
+    for(var i=0;i<txt.length;i++){var c=txt.charAt(i);
+      if(q){if(c==='"'){if(txt.charAt(i+1)==='"'){cur+='"';i++}else q=false}else cur+=c}
+      else if(c==='"'&&cur==="")q=true;
+      else if(c===d){row.push(cur);cur=""}
+      else if(c==="\n"||c==="\r"){if(c==="\r"&&txt.charAt(i+1)==="\n")i++;row.push(cur);cur="";rows.push(row);row=[]}
+      else cur+=c}
+    if(cur!==""||row.length){row.push(cur);rows.push(row)}
+    return rows.filter(function(r){return r.some(function(x){return x.trim()!==""})});
+  }
+  function checkQ(){
+    var rows=parseTable($("tqX").value);parsed=[];$("tqI").disabled=true;
+    if(!rows.length){say($("tqm"),"Paste or choose the questions first.","er");$("tqP").innerHTML="";return}
+    var map={subject:0,question:1,a:2,b:3,c:4,d:5,e:6,f:7,correct:8,explanation:9},pos=[0,1,2,3,4,5,6];
+    var h=rows[0].map(function(x){return x.trim().toLowerCase()});
+    var start=0,ix=null;
+    if(h.indexOf("question")>=0){start=1;ix={};h.forEach(function(x,i){ix[x]=i})}
+    var bad=[];
+    for(var i=start;i<rows.length;i++){
+      var r=rows[i],g=function(k,def){return(ix?(ix[k]!==undefined?r[ix[k]]:""):r[def])||""};
+      var subj=g("subject",0).trim(),qq=g("question",1).trim(),opts=[];
+      var cols=ix?["a","b","c","d","e","f"]:null;
+      for(var k=0;k<6;k++){var v=ix?(ix[cols[k]]!==undefined?r[ix[cols[k]]]:""):(k<4?r[2+k]:"");opts.push((v||"").trim())}
+      while(opts.length&&!opts[opts.length-1])opts.pop();
+      var cv=(ix?(ix.correct!==undefined?r[ix.correct]:""):r[6]||"").toString().trim().toUpperCase();
+      var ex=ix?(ix.explanation!==undefined?r[ix.explanation]:""):(r[7]||"");
+      var line=i+1,err="";
+      if(!qq)err="question is empty";
+      else if(opts.length<2||opts.some(function(o){return!o}))err="needs 2 to 6 options with no gaps";
+      var ci=-1;if(/^[A-F]$/.test(cv))ci=cv.charCodeAt(0)-65;else if(/^[1-6]$/.test(cv))ci=parseInt(cv,10)-1;
+      if(!err&&(ci<0||ci>=opts.length))err="correct answer must be a letter or number of an existing option";
+      if(err)bad.push("Row "+line+": "+err);else parsed.push({subject:subj||null,question:qq,options:opts,correct:ci,explanation:(ex||"").trim()||null});
+    }
+    var h2='<p><b>'+parsed.length+'</b> question(s) ready'+(bad.length?', <b style="color:#b3263f">'+bad.length+' row(s) will be skipped</b>':'')+'.</p>';
+    if(bad.length)h2+='<ul>'+bad.slice(0,8).map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+(bad.length>8?'<li>and '+(bad.length-8)+' more</li>':'')+'</ul>';
+    if(parsed.length)h2+='<p class="note">First question: '+esc(parsed[0].question.slice(0,120))+' (correct: '+"ABCDEF".charAt(parsed[0].correct)+')</p>';
+    $("tqP").innerHTML=h2;$("tqI").disabled=!parsed.length;say($("tqm"),"");
+  }
+  $("tqC").addEventListener("click",checkQ);
+  $("tqF").addEventListener("change",function(){var f=this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){$("tqX").value=rd.result;checkQ()};rd.readAsText(f,"utf-8");this.value=""});
+  $("tqI").addEventListener("click",function(){
+    var tid=$("tqT").value;if(!tid){say($("tqm"),"Create a test first.","er");return}
+    if(!parsed.length)return;
+    var b=this;b.disabled=true;say($("tqm"),"Importing...");
+    var p=Promise.resolve();
+    if($("tqR").checked)p=p.then(function(){return client.from("test_questions").delete().eq("test_id",tid).then(function(r){if(r.error)throw new Error(r.error.message)})});
+    for(var i=0;i<parsed.length;i+=200){(function(part,off){p=p.then(function(){return client.from("test_questions").insert(part.map(function(q,k){return{test_id:tid,subject:q.subject,question:q.question,options:q.options,correct:q.correct,explanation:q.explanation,sort:off+k}})).then(function(r){if(r.error)throw new Error(r.error.message)})})})(parsed.slice(i,i+200),i)}
+    p.then(function(){say($("tqm"),parsed.length+" question(s) imported.","ok");parsed=[];$("tqX").value="";$("tqP").innerHTML="";loadTests()}).catch(function(e){b.disabled=false;say($("tqm"),"Import stopped: "+e.message,"er")});
+  });
 })();
 </script>
 </body>
