@@ -16,7 +16,7 @@ module.exports = async (req, res) => {
     if (!user) { res.status(401).json({ error: "Session expired. Please log in again." }); return; }
     const a = { user, jwt };
     if (!m) { res.status(404).json({ error: "File not found." }); return; }
-    if (m.file_type !== "pdf" || m.is_free) { res.status(200).json({ already: true }); return; }
+    if (!["pdf","ppt","pptx"].includes(m.file_type) || m.is_free) { res.status(200).json({ already: true }); return; }
     if (await Z.alreadyBought(e, a.user.id, id)) { res.status(200).json({ already: true }); return; }
     const price = Number(m.price_inr) || 50;
     const o = await Z.rzp(e, "POST", "/v1/orders", {

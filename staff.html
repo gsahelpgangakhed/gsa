@@ -70,6 +70,17 @@ input:focus,select:focus{border-color:var(--blue)}
 .gate{max-width:440px;margin:30px auto}
 .gate h1{font-size:26px;margin-bottom:6px}
 .note{font-size:14px;color:var(--muted)}
+.tabs{display:flex;gap:10px;margin:0 0 18px;flex-wrap:wrap}.bt.out.on{background:var(--ink);color:#fff}
+.ub{margin:0 0 14px}.uh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:15px;margin-bottom:6px}.uh span{color:var(--muted)}
+.ub i{display:block;height:12px;border-radius:99px;background:var(--soft);overflow:hidden}.ub i s{display:block;height:100%;background:linear-gradient(90deg,#2f5bff,#7a4dff);border-radius:99px}
+.ub i s.hi{background:linear-gradient(90deg,#ff5a7a,#e5484d)}
+.cls{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0}.cls span{background:var(--soft);border-radius:99px;padding:3px 12px;font-size:13px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.tbl{border-collapse:collapse;width:100%;min-width:980px;font-size:14px}
+.tbl th,.tbl td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th{background:var(--soft);font:700 13px var(--body)}.tbl tbody tr.sr{cursor:pointer}.tbl tbody tr.sr:hover{background:#f7f8ff}
+.tbl td.dt{white-space:normal;background:#fafbff}
+.pill{display:inline-block;padding:1px 10px;border-radius:99px;font:700 12px var(--body);background:var(--soft)}.pill.g{background:#d9f7ee;color:#07705a}.pill.r{background:#ffe3e6;color:#b3263f}
 [hidden]{display:none!important}
 @media (max-width:720px){.g2{grid-template-columns:1fr}.who{max-width:150px}.lib li{flex-wrap:wrap}.card{padding:18px 16px}}
 </style>
@@ -99,6 +110,17 @@ input:focus,select:focus{border-color:var(--blue)}
 
   <div id="panel" hidden>
 
+    <section class="card" id="usage">
+      <h2>Storage and bandwidth</h2>
+      <p class="sub" id="usub">Loading usage...</p>
+      <div id="ubox"></div>
+      <div id="ucls"></div>
+    </section>
+
+    <div class="tabs"><button class="bt out on" id="tbUp" type="button">Upload</button><button class="bt out" id="tbSt" type="button">Students</button></div>
+
+    <div id="tabUp">
+
     <section class="card">
       <h2>Upload study material</h2>
       <p class="sub">Choose where the file should appear on the website, then add PDF, PPT or images.</p>
@@ -108,7 +130,7 @@ input:focus,select:focus{border-color:var(--blue)}
         <div class="f"><label for="sub">Subject</label><select id="sub" disabled><option value="">Select standard first</option></select></div>
         <div class="f"><label for="kind">Section</label><select id="kind"><option value="notes">Notes</option><option value="pyq">PYQs</option><option value="qbank">Question Bank</option><option value="answerkey">Answer Bank</option><option value="ppt">PPT</option></select></div>
       </div>
-      <label style="display:flex;gap:10px;align-items:flex-start;font-weight:600;margin:0 0 14px;cursor:pointer"><input type="checkbox" id="free" style="width:20px;height:20px;margin-top:2px"><span>Free PDF (any logged-in student can download). Leave unticked to lock the PDF at ₹50.<br><small style="color:var(--muted);font-weight:400">Applies to PDF files only. PPT and images stay free. PDFs are always stored privately.</small></span></label>
+      <label style="display:flex;gap:10px;align-items:flex-start;font-weight:600;margin:0 0 14px;cursor:pointer"><input type="checkbox" id="free" style="width:20px;height:20px;margin-top:2px"><span>Free file (any logged-in student can download). Leave unticked to lock: PDF at ₹50, PPT at ₹100.<br><small style="color:var(--muted);font-weight:400">Applies to PDF and PPT files. Images stay free. PDFs and PPTs are always stored privately.</small></span></label>
       <label for="ttl">Title (optional, for a single file)</label>
       <input class="f" id="ttl" type="text" maxlength="150" placeholder="Example: Chapter 1 notes" style="margin-bottom:14px">
       <label class="drop" id="drop" for="fi" style="display:block">
@@ -135,6 +157,23 @@ input:focus,select:focus{border-color:var(--blue)}
       <p class="msg" id="lmsg2" role="status"></p>
     </section>
 
+    </div>
+
+    <div id="tabSt" hidden>
+      <section class="card">
+        <h2>Students</h2>
+        <p class="sub" id="stsub">Every student account, with subscription, purchases and test scores. Tap a row for the full test history.</p>
+        <div class="tools">
+          <div><label for="stq">Search</label><input class="f" id="stq" type="search" placeholder="Name, mobile or email" style="margin:0"></div>
+          <div><label for="stc">Class</label><select id="stc"><option value="">All</option><option value="8">Class 8th</option><option value="9">Class 9th</option><option value="10">Class 10th</option><option value="11">Class 11th</option><option value="12">Class 12th</option><option value="CET">MHT-CET</option></select></div>
+          <div style="flex:none;align-self:flex-end"><button class="bt out" id="str" type="button">Refresh</button></div>
+        </div>
+        <div class="tw"><table class="tbl"><thead><tr><th>Name</th><th>Mobile</th><th>Email</th><th>Class</th><th>Board</th><th>Joined</th><th>Subscription</th><th>Purchases</th><th>Tests</th><th>Last</th><th>Previous</th><th>Today</th></tr></thead><tbody id="stb"></tbody></table></div>
+        <p class="empty" id="ste" hidden>No students found.</p>
+        <p class="msg" id="stm" role="status"></p>
+      </section>
+    </div>
+
   </div>
 </div></main>
 
@@ -152,6 +191,7 @@ input:focus,select:focus{border-color:var(--blue)}
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function say(el,m,t){el.className="msg"+(t?" "+t:"");el.textContent=m||""}
   function ext(n){var m=/\.([A-Za-z0-9]+)$/.exec(n);return m?m[1].toLowerCase():""}
+  function locks(e){return e==="pdf"||e==="ppt"||e==="pptx"}
   function kindOf(n){var e=ext(n);return e==="pdf"?"pdf":(e==="ppt"||e==="pptx")?"ppt":"img"}
   function size(b){return b>1048576?(b/1048576).toFixed(1)+" MB":Math.max(1,Math.round(b/1024))+" KB"}
   function getSB(){
@@ -163,7 +203,7 @@ input:focus,select:focus{border-color:var(--blue)}
   /* ---------- gate: only staff may see the panel ---------- */
   function show(on,email){
     $("gate").hidden=on;$("panel").hidden=!on;$("out").hidden=!on;$("who").hidden=!on;
-    if(on){$("who").textContent=email;loadLib()}
+    if(on){$("who").textContent=email;loadLib();loadUsage()}
   }
   function checkStaff(c,session){
     if(!session||!session.user){token="";show(false);return Promise.resolve(false)}
@@ -235,7 +275,7 @@ input:focus,select:focus{border-color:var(--blue)}
       var fd=new FormData();
       fd.append("file",q.file);fd.append("fileName",q.file.name);fd.append("publicKey",a.publicKey);
       fd.append("signature",a.signature);fd.append("expire",a.expire);fd.append("token",a.token);
-      fd.append("folder",folder);fd.append("useUniqueFileName","true");if(ext(q.file.name)==="pdf")fd.append("isPrivateFile","true");
+      fd.append("folder",folder);fd.append("useUniqueFileName","true");if(locks(ext(q.file.name)))fd.append("isPrivateFile","true");
       var x=new XMLHttpRequest();x.open("POST","https://upload.imagekit.io/api/v1/files/upload");
       x.upload.onprogress=function(e){if(e.lengthComputable){q.pct=Math.round(e.loaded/e.total*100);q.status="Uploading "+q.pct+"%";render()}};
       x.onload=function(){var j={};try{j=JSON.parse(x.responseText)}catch(e){}
@@ -249,7 +289,7 @@ input:focus,select:focus{border-color:var(--blue)}
     var folder="/rankholder/"+meta.std+"/"+meta.subject+"/"+meta.kind;
     return authToken().then(function(a){return sendToIK(q,a,folder)}).then(function(j){
       var title=(single&&meta.title)?meta.title:q.file.name.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").trim();
-      return client.from("materials").insert({std:meta.std,subject:meta.subject,kind:meta.kind,title:title.slice(0,150),url:j.url,file_id:j.fileId,file_type:ext(q.file.name),size_bytes:q.file.size,is_free:ext(q.file.name)!=="pdf"||$("free").checked}).then(function(r){
+      return client.from("materials").insert({std:meta.std,subject:meta.subject,kind:meta.kind,title:title.slice(0,150),url:j.url,file_id:j.fileId,file_type:ext(q.file.name),size_bytes:q.file.size,is_free:!locks(ext(q.file.name))||$("free").checked,price_inr:ext(q.file.name)==="pdf"?50:(ext(q.file.name)==="ppt"||ext(q.file.name)==="pptx")?100:null}).then(function(r){
         if(r.error)throw new Error("Saved the file, but could not add it to the list: "+r.error.message);
         q.done=true;q.pct=100;q.status="Done";q.cls="ok";render();
       });
@@ -288,7 +328,7 @@ input:focus,select:focus{border-color:var(--blue)}
       $("lempty").hidden=r.data.length>0;
       r.data.forEach(function(m){
         var li=document.createElement("li"),k=kindOf("x."+(m.file_type||""));
-        li.innerHTML='<span class="ico '+k+'">'+esc((m.file_type||"file").toUpperCase().slice(0,4))+'</span><div class="mid"><a href="'+(m.file_type==="pdf"?'#':esc(m.url))+'" target="_blank" rel="noopener" data-id="'+esc(m.id)+'" '+(m.file_type==="pdf"?'data-pdf="1"':'')+'>'+esc(m.title)+'</a><div>'+(m.file_type==="pdf"?(m.is_free?'<b style="color:var(--green)">FREE PDF</b> &middot; ':'<b style="color:#b3263f">LOCKED &#8377;'+(m.price_inr||50)+'</b> &middot; '):'')+esc(LBL(m.std))+' &middot; '+esc(m.subject)+' &middot; '+(KL[m.kind]||m.kind)+(m.size_bytes?' &middot; '+size(m.size_bytes):'')+' &middot; '+new Date(m.created_at).toLocaleDateString("en-IN")+'</div></div>';
+        li.innerHTML='<span class="ico '+k+'">'+esc((m.file_type||"file").toUpperCase().slice(0,4))+'</span><div class="mid"><a href="'+(locks(m.file_type)?'#':esc(m.url))+'" target="_blank" rel="noopener" data-id="'+esc(m.id)+'" '+(locks(m.file_type)?'data-pdf="1"':'')+'>'+esc(m.title)+'</a><div>'+(locks(m.file_type)?(m.is_free?'<b style="color:var(--green)">FREE '+esc(m.file_type.toUpperCase())+'</b> &middot; ':'<b style="color:#b3263f">LOCKED &#8377;'+(m.price_inr||(m.file_type==="pdf"?50:100))+'</b> &middot; '):'')+esc(LBL(m.std))+' &middot; '+esc(m.subject)+' &middot; '+(KL[m.kind]||m.kind)+(m.size_bytes?' &middot; '+size(m.size_bytes):'')+' &middot; '+new Date(m.created_at).toLocaleDateString("en-IN")+'</div></div>';
         var pa=li.querySelector("a[data-pdf]");if(pa)pa.onclick=function(e){e.preventDefault();openPdf(m.id)};
         var b=document.createElement("button");b.type="button";b.className="bt dan";b.textContent="Delete";
         b.onclick=function(){del(m,b)};li.appendChild(b);ul.appendChild(li);
@@ -298,7 +338,7 @@ input:focus,select:focus{border-color:var(--blue)}
   function openPdf(id){
     var w=window.open("","_blank");
     fetch("/api/get-file?id="+encodeURIComponent(id),{headers:{Authorization:"Bearer "+token}})
-      .then(function(r){return r.json().then(function(j){if(!r.ok||!j.url)throw new Error(j.error||"Could not open the PDF.");if(w)w.location.href=j.url})})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||!j.url)throw new Error(j.error||"Could not open the file.");if(w)w.location.href=j.url})})
       .catch(function(e){if(w)w.close();say($("lmsg2"),e.message,"er")});
   }
   function del(m,b){
@@ -310,6 +350,86 @@ input:focus,select:focus{border-color:var(--blue)}
       .then(function(r){if(r&&r.error)throw new Error(r.error.message);say($("lmsg2"),"Deleted.","ok");loadLib()})
       .catch(function(e){b.disabled=false;say($("lmsg2"),e.message,"er")});
   }
+
+  /* ---------- tabs ---------- */
+  function tab(w){
+    $("tabUp").hidden=w!=="up";$("tabSt").hidden=w!=="st";
+    $("tbUp").className="bt out"+(w==="up"?" on":"");$("tbSt").className="bt out"+(w==="st"?" on":"");
+    if(w==="st"&&!stLoaded)loadStudents();
+  }
+  $("tbUp").addEventListener("click",function(){tab("up")});
+  $("tbSt").addEventListener("click",function(){tab("st")});
+
+  /* ---------- storage and bandwidth (ImageKit) ---------- */
+  function gbytes(b){return b>=1073741824?(b/1073741824).toFixed(2)+" GB":(b/1048576).toFixed(1)+" MB"}
+  function ubar(name,used,limitGB){
+    var lim=limitGB?limitGB*1073741824:0,p=lim?Math.min(100,Math.round(used/lim*100)):0;
+    return '<div class="ub"><div class="uh"><b>'+name+'</b><span>'+gbytes(used)+(lim?' of '+limitGB+' GB ('+p+'%)':'')+'</span></div>'+(lim?'<i><s class="'+(p>=85?'hi':'')+'" style="width:'+p+'%"></s></i>':'')+'</div>';
+  }
+  function loadUsage(){
+    fetch("/api/ik-usage",{headers:{Authorization:"Bearer "+token},cache:"no-store"}).then(function(r){return r.json().then(function(j){
+      if(!r.ok)throw new Error(j.error||"Could not read usage.");
+      $("usub").textContent="This month, "+j.from+" to now. ImageKit refreshes these numbers about every 6 hours.";
+      $("ubox").innerHTML=ubar("Storage",j.storageBytes,j.storageLimitGB)+ubar("Bandwidth this month",j.bandwidthBytes,j.bandwidthLimitGB);
+    })}).catch(function(e){$("usub").textContent=e.message;$("ubox").innerHTML=""});
+    if(client)client.from("materials").select("std,size_bytes").limit(5000).then(function(r){
+      if(r.error||!r.data)return;var t={};r.data.forEach(function(m){t[m.std]=(t[m.std]||0)+(m.size_bytes||0)});
+      var ks=Object.keys(t);$("ucls").innerHTML=ks.length?'<div class="cls">'+ks.map(function(k){return'<span>'+esc(LBL(k))+': '+gbytes(t[k])+'</span>'}).join("")+'</div>':"";
+    });
+  }
+
+  /* ---------- students ---------- */
+  var stLoaded=false,STU=[],ATT={},TT={};
+  function istToday(){return new Date(Date.now()+19800000).toISOString().slice(0,10)}
+  function sc(a){return a?(Math.round(a.score*100)/100)+"/"+(Math.round(a.total*100)/100):"-"}
+  function loadStudents(){
+    if(!client)return;say($("stm"),"Loading students...");
+    Promise.all([
+      client.from("profiles").select("*").limit(5000),
+      client.from("subscriptions").select("user_id,ends_at").limit(5000),
+      client.from("purchases").select("user_id").limit(5000),
+      client.from("test_attempts").select("id,user_id,test_id,started_at,submitted_at,day_ist,score,total,time_taken_seconds").order("started_at",{ascending:false}).limit(5000),
+      client.from("tests").select("id,title")
+    ]).then(function(r){
+      var bad=r.filter(function(x){return x.error})[0];
+      if(bad)throw new Error("Could not load: "+bad.error.message+". Run supabase-testseries.sql in Supabase first.");
+      var subs={},pur={};ATT={};TT={};
+      r[1].data.forEach(function(x){if(!subs[x.user_id]||x.ends_at>subs[x.user_id])subs[x.user_id]=x.ends_at});
+      r[2].data.forEach(function(x){pur[x.user_id]=(pur[x.user_id]||0)+1});
+      r[3].data.forEach(function(a){(ATT[a.user_id]=ATT[a.user_id]||[]).push(a)});
+      r[4].data.forEach(function(t){TT[t.id]=t.title});
+      var td=istToday();
+      STU=r[0].data.filter(function(p){return p.role!=="staff"}).map(function(p){
+        var at=ATT[p.id]||[],done=at.filter(function(a){return a.submitted_at});
+        return{id:p.id,name:p.full_name||p.name||"-",mobile:p.mobile||p.phone||"-",email:p.email||"-",cls:String(p.class||p.std||p.standard||p.grade||""),board:p.board||"-",joined:p.created_at||"",
+          subEnd:subs[p.id]||"",pur:pur[p.id]||0,played:done.length,last:done[0],prev:done[1],today:at.filter(function(a){return a.day_ist===td}).length};
+      });
+      stLoaded=true;say($("stm"),"");drawStudents();
+    }).catch(function(e){say($("stm"),e.message,"er")});
+  }
+  function drawStudents(){
+    var q=$("stq").value.trim().toLowerCase(),c=$("stc").value,b=$("stb");b.innerHTML="";
+    var rows=STU.filter(function(s){return(!c||s.cls===c)&&(!q||(s.name+" "+s.mobile+" "+s.email).toLowerCase().indexOf(q)>=0)});
+    $("ste").hidden=rows.length>0;$("stsub").textContent=rows.length+" student(s). Tap a row for the full test history.";
+    var now=new Date().toISOString();
+    rows.forEach(function(s){
+      var tr=document.createElement("tr");tr.className="sr";
+      var sub=s.subEnd?(s.subEnd>now?'<span class="pill g">Active to '+new Date(s.subEnd).toLocaleDateString("en-IN")+'</span>':'<span class="pill r">Ended '+new Date(s.subEnd).toLocaleDateString("en-IN")+'</span>'):'<span class="pill">None</span>';
+      tr.innerHTML='<td><b>'+esc(s.name)+'</b></td><td>'+esc(s.mobile)+'</td><td>'+esc(s.email)+'</td><td>'+esc(s.cls?LBL(s.cls):"-")+'</td><td>'+esc(s.board)+'</td><td>'+(s.joined?new Date(s.joined).toLocaleDateString("en-IN"):"-")+'</td><td>'+sub+'</td><td>'+s.pur+'</td><td>'+s.played+'</td><td>'+sc(s.last)+'</td><td>'+sc(s.prev)+'</td><td>'+s.today+' / 2</td>';
+      var dr=null;
+      tr.onclick=function(){
+        if(dr){dr.remove();dr=null;return}
+        dr=document.createElement("tr");var td=document.createElement("td");td.colSpan=12;td.className="dt";
+        var at=ATT[s.id]||[];
+        td.innerHTML=at.length?'<b>Test history</b><ul style="margin:6px 0 0;padding-left:18px">'+at.map(function(a){return'<li>'+esc(new Date(a.started_at).toLocaleString("en-IN"))+' &middot; '+esc(TT[a.test_id]||"Test")+' &middot; '+(a.submitted_at?'<b>'+sc(a)+'</b>'+(a.time_taken_seconds?' &middot; '+Math.round(a.time_taken_seconds/60)+' min':''):'<i>not finished</i>')+'</li>'}).join("")+'</ul>':'No tests played yet.';
+        dr.appendChild(td);tr.parentNode.insertBefore(dr,tr.nextSibling);
+      };
+      b.appendChild(tr);
+    });
+  }
+  $("stq").addEventListener("input",function(){if(stLoaded)drawStudents()});
+  $("stc").addEventListener("change",function(){if(stLoaded)drawStudents()});
+  $("str").addEventListener("click",function(){stLoaded=false;loadStudents()});
 })();
 </script>
 </body>

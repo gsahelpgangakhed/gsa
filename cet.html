@@ -453,6 +453,7 @@ footer h4{text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:var
         <li><a href="materials.html" data-nav="materials"><b>Study Material</b><small>Notes, PYQs, question bank, answer bank</small></a></li>
         <li><a href="syllabus.html" data-nav="syllabus"><b>Syllabus &amp; Guidelines</b><small>Class 10 and 12, CBSE and Maharashtra Board</small></a></li>
         <li><a href="cet.html" data-nav="cet"><b>MHT-CET</b><small>Pattern, chapters and mock test</small></a></li><li><a href="neet.html" data-nav="neet"><b>NEET</b><small>Notes, PYQs and PPTs</small></a></li>
+        <li><a href="test-series.html" data-nav="test-series"><b>Test Series</b><small>Timed tests, Homi Bhabha series</small></a></li>
         <li><a href="prep.html" data-nav="prep"><b>Learning &amp; Prep</b><small>Video lectures, exam prep and quizzes</small></a></li>
       </ul></li>
     <li><a class="nl" href="updates.html" data-nav="updates">Exam Updates</a></li>
@@ -553,7 +554,7 @@ window.addEventListener("load",function(){
   fetch(S.url+"/rest/v1/materials?select=id,subject,kind,title,url,file_type,is_free,price_inr&std=eq."+STD+"&order=created_at.desc&limit=500",{headers:h})
     .then(function(r){return r.ok?r.json():[]}).then(function(rows){
       var n=0;rows.forEach(function(r){if(!(MAT[r.subject]&&MAT[r.subject][r.kind]&&/^https:\/\/ik\.imagekit\.io\//.test(r.url)))return;
-        if(r.file_type==="pdf")MAT[r.subject][r.kind].push({t:r.title,pdf:1,id:r.id,free:r.is_free!==false,price:r.price_inr||50});
+        if(/^(pdf|ppt|pptx)$/.test(r.file_type))MAT[r.subject][r.kind].push({t:r.title,pdf:1,id:r.id,free:r.is_free!==false,price:r.price_inr||(r.file_type==="pdf"?50:100)});
         else MAT[r.subject][r.kind].push({t:r.title,u:r.url});n++});
       if(n)renderMat();
     }).catch(function(){});
@@ -598,7 +599,7 @@ window.addEventListener("load",function(){
   <div class="rf-top">
     <div class="rf-brand"><div class="fb"><img src="assets/logo.jpg" alt="" width="360" height="360" loading="lazy" decoding="async"><b>Rankholder</b></div><p>Your rank, our mission. Science coaching for Class 8th to 12th.</p><ul class="rf-chips"><li>Maharashtra Board</li><li>CBSE</li><li>MHT-CET</li></ul></div>
     <div class="rf-col"><h4>Explore</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="updates.html">Exam Updates</a></li><li><a href="content.html">Content Creation</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-    <div class="rf-col"><h4>Courses &amp; Material</h4><ul><li><a href="materials.html">Study Material</a></li><li><a href="syllabus.html">Syllabus</a></li><li><a href="cet.html">MHT-CET</a></li><li><a href="neet.html">NEET</a></li><li><a href="prep.html">Learning &amp; Prep</a></li></ul></div>
+    <div class="rf-col"><h4>Courses &amp; Material</h4><ul><li><a href="materials.html">Study Material</a></li><li><a href="syllabus.html">Syllabus</a></li><li><a href="cet.html">MHT-CET</a></li><li><a href="neet.html">NEET</a></li><li><a href="test-series.html">Test Series</a></li><li><a href="prep.html">Learning &amp; Prep</a></li></ul></div>
     <div class="rf-col"><h4>Legal</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li><li><a href="disclaimer.html">Disclaimer</a></li></ul></div>
     <div class="rf-col"><h4>Contact</h4><ul><li><a href="mailto:support@rankholder.example">support@rankholder.example</a></li><li>Maharashtra, India</li><li><a class="locbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Doctor+Line+Gangakhed+Maharashtra" target="_blank" rel="noopener" aria-label="Open location in Google Maps"><svg class="i"><use href="#pin"/></svg>Location</a></li></ul></div>
   </div>

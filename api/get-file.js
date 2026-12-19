@@ -27,7 +27,7 @@ module.exports = async (req, res) => {
     ]);
     const f = rows[0];
     if (!f) { res.status(404).json({ error: "File not found." }); return; }
-    if (f.file_type !== "pdf") { res.status(200).json({ url: f.url }); return; }
+    if (!["pdf","ppt","pptx"].includes(f.file_type)) { res.status(200).json({ url: f.url }); return; }
     const allowed = !!f.is_free || !!(prof[0] && prof[0].role === "staff") || buy.length > 0;
     if (!allowed) { res.status(402).json({ locked: true, price: f.price_inr || 50 }); return; }
     const m = /^(https:\/\/ik\.imagekit\.io\/[^/]+)\/(.+)$/.exec(f.url);
